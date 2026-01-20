@@ -27,22 +27,21 @@ function MobileLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="mobile-container">
       {/* Status Bar Area (Visual only) */}
-      <div className="h-12 w-full flex items-center justify-between px-6 pt-2 select-none pointer-events-none z-50">
-        <span className="text-sm font-bold">9:41</span>
-        <div className="flex gap-1.5">
-          <div className="w-4 h-4 rounded-full bg-foreground/10" />
-          <div className="w-4 h-4 rounded-full bg-foreground/10" />
-          <div className="w-6 h-4 rounded-[4px] border-2 border-foreground/10" />
+      <div className="h-12 w-full flex items-center justify-between px-8 pt-2 select-none pointer-events-none z-50">
+        <span className="text-[13px] font-black tracking-tight text-[#1A1A1A]">9:41</span>
+        <div className="flex gap-1.5 items-center">
+          <div className="w-4 h-2.5 rounded-[2px] bg-[#1A1A1A]" />
+          <div className="w-3.5 h-3.5 rounded-full border-2 border-[#1A1A1A]/10 bg-[#1A1A1A]" />
         </div>
       </div>
 
       {/* Main Content Area */}
-      <div className="flex-1 overflow-y-auto no-scrollbar relative bg-background">
+      <div className="flex-1 overflow-y-auto no-scrollbar relative bg-[#FBF9F6]">
         {children}
       </div>
 
       {/* Bottom Tab Bar */}
-      <div className="h-20 bg-card/80 backdrop-blur-md border-t border-border/50 flex items-center justify-around px-2 pb-4 select-none z-50">
+      <div className="h-24 bg-white/80 backdrop-blur-xl border-t border-white flex items-center justify-around px-4 pb-6 select-none z-50 shadow-[0_-10px_40px_rgba(0,0,0,0.02)]">
         {tabs.map((tab) => {
           const isActive = location === tab.path;
           return (
@@ -50,19 +49,23 @@ function MobileLayout({ children }: { children: React.ReactNode }) {
               key={tab.path}
               onClick={() => setLocation(tab.path)}
               className={cn(
-                "flex flex-col items-center justify-center w-14 h-14 rounded-full transition-all duration-300",
-                isActive ? "text-primary scale-110" : "text-muted-foreground hover:text-foreground"
+                "relative flex flex-col items-center justify-center w-16 h-16 rounded-3xl transition-all duration-500",
+                isActive ? "text-primary bg-orange-50/50" : "text-slate-400 hover:text-[#1A1A1A]"
               )}
             >
               <tab.icon
-                size={24}
+                size={22}
                 className={cn(
-                  "mb-1 transition-all",
-                  isActive ? "fill-primary/20 stroke-[2.5px]" : "stroke-[2px]"
+                  "transition-all duration-500",
+                  isActive ? "stroke-[2.5px] drop-shadow-sm" : "stroke-[2px]"
                 )}
               />
               {isActive && (
-                <div className="absolute -bottom-1 w-1 h-1 bg-primary rounded-full" />
+                <motion.div 
+                  layoutId="activeTab"
+                  className="absolute -bottom-1 w-5 h-1 bg-primary rounded-full"
+                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                />
               )}
             </button>
           );
