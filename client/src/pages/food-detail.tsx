@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 // Helper to calc scores
 function calculateScore(limit: number | undefined, portion: number) {
-  if (!limit) return 0;
+  if (!limit || limit <= 0) return 0;
   return portion / limit;
 }
 
@@ -159,7 +159,9 @@ export default function FoodDetailScreen() {
                    <div key={group.key} className="space-y-1">
                       <div className="flex justify-between text-xs font-bold">
                          <span className={cn(isTrigger ? "text-red-500" : "text-muted-foreground")}>{group.label}</span>
-                         <span className={isTrigger ? "text-red-500" : "text-muted-foreground"}>{Math.round(score * 100)}%</span>
+                         <span className={isTrigger ? "text-red-500" : "text-muted-foreground"}>
+                           {Math.min(Math.round(score * 100), 200)}%
+                         </span>
                       </div>
                       <div className="h-3 w-full bg-white rounded-full overflow-hidden shadow-inner">
                          <motion.div 

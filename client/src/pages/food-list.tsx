@@ -11,7 +11,7 @@ function getStatus(food: Food, portion = 100): "low" | "portion" | "high" {
   // Simplified logic for list view (assuming standard 100g portion for quick check)
   // Real app might use a standard serving size defined in data
   const maxScore = Math.max(
-    ...Object.values(food.limits).map(limit => limit ? 100 / limit : 0)
+    ...Object.values(food.limits).map(limit => (limit && limit > 0) ? 100 / limit : 0)
   );
   
   if (maxScore <= 1.0) return "low";
