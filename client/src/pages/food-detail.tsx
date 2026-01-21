@@ -1,8 +1,8 @@
 import { useState, useMemo } from "react";
 import { Link, useRoute } from "wouter";
-import { ArrowLeft, Heart, Plus, AlertCircle, Info } from "lucide-react";
+import { ArrowLeft, Search, Heart, Plus, Info, ChevronRight } from "lucide-react";
 import { FOODS, CATEGORIES } from "@/data/foods";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 // Helper to calc scores
@@ -24,10 +24,6 @@ function getStatusText(score: number) {
 }
 
 function getGradientColor(score: number) {
-  // Gradient logic implementation based on request
-  // 0.00–0.15 Pure (Green)
-  // ...
-  // >1.40 Too much (Red)
   if (score <= 0.15) return "#22c55e"; // Pure Green
   if (score <= 0.45) return "#4ade80"; // Safe Green
   if (score <= 0.80) return "#84cc16"; // Lime
@@ -65,8 +61,6 @@ export default function FoodDetailScreen() {
   }, [food, portion]);
 
   const maxScore = Math.max(...Object.values(scores));
-  const mainTrigger = GROUPS.reduce((prev, current) => scores[current.key] > scores[prev.key] ? current : prev);
-
   const statusColor = viewMode === "traffic" ? getStatusColor(maxScore) : getGradientColor(maxScore);
 
   return (
@@ -185,7 +179,7 @@ export default function FoodDetailScreen() {
 
       {/* Floating Action Button */}
       <div className="absolute bottom-6 left-6 right-6 z-20">
-         <button className="w-full h-14 bg-[#1A1A1A] text-white rounded-[24px] font-bold shadow-xl shadow-black/20 flex items-center justify-center gap-2 active:scale-95 transition-transform">
+         <button className="w-full h-14 bg-[#1A1A1A] text-white rounded-[24px] font-bold shadow-xl shadow-black/20 flex items-center justify-center gap-2 active:scale-95 transition-transform hover:scale-105">
             <Plus size={20} /> Добавить в приём
          </button>
       </div>
