@@ -1,60 +1,44 @@
+import { useState } from "react";
+import { Link } from "wouter";
+import { Search } from "lucide-react";
+import { CATEGORIES } from "@/data/foods";
 import { motion } from "framer-motion";
-import { Filter, Search } from "lucide-react";
-
-const PRODUCTS = [
-  { id: 1, name: "Бананы Био", price: "120₽", image: "🍌", color: "bg-yellow-100" },
-  { id: 2, name: "Яблоко Ред", price: "80₽", image: "🍎", color: "bg-red-100" },
-  { id: 3, name: "Авокадо Хасс", price: "250₽", image: "🥑", color: "bg-green-100" },
-  { id: 4, name: "Голубика", price: "300₽", image: "🫐", color: "bg-blue-100" },
-  { id: 5, name: "Греческий Йогурт", price: "150₽", image: "🥣", color: "bg-stone-100" },
-  { id: 6, name: "Молоко 3.2%", price: "210₽", image: "🥛", color: "bg-blue-50" },
-];
 
 export default function CatalogScreen() {
+  const [search, setSearch] = useState("");
+
   return (
-    <div className="h-full flex flex-col">
-      <div className="px-6 pt-6 pb-4 bg-background z-10">
-        <h1 className="text-2xl font-display font-bold mb-6">Каталог</h1>
-        
-        <div className="flex gap-3">
-          <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground h-4 w-4" />
-            <input 
-              className="w-full bg-white h-10 pl-9 pr-4 rounded-xl text-sm shadow-sm outline-none" 
-              placeholder="Поиск продуктов..."
-            />
-          </div>
-          <button className="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-sm text-foreground">
-            <Filter size={18} />
-          </button>
-        </div>
+    <div className="h-full px-6 pt-6 pb-24 bg-[#FBF9F6]">
+      <h1 className="text-3xl font-display font-bold text-[#1A1A1A] mb-6">Каталог</h1>
+
+      {/* Search */}
+      <div className="relative mb-8">
+        <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground h-5 w-5" />
+        <input 
+          className="w-full bg-white h-14 pl-12 pr-4 rounded-[20px] shadow-sm border border-white text-foreground placeholder:text-muted-foreground outline-none focus:ring-2 focus:ring-primary/10 transition-all" 
+          placeholder="Поиск продуктов..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
       </div>
 
-      <div className="flex-1 overflow-y-auto px-6 pb-24">
-        <div className="grid grid-cols-2 gap-4">
-          {PRODUCTS.map((item, index) => (
-            <motion.div
-              key={item.id}
+      {/* Categories Grid */}
+      <div className="grid grid-cols-2 gap-4">
+        {CATEGORIES.filter(c => c.name.toLowerCase().includes(search.toLowerCase())).map((cat, index) => (
+          <Link key={cat.id} href={`/catalog/${cat.id}`}>
+            <motion.button
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: index * 0.05 }}
-              className="clay-card p-4 flex flex-col items-center gap-3 active:scale-95 transition-transform"
+              className="w-full aspect-[4/3] bg-white rounded-[24px] p-4 flex flex-col items-center justify-center gap-3 shadow-sm border border-white active:scale-95 transition-transform hover:shadow-md"
             >
-              <div className={`w-24 h-24 ${item.color} rounded-full flex items-center justify-center text-5xl shadow-inner mb-1`}>
-                {item.image}
+              <div className={`w-14 h-14 rounded-2xl flex items-center justify-center text-3xl ${cat.color} shadow-inner`}>
+                {cat.icon}
               </div>
-              <div className="text-center w-full">
-                <h3 className="font-bold text-sm truncate w-full">{item.name}</h3>
-                <div className="flex items-center justify-between mt-2 w-full">
-                  <span className="text-sm font-semibold text-primary">{item.price}</span>
-                  <button className="w-6 h-6 bg-foreground text-white rounded-full flex items-center justify-center text-xs">
-                    +
-                  </button>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+              <span className="font-bold text-[#1A1A1A] text-sm">{cat.name}</span>
+            </motion.button>
+          </Link>
+        ))}
       </div>
     </div>
   );

@@ -6,9 +6,11 @@ import { Home, Search, ChefHat, FileText, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 
-// Placeholder components for screens
+// Components
 import HomeScreen from "@/pages/home";
 import CatalogScreen from "@/pages/catalog";
+import FoodListScreen from "@/pages/food-list";
+import FoodDetailScreen from "@/pages/food-detail";
 import MealBuilderScreen from "@/pages/meal-builder";
 import ProtocolScreen from "@/pages/protocol";
 import ProfileScreen from "@/pages/profile";
@@ -24,6 +26,9 @@ function MobileLayout({ children }: { children: React.ReactNode }) {
     { icon: FileText, label: "Протокол", path: "/protocol" },
     { icon: User, label: "Профиль", path: "/profile" },
   ];
+
+  // Hide bottom bar on food detail screen for more space
+  const shouldShowTabBar = !location.startsWith("/food/");
 
   return (
     <div className="mobile-container">
@@ -42,36 +47,39 @@ function MobileLayout({ children }: { children: React.ReactNode }) {
       </div>
 
       {/* Bottom Tab Bar */}
-      <div className="h-24 bg-white/80 backdrop-blur-xl border-t border-white flex items-center justify-around px-4 pb-6 select-none z-50 shadow-[0_-10px_40px_rgba(0,0,0,0.02)]">
-        {tabs.map((tab) => {
-          const isActive = location === tab.path;
-          return (
-            <button
-              key={tab.path}
-              onClick={() => setLocation(tab.path)}
-              className={cn(
-                "relative flex flex-col items-center justify-center w-16 h-16 rounded-3xl transition-all duration-500",
-                isActive ? "text-primary bg-orange-50/50" : "text-slate-400 hover:text-[#1A1A1A]"
-              )}
-            >
-              <tab.icon
-                size={22}
+      {shouldShowTabBar && (
+        <div className="h-24 bg-white/80 backdrop-blur-xl border-t border-white flex items-center justify-around px-4 pb-6 select-none z-50 shadow-[0_-10px_40px_rgba(0,0,0,0.02)]">
+          {tabs.map((tab) => {
+            // Simple logic to highlight active tab for nested routes too
+            const isActive = location === tab.path || (tab.path === '/catalog' && location.startsWith('/catalog'));
+            return (
+              <button
+                key={tab.path}
+                onClick={() => setLocation(tab.path)}
                 className={cn(
-                  "transition-all duration-500",
-                  isActive ? "stroke-[2.5px] drop-shadow-sm" : "stroke-[2px]"
+                  "relative flex flex-col items-center justify-center w-16 h-16 rounded-3xl transition-all duration-500",
+                  isActive ? "text-primary bg-orange-50/50" : "text-slate-400 hover:text-[#1A1A1A]"
                 )}
-              />
-              {isActive && (
-                <motion.div 
-                  layoutId="activeTab"
-                  className="absolute -bottom-1 w-5 h-1 bg-primary rounded-full"
-                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
+              >
+                <tab.icon
+                  size={22}
+                  className={cn(
+                    "transition-all duration-500",
+                    isActive ? "stroke-[2.5px] drop-shadow-sm" : "stroke-[2px]"
+                  )}
                 />
-              )}
-            </button>
-          );
-        })}
-      </div>
+                {isActive && (
+                  <motion.div 
+                    layoutId="activeTab"
+                    className="absolute -bottom-1 w-5 h-1 bg-primary rounded-full"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }
@@ -81,6 +89,8 @@ function Router() {
     <Switch>
       <Route path="/" component={HomeScreen} />
       <Route path="/catalog" component={CatalogScreen} />
+      <Route path="/catalog/:categoryId" component={FoodListScreen} />
+      <Route path="/food/:id" component={FoodDetailScreen} />
       <Route path="/builder" component={MealBuilderScreen} />
       <Route path="/protocol" component={ProtocolScreen} />
       <Route path="/profile" component={ProfileScreen} />
