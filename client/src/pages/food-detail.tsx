@@ -1,20 +1,19 @@
-import { useState, useMemo } from "react";
-import { Link, useRoute } from "wouter";
-import { ArrowLeft, Search, Heart, Plus, Info, ChevronRight } from "lucide-react";
-import { FOODS, CATEGORIES } from "@/data/foods";
+import { useEffect, useMemo, useState } from "react";
+import { Link, useLocation, useRoute } from "wouter";
+import { ArrowLeft, Heart, Plus, Info } from "lucide-react";
 import { motion } from "framer-motion";
-import { cn } from "@/lib/utils";
 
-// Helper to calc scores
+import { FOODS, CATEGORIES } from "@/data/foods";
+import { addToMeal, getActiveDate, getActiveSlot } from "@/lib/meal-storage";
+
+function clamp(n: number, min: number, max: number) {
+  return Math.max(min, Math.min(max, n));
+}
+
+// score = portion / greenLimit
 function calculateScore(limit: number | undefined, portion: number) {
   if (!limit || limit <= 0) return 0;
   return portion / limit;
-}
-
-function getStatusColor(score: number) {
-  if (score <= 1.0) return "bg-green-500";
-  if (score <= 1.4) return "bg-amber-400";
-  return "bg-red-500";
 }
 
 function getStatusText(score: number) {
@@ -23,13 +22,19 @@ function getStatusText(score: number) {
   return "Высокий";
 }
 
+function getTrafficColor(score: number) {
+  if (score <= 1.0) return "#22c55e"; // green
+  if (score <= 1.4) return "#fbbf24"; // yellow
+  return "#ef4444"; // red
+}
+
 function getGradientColor(score: number) {
-  if (score <= 0.15) return "#22c55e"; // Pure Green
-  if (score <= 0.45) return "#4ade80"; // Safe Green
-  if (score <= 0.80) return "#84cc16"; // Lime
-  if (score <= 1.00) return "#facc15"; // Yellow edge
-  if (score <= 1.40) return "#fb923c"; // Orange Caution
-  return "#ef4444"; // Red Too much
+  if (score <= 0.15) return "#22c55e";
+  if (score <= 0.45) return "#4ade80";
+  if (score <= 0.8) return "#84cc16";
+  if (score <= 1.0) return "#facc15";
+  if (score <= 1.4) return "#fb923c";
+  return "#ef4444";
 }
 
 const GROUPS = [
@@ -39,149 +44,263 @@ const GROUPS = [
   { key: "fructose", label: "Fructose" },
   { key: "sorbitol", label: "Sorbitol" },
   { key: "mannitol", label: "Mannitol" },
-];
+] as const;
+
+type ViewMode = "traffic" | "gradient";
 
 export default function FoodDetailScreen() {
+  const [, setLocation] = useLocation();
   const [, params] = useRoute("/food/:id");
-  const food = FOODS.find(f => f.id === params?.id);
-  const category = CATEGORIES.find(c => c.id === food?.category);
 
-  const [portion, setPortion] = useState(100);
-  const [viewMode, setViewMode] = useState<"traffic" | "gradient">("traffic");
+  const food: any = FOODS.find((f: any) => f.id === params?.id);
+  const category: any = CATEGORIES.find((c: any) => c.id === food?.category);
 
-  if (!food) return <div>Not Found</div>;
+  // ===== Portion rules (важно для чеснока и прочих "малых" продуктов) =====
+  // Если в данных нет явного шага, подбираем его по лимитам:
+  //  - minLimit <= 10г -> шаг 1г
+  //  - minLimit <= 50г -> шаг 5г
+  //  - иначе -> 10г
+  const stepFromFood =
+    food?.stepPortion ?? food?.portionStep ?? food?.step ?? food?.portion_step;
+
+  const limits = GROUPS.map((g) => Number(food?.limits?.[g.key])).filter(
+    (n) => Number.isFinite(n) && n > 0,
+  ) as number[];
+
+  const minLimit = limits.length ? Math.min(...limits) : null;
+
+  const heuristicStep =
+    minLimit == null ? 10 : minLimit <= 10 ? 1 : minLimit <= 50 ? 5 : 10;
+
+  const step = stepFromFood ?? heuristicStep;
+
+  const min =
+    food?.minPortion ??
+    food?.portionMin ??
+    food?.min ??
+    food?.portion_min ??
+    step;
+
+  const max =
+    food?.maxPortion ??
+    food?.portionMax ??
+    food?.max ??
+    food?.portion_max ??
+    500;
+
+  const defaultPortion =
+    food?.defaultPortion ??
+    food?.portionDefault ??
+    food?.default ??
+    food?.portion_default ??
+    min;
+
+  // NOTE: порцию держим в state, но при смене продукта сбрасываем на defaultPortion.
+  const [portion, setPortion] = useState<number>(() => 100);
+  const [viewMode, setViewMode] = useState<ViewMode>("traffic");
+
+  useEffect(() => {
+    if (!food) return;
+    setPortion(clamp(defaultPortion, min, max));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [params?.id]);
+
+  const activeSlot = getActiveSlot();
+  const activeDate = getActiveDate();
 
   const scores = useMemo(() => {
     const s: Record<string, number> = {};
-    GROUPS.forEach(g => {
-      // @ts-ignore
-      s[g.key] = calculateScore(food.limits[g.key], portion);
+    GROUPS.forEach((g) => {
+      s[g.key] = calculateScore(food?.limits?.[g.key], portion);
     });
     return s;
   }, [food, portion]);
 
   const maxScore = Math.max(...Object.values(scores));
-  const statusColor = viewMode === "traffic" ? getStatusColor(maxScore) : getGradientColor(maxScore);
+  const statusColor =
+    viewMode === "traffic"
+      ? getTrafficColor(maxScore)
+      : getGradientColor(maxScore);
+
+  function onAdd() {
+    // Добавляем в текущий слот (который выбран в Конструкторе)
+    addToMeal(food.id, clamp(portion, min, max), activeSlot, activeDate);
+    setLocation("/builder");
+  }
+
+  if (!food) return <div className="p-6">Not Found</div>;
+
+  const sliderValue = clamp(portion, min, max);
+  const midRaw = (min + max) / 2;
+  const mid = clamp(Math.round(midRaw / step) * step, min, max);
 
   return (
     <div className="h-full bg-[#FBF9F6] flex flex-col overflow-hidden">
-      {/* Scrollable Content */}
-      <div className="flex-1 overflow-y-auto pb-24">
-        {/* Header Image Area */}
+      <div className="flex-1 overflow-y-auto pb-28">
+        {/* Header */}
         <div className="bg-white rounded-b-[40px] shadow-soft border-b border-white p-6 pb-8 relative overflow-hidden">
-           <div className="absolute top-0 right-0 opacity-5 -rotate-12 transform translate-x-10 -translate-y-5">
-              <span className="text-[150px]">{food.image}</span>
-           </div>
+          <div className="absolute top-0 right-0 opacity-5 -rotate-12 translate-x-10 -translate-y-5">
+            <span className="text-[150px]">{food.image}</span>
+          </div>
 
-           <div className="flex justify-between items-center mb-6 relative z-10">
+          <div className="flex justify-between items-center mb-6 relative z-10">
             <Link href={`/catalog/${food.category}`}>
               <button className="w-10 h-10 rounded-xl bg-white/80 backdrop-blur shadow-sm flex items-center justify-center text-[#1A1A1A] active:scale-95 transition-transform border border-white">
                 <ArrowLeft size={20} />
               </button>
             </Link>
+
             <button className="w-10 h-10 rounded-xl bg-white/80 backdrop-blur shadow-sm flex items-center justify-center text-red-500 active:scale-95 transition-transform border border-white">
-                <Heart size={20} />
+              <Heart size={20} />
             </button>
           </div>
 
           <div className="flex flex-col items-center relative z-10">
-             <div className="text-6xl mb-4 drop-shadow-md">{food.image}</div>
-             <h1 className="text-3xl font-display font-bold text-[#1A1A1A] text-center mb-2">{food.name}</h1>
-             <div className="flex items-center gap-2">
-                <span className={`px-3 py-1 rounded-full text-xs font-bold ${category?.color} bg-opacity-10`}>
-                  {category?.name}
+            <div className="text-6xl mb-4 drop-shadow-md">{food.image}</div>
+            <h1 className="text-3xl font-display font-bold text-[#1A1A1A] text-center mb-2">
+              {food.name}
+            </h1>
+
+            {category && (
+              <div className="flex items-center gap-2">
+                <span
+                  className={`px-3 py-1 rounded-full text-xs font-bold ${category.color} bg-opacity-10`}
+                >
+                  {category.name}
                 </span>
-             </div>
+              </div>
+            )}
           </div>
         </div>
 
         <div className="px-6 pt-6">
-           {/* Status Badge */}
-           <div className="bg-white rounded-[32px] p-6 shadow-soft border border-white mb-6 flex flex-col items-center gap-3">
-              <motion.div 
-                animate={{ backgroundColor: statusColor }}
-                className="w-full h-12 rounded-2xl flex items-center justify-center text-white font-bold text-lg shadow-inner transition-colors"
+          {/* Status */}
+          <div className="bg-white rounded-[32px] p-6 shadow-soft border border-white mb-6 flex flex-col items-center gap-3">
+            <motion.div
+              animate={{ backgroundColor: statusColor }}
+              className="w-full h-12 rounded-2xl flex items-center justify-center text-white font-bold text-lg shadow-inner transition-colors"
+            >
+              {viewMode === "traffic"
+                ? getStatusText(maxScore)
+                : `x${maxScore.toFixed(2)}`}
+            </motion.div>
+
+            <div className="flex gap-2 w-full">
+              <button
+                onClick={() => setViewMode("traffic")}
+                className={
+                  viewMode === "traffic"
+                    ? "flex-1 py-2 text-xs font-bold rounded-xl bg-secondary/20 text-foreground"
+                    : "flex-1 py-2 text-xs font-bold rounded-xl text-muted-foreground"
+                }
               >
-                {viewMode === "traffic" ? getStatusText(maxScore) : maxScore.toFixed(2)}
-              </motion.div>
-              
-              <div className="flex gap-2 w-full">
-                 <button 
-                   onClick={() => setViewMode("traffic")}
-                   className={cn("flex-1 py-2 text-xs font-bold rounded-xl transition-colors", viewMode === "traffic" ? "bg-secondary/20 text-foreground" : "text-muted-foreground")}
-                 >
-                   🚦 Светофор
-                 </button>
-                 <button 
-                   onClick={() => setViewMode("gradient")}
-                   className={cn("flex-1 py-2 text-xs font-bold rounded-xl transition-colors", viewMode === "gradient" ? "bg-secondary/20 text-foreground" : "text-muted-foreground")}
-                 >
-                   🌈 Градиент
-                 </button>
-              </div>
-           </div>
+                🚦 Светофор
+              </button>
+              <button
+                onClick={() => setViewMode("gradient")}
+                className={
+                  viewMode === "gradient"
+                    ? "flex-1 py-2 text-xs font-bold rounded-xl bg-secondary/20 text-foreground"
+                    : "flex-1 py-2 text-xs font-bold rounded-xl text-muted-foreground"
+                }
+              >
+                🌈 Градиент
+              </button>
+            </div>
 
-           {/* Portion Slider */}
-           <div className="mb-8">
-              <div className="flex justify-between items-end mb-4">
-                 <label className="text-sm font-bold text-muted-foreground">Размер порции</label>
-                 <span className="text-2xl font-display font-bold text-primary">{portion} <span className="text-sm">г</span></span>
-              </div>
-              <input 
-                type="range" 
-                min="0" 
-                max="500" 
-                step="10"
-                value={portion} 
-                onChange={(e) => setPortion(Number(e.target.value))}
-                className="w-full h-2 bg-secondary/20 rounded-lg appearance-none cursor-pointer accent-primary"
-              />
-              <div className="flex justify-between mt-2 text-xs font-medium text-muted-foreground">
-                 <span>0г</span>
-                 <span>250г</span>
-                 <span>500г</span>
-              </div>
-           </div>
+            <div className="text-[11px] font-bold text-muted-foreground">
+              Добавится в: <span className="text-[#1A1A1A]">{activeSlot}</span>{" "}
+              • {activeDate}
+            </div>
+          </div>
 
-           {/* FODMAP Bars */}
-           <div className="space-y-4 mb-8">
-              <h3 className="font-bold text-lg">Детализация</h3>
-              {GROUPS.map(group => {
-                 const score = scores[group.key];
-                 const isTrigger = score > 1.0;
-                 return (
-                   <div key={group.key} className="space-y-1">
-                      <div className="flex justify-between text-xs font-bold">
-                         <span className={cn(isTrigger ? "text-red-500" : "text-muted-foreground")}>{group.label}</span>
-                         <span className={isTrigger ? "text-red-500" : "text-muted-foreground"}>
-                           {Math.min(Math.round(score * 100), 200)}%
-                         </span>
-                      </div>
-                      <div className="h-3 w-full bg-white rounded-full overflow-hidden shadow-inner">
-                         <motion.div 
-                           className={cn("h-full rounded-full", isTrigger ? "bg-red-500" : "bg-green-400")}
-                           animate={{ width: `${Math.min(score * 100, 100)}%` }}
-                         />
-                      </div>
-                   </div>
-                 )
-              })}
-           </div>
-           
-           {food.notes && (
-             <div className="bg-orange-50 rounded-2xl p-4 flex gap-3 text-orange-800 text-sm leading-relaxed mb-6">
-                <Info className="shrink-0 mt-0.5" size={18} />
-                {food.notes}
-             </div>
-           )}
+          {/* Portion */}
+          <div className="mb-8">
+            <div className="flex justify-between items-end mb-4">
+              <label className="text-sm font-bold text-muted-foreground">
+                Размер порции
+              </label>
+              <span className="text-2xl font-display font-bold text-primary">
+                {sliderValue} <span className="text-sm">г</span>
+              </span>
+            </div>
+
+            <input
+              type="range"
+              min={min}
+              max={max}
+              step={step}
+              value={sliderValue}
+              onChange={(e) =>
+                setPortion(clamp(Number(e.target.value), min, max))
+              }
+              className="w-full h-2 bg-secondary/20 rounded-lg appearance-none cursor-pointer accent-primary"
+            />
+
+            <div className="flex justify-between mt-2 text-xs font-medium text-muted-foreground">
+              <span>{min}</span>
+              <span>{mid}</span>
+              <span>{max}</span>
+            </div>
+          </div>
+
+          {/* FODMAP Bars */}
+          <div className="space-y-4 mb-8">
+            <h3 className="font-bold text-lg">Детализация</h3>
+
+            {GROUPS.map((g) => {
+              const score = scores[g.key] ?? 0;
+              const isTrigger = score > 1.0;
+              const width = clamp(score * 100, 0, 100);
+              const barColor = isTrigger ? "#ef4444" : "#4ade80";
+
+              return (
+                <div key={g.key} className="space-y-1">
+                  <div className="flex justify-between text-xs font-bold">
+                    <span
+                      className={
+                        isTrigger ? "text-red-500" : "text-muted-foreground"
+                      }
+                    >
+                      {g.label}
+                    </span>
+                    <span
+                      className={
+                        isTrigger ? "text-red-500" : "text-muted-foreground"
+                      }
+                    >
+                      x{score.toFixed(2)}
+                    </span>
+                  </div>
+
+                  <div className="h-3 w-full bg-white rounded-full overflow-hidden shadow-inner">
+                    <div
+                      className="h-full rounded-full"
+                      style={{ width: `${width}%`, backgroundColor: barColor }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {food.notes && (
+            <div className="bg-orange-50 rounded-2xl p-4 flex gap-3 text-orange-800 text-sm leading-relaxed mb-8">
+              <Info className="shrink-0 mt-0.5" size={18} />
+              <span>{food.notes}</span>
+            </div>
+          )}
         </div>
       </div>
 
-      {/* Floating Action Button */}
+      {/* Bottom Button */}
       <div className="absolute bottom-6 left-6 right-6 z-20">
-         <button className="w-full h-14 bg-[#1A1A1A] text-white rounded-[24px] font-bold shadow-xl shadow-black/20 flex items-center justify-center gap-2 active:scale-95 transition-transform hover:scale-105">
-            <Plus size={20} /> Добавить в приём
-         </button>
+        <button
+          onClick={onAdd}
+          className="w-full h-14 bg-[#1A1A1A] text-white rounded-[24px] font-bold shadow-xl shadow-black/20 flex items-center justify-center gap-2 active:scale-95 transition-transform"
+        >
+          <Plus size={20} /> Добавить в приём
+        </button>
       </div>
     </div>
   );
