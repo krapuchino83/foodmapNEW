@@ -3,44 +3,43 @@
 
 @theme inline {
   --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 24px;
-  --radius-xl: 40px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
   
-  --color-background: hsl(36 40% 98%); /* Lighter Cream */
-  --color-foreground: hsl(30 15% 15%); /* Darker, higher contrast */
+  --color-background: hsl(36 33% 97%); /* Warm Cream #FBF9F6 */
+  --color-foreground: hsl(30 10% 20%); /* Soft Black */
   
   --color-card: hsl(0 0% 100%);
-  --color-card-foreground: hsl(30 15% 15%);
+  --color-card-foreground: hsl(30 10% 20%);
   
   --color-popover: hsl(0 0% 100%);
-  --color-popover-foreground: hsl(30 15% 15%);
+  --color-popover-foreground: hsl(30 10% 20%);
   
-  --color-primary: hsl(28 95% 58%); /* Vibrant Orange */
+  --color-primary: hsl(28 90% 60%); /* Soft Orange */
   --color-primary-foreground: hsl(0 0% 100%);
   
-  --color-secondary: hsl(45 95% 65%); /* Vibrant Yellow */
-  --color-secondary-foreground: hsl(30 15% 15%);
+  --color-secondary: hsl(45 90% 65%); /* Soft Yellow */
+  --color-secondary-foreground: hsl(30 10% 20%);
   
-  --color-muted: hsl(36 30% 94%);
-  --color-muted-foreground: hsl(30 8% 50%);
+  --color-muted: hsl(36 20% 92%);
+  --color-muted-foreground: hsl(30 5% 45%);
   
-  --color-accent: hsl(150 50% 97%);
-  --color-accent-foreground: hsl(150 40% 20%);
+  --color-accent: hsl(150 40% 96%); /* Very light mint */
+  --color-accent-foreground: hsl(150 30% 25%); /* Dark green text */
   
   --color-destructive: hsl(0 84% 60%);
   --color-destructive-foreground: hsl(0 0% 98%);
 
-  --color-border: hsl(36 20% 92%);
-  --color-input: hsl(36 20% 92%);
-  --color-ring: hsl(28 95% 58%);
+  --color-border: hsl(36 15% 90%);
+  --color-input: hsl(36 15% 90%);
+  --color-ring: hsl(28 90% 60%);
   
   --font-sans: 'Plus Jakarta Sans', sans-serif;
   --font-display: 'Outfit', sans-serif;
   
-  --shadow-soft: 0 12px 40px -12px rgba(166, 145, 125, 0.12);
-  --shadow-clay: 12px 12px 24px rgba(166, 145, 125, 0.08), -12px -12px 24px rgba(255, 255, 255, 1);
-  --shadow-elevated: 0 20px 50px -15px rgba(0, 0, 0, 0.08);
+  --shadow-soft: 0 10px 30px -10px rgba(166, 145, 125, 0.15);
+  --shadow-clay: 8px 8px 16px rgba(166, 145, 125, 0.1), -8px -8px 16px rgba(255, 255, 255, 0.8);
 }
 
 @layer base {
@@ -51,29 +50,26 @@
     @apply font-sans antialiased bg-background text-foreground h-full overflow-hidden;
   }
   #root {
-    @apply h-full w-full flex justify-center items-center bg-zinc-100;
+    @apply h-full w-full flex justify-center items-center bg-zinc-200;
   }
 }
 
 @layer components {
   .mobile-container {
-    @apply w-full h-full sm:h-[844px] sm:w-[390px] bg-background sm:rounded-[48px] shadow-2xl overflow-hidden relative flex flex-col;
-    box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.2);
+    @apply w-full h-full sm:h-[844px] sm:w-[390px] bg-background sm:rounded-[40px] shadow-2xl overflow-hidden relative flex flex-col;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
   }
   
   .clay-card {
-    @apply bg-card rounded-[32px] border border-white shadow-[var(--shadow-clay)];
+    @apply bg-card rounded-2xl border border-white/50 shadow-[var(--shadow-clay)];
   }
 
-  .glass-card {
-    @apply bg-white/70 backdrop-blur-md border border-white/40 shadow-soft;
-  }
-
-  .section-spacing {
-    @apply space-y-8;
+  .clay-button {
+    @apply bg-primary text-white rounded-xl shadow-[var(--shadow-clay)] active:scale-95 transition-transform;
   }
 }
 
+/* Hide scrollbar for clean mobile look */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

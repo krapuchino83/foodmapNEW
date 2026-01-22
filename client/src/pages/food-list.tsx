@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useRoute } from "wouter";
-import { ArrowLeft, Search, Heart } from "lucide-react";
+import { ArrowLeft, Search, Heart, Filter } from "lucide-react";
 import { FOODS, CATEGORIES, Food } from "@/data/foods";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -41,32 +41,32 @@ export default function FoodListScreen() {
   });
 
   return (
-    <div className="h-full px-6 pt-10 pb-24 bg-[#FBF9F6] flex flex-col">
+    <div className="h-full px-6 pt-6 pb-24 bg-[#FBF9F6] flex flex-col">
       {/* Header */}
-      <div className="flex items-center gap-6 mb-8">
+      <div className="flex items-center gap-4 mb-6">
         <Link href="/catalog">
-          <button className="w-12 h-12 rounded-[20px] bg-white shadow-soft flex items-center justify-center text-[#1A1A1A] active:scale-95 transition-transform border border-white hover:bg-secondary/10">
-            <ArrowLeft size={22} />
+          <button className="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center text-[#1A1A1A] active:scale-95 transition-transform border border-white hover:bg-secondary/10">
+            <ArrowLeft size={20} />
           </button>
         </Link>
-        <h1 className="text-3xl font-display font-black text-[#1A1A1A] flex items-center gap-3">
-          <span className="text-4xl">{category?.icon}</span> {category?.name || "Продукты"}
+        <h1 className="text-2xl font-display font-bold text-[#1A1A1A] flex items-center gap-2">
+          {category?.icon} {category?.name || "Продукты"}
         </h1>
       </div>
 
       {/* Search & Filter */}
-      <div className="space-y-6 mb-8">
+      <div className="space-y-4 mb-6">
         <div className="relative">
-          <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-muted-foreground h-5 w-5" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground h-4 w-4" />
           <input 
-            className="w-full bg-white h-14 pl-12 pr-6 rounded-[24px] shadow-sm border border-white text-base font-bold outline-none focus:ring-4 focus:ring-primary/10 transition-all placeholder:font-medium" 
+            className="w-full bg-white h-12 pl-10 pr-4 rounded-2xl shadow-sm border border-white text-sm outline-none focus:ring-2 focus:ring-primary/10 transition-all" 
             placeholder={`Поиск в категории ${category?.name}...`}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
 
-        <div className="flex gap-3 overflow-x-auto no-scrollbar pb-2 -mx-6 px-6">
+        <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
           {[
             { id: "all", label: "Все" },
             { id: "low", label: "🟢 Низкий" },
@@ -78,10 +78,10 @@ export default function FoodListScreen() {
               key={f.id}
               onClick={() => setFilter(f.id as FilterType)}
               className={cn(
-                "px-5 py-2.5 rounded-[18px] text-xs font-black whitespace-nowrap transition-all border flex items-center justify-center",
+                "px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-colors border shadow-sm",
                 filter === f.id 
-                  ? "bg-[#1A1A1A] text-white border-[#1A1A1A] shadow-lg scale-105" 
-                  : "bg-white text-foreground border-white shadow-sm hover:scale-105"
+                  ? "bg-primary text-white border-primary shadow-lg shadow-orange-200" 
+                  : "bg-white text-foreground border-white hover:bg-secondary/10"
               )}
             >
               {f.label}
@@ -91,13 +91,13 @@ export default function FoodListScreen() {
       </div>
 
       {/* List */}
-      <div className="flex-1 overflow-y-auto space-y-4 pb-20 -mx-6 px-6 no-scrollbar">
+      <div className="flex-1 overflow-y-auto space-y-3 pb-20 -mx-6 px-6">
         {filteredFoods.map((food, index) => {
           const status = getStatus(food);
           const statusColor = 
-            status === 'low' ? 'bg-green-500 shadow-[0_0_10px_rgba(34,197,94,0.4)]' :
-            status === 'portion' ? 'bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.4)]' :
-            'bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.4)]';
+            status === 'low' ? 'bg-green-500 shadow-green-200' :
+            status === 'portion' ? 'bg-amber-400 shadow-amber-200' :
+            'bg-red-500 shadow-red-200';
             
           return (
             <Link key={food.id} href={`/food/${food.id}`}>
@@ -105,27 +105,23 @@ export default function FoodListScreen() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.05 }}
-                className="bg-white p-5 rounded-[32px] shadow-sm border border-white flex items-center gap-5 active:scale-[0.98] transition-transform hover:shadow-lg cursor-pointer group"
+                className="bg-white p-4 rounded-[24px] shadow-sm border border-white flex items-center gap-4 active:scale-[0.98] transition-transform hover:shadow-md cursor-pointer"
               >
-                <div className="w-16 h-16 bg-slate-50 rounded-[22px] flex items-center justify-center text-4xl shrink-0 shadow-inner group-hover:scale-110 transition-transform duration-300">
+                <div className="w-14 h-14 bg-secondary/10 rounded-2xl flex items-center justify-center text-3xl shrink-0">
                   {food.image}
                 </div>
                 
                 <div className="flex-1 min-w-0">
-                  <h3 className="font-black text-[#1A1A1A] truncate text-lg mb-1">{food.name}</h3>
-                  <div className="flex items-center gap-2">
-                    <div className={`w-2.5 h-2.5 rounded-full ${statusColor}`} />
-                    <span className="text-xs font-bold text-muted-foreground uppercase tracking-wide">
+                  <h3 className="font-bold text-[#1A1A1A] truncate text-base">{food.name}</h3>
+                  <div className="flex items-center gap-2 mt-1.5">
+                    <div className={`w-2 h-2 rounded-full ${statusColor} shadow-[0_0_8px_currentColor]`} />
+                    <span className="text-xs font-bold text-muted-foreground">
                       {status === 'low' ? 'Без ограничений' : status === 'portion' ? 'Осторожно' : 'Высокий риск'}
                     </span>
                   </div>
                 </div>
 
-                {food.isFavorite && (
-                  <div className="w-10 h-10 rounded-full bg-red-50 flex items-center justify-center">
-                    <Heart size={20} className="text-red-500 fill-red-500" />
-                  </div>
-                )}
+                {food.isFavorite && <Heart size={20} className="text-red-500 fill-red-500" />}
               </motion.div>
             </Link>
           );

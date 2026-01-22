@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useRoute } from "wouter";
-import { ArrowLeft, Heart, Plus, Info, ChevronDown } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { ArrowLeft, Heart, Plus, Info } from "lucide-react";
+import { motion } from "framer-motion";
 
 import { FOODS, CATEGORIES } from "@/data/foods";
 import { addToMeal, getActiveDate, getActiveSlot } from "@/lib/meal-storage";
@@ -136,42 +136,35 @@ export default function FoodDetailScreen() {
 
   return (
     <div className="h-full bg-[#FBF9F6] flex flex-col overflow-hidden">
-      <div className="flex-1 overflow-y-auto pb-28 no-scrollbar">
+      <div className="flex-1 overflow-y-auto pb-28">
         {/* Header */}
-        <div className="bg-white rounded-b-[48px] shadow-soft border-b border-white p-6 pb-10 relative overflow-hidden">
-          <div className="absolute top-0 right-0 opacity-[0.03] rotate-12 translate-x-10 -translate-y-10 pointer-events-none grayscale">
-            <span className="text-[200px]">{food.image}</span>
+        <div className="bg-white rounded-b-[40px] shadow-soft border-b border-white p-6 pb-8 relative overflow-hidden">
+          <div className="absolute top-0 right-0 opacity-5 -rotate-12 translate-x-10 -translate-y-5">
+            <span className="text-[150px]">{food.image}</span>
           </div>
 
-          <div className="flex justify-between items-center mb-8 relative z-10">
+          <div className="flex justify-between items-center mb-6 relative z-10">
             <Link href={`/catalog/${food.category}`}>
-              <button className="w-12 h-12 rounded-[20px] bg-white/80 backdrop-blur-xl shadow-sm flex items-center justify-center text-[#1A1A1A] active:scale-95 transition-transform border border-white">
-                <ArrowLeft size={22} />
+              <button className="w-10 h-10 rounded-xl bg-white/80 backdrop-blur shadow-sm flex items-center justify-center text-[#1A1A1A] active:scale-95 transition-transform border border-white">
+                <ArrowLeft size={20} />
               </button>
             </Link>
 
-            <button className="w-12 h-12 rounded-[20px] bg-white/80 backdrop-blur-xl shadow-sm flex items-center justify-center text-red-500 active:scale-95 transition-transform border border-white hover:bg-red-50">
-              <Heart size={22} />
+            <button className="w-10 h-10 rounded-xl bg-white/80 backdrop-blur shadow-sm flex items-center justify-center text-red-500 active:scale-95 transition-transform border border-white">
+              <Heart size={20} />
             </button>
           </div>
 
           <div className="flex flex-col items-center relative z-10">
-            <motion.div 
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              className="text-8xl mb-6 drop-shadow-2xl filter"
-            >
-              {food.image}
-            </motion.div>
-            
-            <h1 className="text-4xl font-display font-black text-[#1A1A1A] text-center mb-3 leading-tight">
+            <div className="text-6xl mb-4 drop-shadow-md">{food.image}</div>
+            <h1 className="text-3xl font-display font-bold text-[#1A1A1A] text-center mb-2">
               {food.name}
             </h1>
 
             {category && (
               <div className="flex items-center gap-2">
                 <span
-                  className={`px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-wider ${category.color} bg-opacity-10 border border-white/50 backdrop-blur-sm`}
+                  className={`px-3 py-1 rounded-full text-xs font-bold ${category.color} bg-opacity-10`}
                 >
                   {category.name}
                 </span>
@@ -180,28 +173,25 @@ export default function FoodDetailScreen() {
           </div>
         </div>
 
-        <div className="px-6 pt-8">
+        <div className="px-6 pt-6">
           {/* Status */}
-          <div className="bg-white rounded-[40px] p-8 shadow-soft border border-white mb-8 flex flex-col items-center gap-4 relative overflow-hidden">
-            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary/20 to-transparent opacity-50" />
-            
+          <div className="bg-white rounded-[32px] p-6 shadow-soft border border-white mb-6 flex flex-col items-center gap-3">
             <motion.div
               animate={{ backgroundColor: statusColor }}
-              className="w-full h-14 rounded-[24px] flex items-center justify-center text-white font-black text-xl shadow-lg transition-colors relative overflow-hidden"
+              className="w-full h-12 rounded-2xl flex items-center justify-center text-white font-bold text-lg shadow-inner transition-colors"
             >
-              <div className="absolute inset-0 bg-gradient-to-b from-white/20 to-transparent" />
-              <span className="relative z-10">
-                {viewMode === "traffic" ? getStatusText(maxScore) : `x${maxScore.toFixed(2)}`}
-              </span>
+              {viewMode === "traffic"
+                ? getStatusText(maxScore)
+                : `x${maxScore.toFixed(2)}`}
             </motion.div>
 
-            <div className="flex gap-2 w-full p-1 bg-secondary/10 rounded-[20px]">
+            <div className="flex gap-2 w-full">
               <button
                 onClick={() => setViewMode("traffic")}
                 className={
                   viewMode === "traffic"
-                    ? "flex-1 py-3 text-xs font-black rounded-[16px] bg-white text-[#1A1A1A] shadow-sm transition-all"
-                    : "flex-1 py-3 text-xs font-bold rounded-[16px] text-muted-foreground hover:text-[#1A1A1A] transition-all"
+                    ? "flex-1 py-2 text-xs font-bold rounded-xl bg-secondary/20 text-foreground"
+                    : "flex-1 py-2 text-xs font-bold rounded-xl text-muted-foreground"
                 }
               >
                 🚦 Светофор
@@ -210,121 +200,106 @@ export default function FoodDetailScreen() {
                 onClick={() => setViewMode("gradient")}
                 className={
                   viewMode === "gradient"
-                    ? "flex-1 py-3 text-xs font-black rounded-[16px] bg-white text-[#1A1A1A] shadow-sm transition-all"
-                    : "flex-1 py-3 text-xs font-bold rounded-[16px] text-muted-foreground hover:text-[#1A1A1A] transition-all"
+                    ? "flex-1 py-2 text-xs font-bold rounded-xl bg-secondary/20 text-foreground"
+                    : "flex-1 py-2 text-xs font-bold rounded-xl text-muted-foreground"
                 }
               >
                 🌈 Градиент
               </button>
             </div>
 
-            <div className="text-[10px] font-bold text-muted-foreground bg-secondary/5 px-3 py-1.5 rounded-lg border border-secondary/10">
-              Добавится в: <span className="text-[#1A1A1A] font-black uppercase">{activeSlot}</span>{" "}
+            <div className="text-[11px] font-bold text-muted-foreground">
+              Добавится в: <span className="text-[#1A1A1A]">{activeSlot}</span>{" "}
               • {activeDate}
             </div>
           </div>
 
           {/* Portion */}
-          <div className="mb-10 px-2">
-            <div className="flex justify-between items-end mb-6">
-              <label className="text-sm font-black text-muted-foreground uppercase tracking-wider">
+          <div className="mb-8">
+            <div className="flex justify-between items-end mb-4">
+              <label className="text-sm font-bold text-muted-foreground">
                 Размер порции
               </label>
-              <span className="text-4xl font-display font-black text-[#1A1A1A]">
-                {sliderValue} <span className="text-lg text-muted-foreground font-bold">г</span>
+              <span className="text-2xl font-display font-bold text-primary">
+                {sliderValue} <span className="text-sm">г</span>
               </span>
             </div>
 
-            <div className="relative h-12 flex items-center">
-              <input
-                type="range"
-                min={min}
-                max={max}
-                step={step}
-                value={sliderValue}
-                onChange={(e) =>
-                  setPortion(clamp(Number(e.target.value), min, max))
-                }
-                className="w-full h-4 bg-slate-100 rounded-full appearance-none cursor-pointer accent-[#1A1A1A] z-10 hover:bg-slate-200 transition-colors"
-              />
-              <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 flex justify-between px-1 pointer-events-none">
-                <div className="w-1 h-3 bg-slate-300 rounded-full" />
-                <div className="w-1 h-3 bg-slate-300 rounded-full" />
-                <div className="w-1 h-3 bg-slate-300 rounded-full" />
-              </div>
-            </div>
+            <input
+              type="range"
+              min={min}
+              max={max}
+              step={step}
+              value={sliderValue}
+              onChange={(e) =>
+                setPortion(clamp(Number(e.target.value), min, max))
+              }
+              className="w-full h-2 bg-secondary/20 rounded-lg appearance-none cursor-pointer accent-primary"
+            />
 
-            <div className="flex justify-between mt-1 text-xs font-bold text-slate-400 px-1">
-              <span>{min}г</span>
-              <span>{mid}г</span>
-              <span>{max}г</span>
+            <div className="flex justify-between mt-2 text-xs font-medium text-muted-foreground">
+              <span>{min}</span>
+              <span>{mid}</span>
+              <span>{max}</span>
             </div>
           </div>
 
           {/* FODMAP Bars */}
-          <div className="space-y-5 mb-8">
-            <h3 className="font-black text-lg text-[#1A1A1A] px-2">Детализация FODMAP</h3>
+          <div className="space-y-4 mb-8">
+            <h3 className="font-bold text-lg">Детализация</h3>
 
-            <div className="bg-white rounded-[32px] p-6 shadow-soft border border-white space-y-5">
-              {GROUPS.map((g) => {
-                const score = scores[g.key] ?? 0;
-                const isTrigger = score > 1.0;
-                const width = clamp(score * 100, 0, 100);
-                const barColor = isTrigger ? "#ef4444" : "#4ade80";
+            {GROUPS.map((g) => {
+              const score = scores[g.key] ?? 0;
+              const isTrigger = score > 1.0;
+              const width = clamp(score * 100, 0, 100);
+              const barColor = isTrigger ? "#ef4444" : "#4ade80";
 
-                return (
-                  <div key={g.key} className="space-y-2">
-                    <div className="flex justify-between text-xs font-black tracking-wide">
-                      <span
-                        className={
-                          isTrigger ? "text-red-500" : "text-slate-500"
-                        }
-                      >
-                        {g.label}
-                      </span>
-                      <span
-                        className={
-                          isTrigger ? "text-red-500 bg-red-50 px-1.5 py-0.5 rounded-md" : "text-slate-400"
-                        }
-                      >
-                        x{score.toFixed(2)}
-                      </span>
-                    </div>
-
-                    <div className="h-3 w-full bg-slate-50 rounded-full overflow-hidden border border-slate-100/50">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        animate={{ width: `${width}%`, backgroundColor: barColor }}
-                        transition={{ duration: 0.5 }}
-                        className="h-full rounded-full shadow-sm"
-                      />
-                    </div>
+              return (
+                <div key={g.key} className="space-y-1">
+                  <div className="flex justify-between text-xs font-bold">
+                    <span
+                      className={
+                        isTrigger ? "text-red-500" : "text-muted-foreground"
+                      }
+                    >
+                      {g.label}
+                    </span>
+                    <span
+                      className={
+                        isTrigger ? "text-red-500" : "text-muted-foreground"
+                      }
+                    >
+                      x{score.toFixed(2)}
+                    </span>
                   </div>
-                );
-              })}
-            </div>
+
+                  <div className="h-3 w-full bg-white rounded-full overflow-hidden shadow-inner">
+                    <div
+                      className="h-full rounded-full"
+                      style={{ width: `${width}%`, backgroundColor: barColor }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
           </div>
 
           {food.notes && (
-            <div className="bg-gradient-to-br from-amber-50 to-orange-50 rounded-[32px] p-6 flex gap-4 text-amber-900/80 text-sm leading-relaxed mb-8 border border-amber-100 shadow-sm">
-              <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0 shadow-sm text-amber-500">
-                <Info size={20} />
-              </div>
-              <div className="pt-1 font-medium">
-                {food.notes}
-              </div>
+            <div className="bg-orange-50 rounded-2xl p-4 flex gap-3 text-orange-800 text-sm leading-relaxed mb-8">
+              <Info className="shrink-0 mt-0.5" size={18} />
+              <span>{food.notes}</span>
             </div>
           )}
         </div>
       </div>
 
       {/* Bottom Button */}
-      <div className="absolute bottom-8 left-6 right-6 z-20">
+      <div className="absolute bottom-6 left-6 right-6 z-20">
         <button
           onClick={onAdd}
-          className="w-full h-16 bg-[#1A1A1A] text-white rounded-[32px] font-black text-lg shadow-2xl shadow-black/20 flex items-center justify-center gap-3 active:scale-95 transition-transform hover:bg-black"
+          className="w-full h-14 bg-[#1A1A1A] text-white rounded-[24px] font-bold shadow-xl shadow-black/20 flex items-center justify-center gap-2 active:scale-95 transition-transform"
         >
-          <Plus size={24} /> Добавить в приём
+          <Plus size={20} /> Добавить в приём
         </button>
       </div>
     </div>
