@@ -173,25 +173,25 @@ export default function FoodDetailScreen() {
           </div>
         </div>
 
-        <div className="px-6 pt-6">
-          {/* Status */}
-          <div className="bg-white rounded-[32px] p-6 shadow-soft border border-white mb-6 flex flex-col items-center gap-3">
+        <div className="px-6 pt-8 space-y-8">
+          {/* Status Badge */}
+          <div className="bg-white rounded-[40px] p-8 shadow-soft border border-white flex flex-col items-center gap-5">
             <motion.div
               animate={{ backgroundColor: statusColor }}
-              className="w-full h-12 rounded-2xl flex items-center justify-center text-white font-bold text-lg shadow-inner transition-colors"
+              className="w-full h-14 rounded-3xl flex items-center justify-center text-white font-bold text-xl shadow-inner transition-colors"
             >
               {viewMode === "traffic"
                 ? getStatusText(maxScore)
                 : `x${maxScore.toFixed(2)}`}
             </motion.div>
 
-            <div className="flex gap-2 w-full">
+            <div className="flex gap-3 w-full">
               <button
                 onClick={() => setViewMode("traffic")}
                 className={
                   viewMode === "traffic"
-                    ? "flex-1 py-2 text-xs font-bold rounded-xl bg-secondary/20 text-foreground"
-                    : "flex-1 py-2 text-xs font-bold rounded-xl text-muted-foreground"
+                    ? "flex-1 py-3 text-sm font-bold rounded-2xl bg-secondary/20 text-foreground transition-colors"
+                    : "flex-1 py-3 text-sm font-bold rounded-2xl text-muted-foreground hover:bg-secondary/10 transition-colors"
                 }
               >
                 🚦 Светофор
@@ -200,93 +200,97 @@ export default function FoodDetailScreen() {
                 onClick={() => setViewMode("gradient")}
                 className={
                   viewMode === "gradient"
-                    ? "flex-1 py-2 text-xs font-bold rounded-xl bg-secondary/20 text-foreground"
-                    : "flex-1 py-2 text-xs font-bold rounded-xl text-muted-foreground"
+                    ? "flex-1 py-3 text-sm font-bold rounded-2xl bg-secondary/20 text-foreground transition-colors"
+                    : "flex-1 py-3 text-sm font-bold rounded-2xl text-muted-foreground hover:bg-secondary/10 transition-colors"
                 }
               >
                 🌈 Градиент
               </button>
             </div>
 
-            <div className="text-[11px] font-bold text-muted-foreground">
+            <div className="text-xs font-bold text-muted-foreground bg-secondary/5 px-4 py-2 rounded-full">
               Добавится в: <span className="text-[#1A1A1A]">{activeSlot}</span>{" "}
               • {activeDate}
             </div>
           </div>
 
           {/* Portion */}
-          <div className="mb-8">
-            <div className="flex justify-between items-end mb-4">
-              <label className="text-sm font-bold text-muted-foreground">
+          <div className="space-y-4">
+            <div className="flex justify-between items-end px-1">
+              <label className="text-base font-bold text-muted-foreground">
                 Размер порции
               </label>
-              <span className="text-2xl font-display font-bold text-primary">
-                {sliderValue} <span className="text-sm">г</span>
+              <span className="text-3xl font-display font-bold text-primary">
+                {sliderValue} <span className="text-lg text-muted-foreground font-medium">г</span>
               </span>
             </div>
 
-            <input
-              type="range"
-              min={min}
-              max={max}
-              step={step}
-              value={sliderValue}
-              onChange={(e) =>
-                setPortion(clamp(Number(e.target.value), min, max))
-              }
-              className="w-full h-2 bg-secondary/20 rounded-lg appearance-none cursor-pointer accent-primary"
-            />
+            <div className="h-14 bg-white rounded-3xl p-2 shadow-sm border border-white flex items-center">
+              <input
+                type="range"
+                min={min}
+                max={max}
+                step={step}
+                value={sliderValue}
+                onChange={(e) =>
+                  setPortion(clamp(Number(e.target.value), min, max))
+                }
+                className="w-full h-4 bg-secondary/20 rounded-xl appearance-none cursor-pointer accent-primary hover:accent-primary/80 transition-all"
+              />
+            </div>
 
-            <div className="flex justify-between mt-2 text-xs font-medium text-muted-foreground">
-              <span>{min}</span>
-              <span>{mid}</span>
-              <span>{max}</span>
+            <div className="flex justify-between px-2 text-xs font-bold text-muted-foreground/60">
+              <span>{min}г</span>
+              <span>{mid}г</span>
+              <span>{max}г</span>
             </div>
           </div>
 
           {/* FODMAP Bars */}
-          <div className="space-y-4 mb-8">
-            <h3 className="font-bold text-lg">Детализация</h3>
+          <div className="space-y-6">
+            <h3 className="font-bold text-xl px-1">Детализация</h3>
 
-            {GROUPS.map((g) => {
-              const score = scores[g.key] ?? 0;
-              const isTrigger = score > 1.0;
-              const width = clamp(score * 100, 0, 100);
-              const barColor = isTrigger ? "#ef4444" : "#4ade80";
+            <div className="grid gap-5">
+              {GROUPS.map((g) => {
+                const score = scores[g.key] ?? 0;
+                const isTrigger = score > 1.0;
+                const width = clamp(score * 100, 0, 100);
+                const barColor = isTrigger ? "#ef4444" : "#4ade80";
 
-              return (
-                <div key={g.key} className="space-y-1">
-                  <div className="flex justify-between text-xs font-bold">
-                    <span
-                      className={
-                        isTrigger ? "text-red-500" : "text-muted-foreground"
-                      }
-                    >
-                      {g.label}
-                    </span>
-                    <span
-                      className={
-                        isTrigger ? "text-red-500" : "text-muted-foreground"
-                      }
-                    >
-                      x{score.toFixed(2)}
-                    </span>
+                return (
+                  <div key={g.key} className="space-y-2">
+                    <div className="flex justify-between text-sm font-bold px-1">
+                      <span
+                        className={
+                          isTrigger ? "text-red-500" : "text-muted-foreground"
+                        }
+                      >
+                        {g.label}
+                      </span>
+                      <span
+                        className={
+                          isTrigger ? "text-red-500" : "text-muted-foreground"
+                        }
+                      >
+                        x{score.toFixed(2)}
+                      </span>
+                    </div>
+
+                    <div className="h-4 w-full bg-white rounded-full overflow-hidden shadow-inner ring-1 ring-black/5">
+                      <div
+                        className="h-full rounded-full transition-all duration-500 ease-out"
+                        style={{ width: `${width}%`, backgroundColor: barColor }}
+                      />
+                    </div>
                   </div>
-
-                  <div className="h-3 w-full bg-white rounded-full overflow-hidden shadow-inner">
-                    <div
-                      className="h-full rounded-full"
-                      style={{ width: `${width}%`, backgroundColor: barColor }}
-                    />
-                  </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
 
           {food.notes && (
-            <div className="bg-orange-50 rounded-2xl p-4 flex gap-3 text-orange-800 text-sm leading-relaxed mb-8">
-              <Info className="shrink-0 mt-0.5" size={18} />
+            <div className="bg-orange-50/80 backdrop-blur-sm rounded-[32px] p-6 flex gap-4 text-orange-800 text-sm font-medium leading-relaxed shadow-sm border border-orange-100/50">
+              <Info className="shrink-0 mt-0.5 text-orange-600" size={20} />
               <span>{food.notes}</span>
             </div>
           )}

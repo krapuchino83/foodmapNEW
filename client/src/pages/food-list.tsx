@@ -91,7 +91,7 @@ export default function FoodListScreen() {
       </div>
 
       {/* List */}
-      <div className="flex-1 overflow-y-auto space-y-3 pb-20 -mx-6 px-6">
+      <div className="flex-1 overflow-y-auto space-y-4 pb-24 -mx-6 px-6 pt-2">
         {filteredFoods.map((food, index) => {
           const status = getStatus(food);
           const statusColor = 
@@ -105,23 +105,23 @@ export default function FoodListScreen() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.05 }}
-                className="bg-white p-4 rounded-[24px] shadow-sm border border-white flex items-center gap-4 active:scale-[0.98] transition-transform hover:shadow-md cursor-pointer"
+                className="bg-white p-5 rounded-[28px] shadow-sm border border-white flex items-center gap-5 active:scale-[0.98] transition-transform hover:shadow-md cursor-pointer"
               >
-                <div className="w-14 h-14 bg-secondary/10 rounded-2xl flex items-center justify-center text-3xl shrink-0">
+                <div className="w-16 h-16 bg-secondary/10 rounded-3xl flex items-center justify-center text-4xl shrink-0">
                   {food.image}
                 </div>
                 
-                <div className="flex-1 min-w-0">
-                  <h3 className="font-bold text-[#1A1A1A] truncate text-base">{food.name}</h3>
-                  <div className="flex items-center gap-2 mt-1.5">
-                    <div className={`w-2 h-2 rounded-full ${statusColor} shadow-[0_0_8px_currentColor]`} />
-                    <span className="text-xs font-bold text-muted-foreground">
+                <div className="flex-1 min-w-0 py-1">
+                  <h3 className="font-bold text-[#1A1A1A] truncate text-lg">{food.name}</h3>
+                  <div className="flex items-center gap-2.5 mt-2">
+                    <div className={`w-2.5 h-2.5 rounded-full ${statusColor} shadow-[0_0_8px_currentColor]`} />
+                    <span className="text-sm font-bold text-muted-foreground">
                       {status === 'low' ? 'Без ограничений' : status === 'portion' ? 'Осторожно' : 'Высокий риск'}
                     </span>
                   </div>
                 </div>
 
-                {food.isFavorite && <Heart size={20} className="text-red-500 fill-red-500" />}
+                {food.isFavorite && <Heart size={24} className="text-red-500 fill-red-500" />}
               </motion.div>
             </Link>
           );

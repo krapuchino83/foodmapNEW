@@ -62,19 +62,19 @@ export default function CatalogScreen() {
       </div>
 
       {/* Categories Grid */}
-      <div className="grid grid-cols-2 gap-4 pb-4 overflow-y-auto">
+      <div className="grid grid-cols-2 gap-6 pb-4 overflow-y-auto">
         {CATEGORIES.map((cat, index) => (
           <Link key={cat.id} href={`/catalog/${cat.id}`}>
             <motion.button
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: index * 0.05 }}
-              className="w-full aspect-[4/3] bg-white rounded-[24px] p-4 flex flex-col items-center justify-center gap-3 shadow-sm border border-white active:scale-95 transition-transform hover:shadow-md group"
+              className="w-full aspect-[4/3] bg-white rounded-[32px] p-6 flex flex-col items-center justify-center gap-4 shadow-sm border border-white active:scale-95 transition-transform hover:shadow-md group"
             >
-              <div className={`w-14 h-14 rounded-2xl flex items-center justify-center text-3xl ${cat.color} shadow-inner group-hover:scale-110 transition-transform`}>
+              <div className={`w-16 h-16 rounded-2xl flex items-center justify-center text-4xl ${cat.color} shadow-inner group-hover:scale-110 transition-transform`}>
                 {cat.icon}
               </div>
-              <span className="font-bold text-[#1A1A1A] text-sm">{cat.name}</span>
+              <span className="font-bold text-[#1A1A1A] text-base">{cat.name}</span>
             </motion.button>
           </Link>
         ))}
