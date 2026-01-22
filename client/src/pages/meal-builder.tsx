@@ -123,6 +123,26 @@ export default function MealBuilderScreen() {
   const elapsedMin = lastEaten ? Math.floor((nowTick - lastEaten) / 60000) : 0;
   const progress = Math.min(elapsedMin / 180, 1);
 
+  function clamp(n: number, min: number, max: number) {
+    return Math.max(min, Math.min(max, n));
+  }
+
+  function inc(food: any, current: number) {
+    const step = food.stepPortion ?? food.portionStep ?? (food.limits && Object.keys(food.limits).length > 0 ? 5 : 10);
+    const max = food.maxPortion ?? 500;
+    const next = clamp(current + step, 0, max);
+    updateMealItem(food.id, next, slot, dateISO);
+    reload();
+  }
+
+  function dec(food: any, current: number) {
+    const step = food.stepPortion ?? food.portionStep ?? (food.limits && Object.keys(food.limits).length > 0 ? 5 : 10);
+    const next = clamp(current - step, 0, 9999);
+    if (next <= 0) removeMealItem(food.id, slot, dateISO);
+    else updateMealItem(food.id, next, slot, dateISO);
+    reload();
+  }
+
   return (
     <div className="h-full flex flex-col px-6 pt-10 pb-[120px] bg-[#FBF9F6] overflow-y-auto no-scrollbar">
       {/* Header */}
@@ -220,22 +240,14 @@ export default function MealBuilderScreen() {
 
               <div className="flex items-center gap-2 bg-[#FBF9F6] rounded-2xl p-1.5 border border-white">
                 <button
-                  onClick={() => {
-                    const next = Math.max(0, portion - 10);
-                    if (next <= 0) removeMealItem(food.id, slot, dateISO);
-                    else updateMealItem(food.id, next, slot, dateISO);
-                    reload();
-                  }}
+                  onClick={() => dec(food, portion)}
                   className="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center text-[#1A1A1A] active:scale-90 transition-all border border-white"
                 >
                   <Minus size={16} />
                 </button>
                 <span className="text-sm font-black w-10 text-center">{portion}</span>
                 <button
-                  onClick={() => {
-                    updateMealItem(food.id, portion + 10, slot, dateISO);
-                    reload();
-                  }}
+                  onClick={() => inc(food, portion)}
                   className="w-10 h-10 rounded-xl bg-primary text-white shadow-md flex items-center justify-center active:scale-90 transition-all"
                 >
                   <Plus size={16} />

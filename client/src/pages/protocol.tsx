@@ -123,6 +123,35 @@ export default function ProtocolScreen() {
     });
   }, [dateISO, versionTick]);
 
+  const dayTotals = useMemo(() => {
+    const all: { food: any; portion: number }[] = [];
+    for (const s of perSlot) {
+      const raw = getMeal(s.slot, dateISO);
+      for (const it of raw) {
+        const food: any = FOODS.find((f: any) => f.id === it.foodId);
+        if (!food) continue;
+        all.push({ food, portion: it.portion });
+      }
+    }
+    return buildTotalsForItems(all);
+  }, [dateISO, versionTick, perSlot]);
+
+  const dayMaxScore = useMemo(() => {
+    let max = 0;
+    for (const g of GROUPS) max = Math.max(max, dayTotals[g.key]);
+    return max;
+  }, [dayTotals]);
+
+  const dayRisks = useMemo(() => {
+    return GROUPS.map((g) => ({
+      key: g.key,
+      label: g.label,
+      score: dayTotals[g.key] ?? 0,
+    }))
+      .filter((r) => r.score > 0)
+      .sort((a, b) => b.score - a.score);
+  }, [dayTotals]);
+
   const filled = perSlot.filter((s) => s.count > 0).length;
   const progressPct = Math.round((filled / MEAL_STEPS.length) * 100);
   const isToday = dateISO === getTodayLocalISO();
@@ -130,7 +159,7 @@ export default function ProtocolScreen() {
   return (
     <div className="h-full px-6 pt-10 pb-24 bg-[#FBF9F6] overflow-y-auto no-scrollbar">
       {/* Date Header */}
-      <header className="mb-10 text-center">
+      <header className="mb-8 text-center">
         <div className="flex items-center justify-center gap-6 mb-4">
           <button 
             onClick={() => { setActiveDate(addDaysISO(dateISO, -1)); setDateISOState(addDaysISO(dateISO, -1)); }}
@@ -167,6 +196,44 @@ export default function ProtocolScreen() {
            </button>
         </div>
       </header>
+
+      {/* Day Summary Card */}
+      <div className="bg-white rounded-[32px] p-6 shadow-soft border border-white mb-8 relative overflow-hidden">
+        <div className="absolute -right-4 -top-4 opacity-[0.05] pointer-events-none">
+          <Flame size={120} />
+        </div>
+        
+        <div className="relative z-10">
+           <div className="flex justify-between items-start mb-4">
+              <div>
+                <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.2em] block mb-1">
+                  Итог дня (Stacking)
+                </span>
+                <h2 className="text-3xl font-display font-black" style={{ color: statusColorHex(dayMaxScore) }}>
+                  {statusText(dayMaxScore)}
+                  <span className="text-sm text-muted-foreground ml-2">x{dayMaxScore.toFixed(2)}</span>
+                </h2>
+              </div>
+              <div className="w-12 h-12 rounded-2xl bg-orange-50 flex items-center justify-center text-orange-500">
+                <Flame size={24} />
+              </div>
+           </div>
+
+           <div className="flex flex-wrap gap-2">
+              {dayRisks.length > 0 ? (
+                dayRisks.slice(0, 4).map(r => (
+                  <div key={r.key} className={cn("px-2.5 py-1.5 rounded-xl text-[10px] font-black border", chipClass(r.score))}>
+                    {r.label} <span className="opacity-60">x{r.score.toFixed(2)}</span>
+                  </div>
+                ))
+              ) : (
+                <div className="px-3 py-1.5 rounded-xl text-[10px] font-black bg-slate-50 text-slate-400 border border-slate-100">
+                  Пока нет данных
+                </div>
+              )}
+           </div>
+        </div>
+      </div>
 
       {/* Timeline */}
       <div className="space-y-8 relative">
