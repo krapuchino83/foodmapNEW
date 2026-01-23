@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useRoute } from "wouter";
-import { ArrowLeft, Heart, Plus, Info } from "lucide-react";
+import { ArrowLeft, Heart, Plus, Info, Minus } from "lucide-react";
 import { motion } from "framer-motion";
 
 import { FOODS, CATEGORIES } from "@/data/foods";
@@ -16,24 +16,15 @@ function calculateScore(limit: number | undefined, portion: number) {
   return portion / limit;
 }
 
-function getStatusText(score: number) {
+function statusText(score: number) {
   if (score <= 1.0) return "Низкий";
   if (score <= 1.4) return "Средний";
   return "Высокий";
 }
 
-function getTrafficColor(score: number) {
-  if (score <= 1.0) return "#22c55e"; // green
-  if (score <= 1.4) return "#fbbf24"; // yellow
-  return "#ef4444"; // red
-}
-
-function getGradientColor(score: number) {
-  if (score <= 0.15) return "#22c55e";
-  if (score <= 0.45) return "#4ade80";
-  if (score <= 0.8) return "#84cc16";
-  if (score <= 1.0) return "#facc15";
-  if (score <= 1.4) return "#fb923c";
+function statusColor(score: number) {
+  if (score <= 1.0) return "#22c55e";
+  if (score <= 1.4) return "#facc15";
   return "#ef4444";
 }
 
@@ -46,20 +37,7 @@ const GROUPS = [
   { key: "mannitol", label: "Mannitol" },
 ] as const;
 
-type ViewMode = "traffic" | "gradient";
-
-export default function FoodDetailScreen() {
-  const [, setLocation] = useLocation();
-  const [, params] = useRoute("/food/:id");
-
-  const food: any = FOODS.find((f: any) => f.id === params?.id);
-  const category: any = CATEGORIES.find((c: any) => c.id === food?.category);
-
-  // ===== Portion rules (важно для чеснока и прочих "малых" продуктов) =====
-  // Если в данных нет явного шага, подбираем его по лимитам:
-  //  - minLimit <= 10г -> шаг 1г
-  //  - minLimit <= 50г -> шаг 5г
-  //  - иначе -> 10г
+function pickStepFromFood(food: any) {
   const stepFromFood =
     food?.stepPortion ?? food?.portionStep ?? food?.step ?? food?.portion_step;
 
@@ -68,45 +46,55 @@ export default function FoodDetailScreen() {
   ) as number[];
 
   const minLimit = limits.length ? Math.min(...limits) : null;
-
   const heuristicStep =
     minLimit == null ? 10 : minLimit <= 10 ? 1 : minLimit <= 50 ? 5 : 10;
 
-  const step = stepFromFood ?? heuristicStep;
+  return stepFromFood ?? heuristicStep;
+}
 
-  const min =
-    food?.minPortion ??
-    food?.portionMin ??
-    food?.min ??
-    food?.portion_min ??
-    step;
-
-  const max =
+function pickMaxFromFood(food: any) {
+  return (
     food?.maxPortion ??
     food?.portionMax ??
     food?.max ??
     food?.portion_max ??
-    500;
+    500
+  );
+}
 
-  const defaultPortion =
-    food?.defaultPortion ??
-    food?.portionDefault ??
-    food?.default ??
-    food?.portion_default ??
-    min;
+function pickDefaultPortion(food: any, step: number, max: number) {
+  const limits = GROUPS.map((g) => Number(food?.limits?.[g.key])).filter(
+    (n) => Number.isFinite(n) && n > 0,
+  ) as number[];
+  const minLimit = limits.length ? Math.min(...limits) : null;
 
-  // NOTE: порцию держим в state, но при смене продукта сбрасываем на defaultPortion.
-  const [portion, setPortion] = useState<number>(() => 100);
-  const [viewMode, setViewMode] = useState<ViewMode>("traffic");
+  if (minLimit != null) {
+    const target = Math.round((minLimit * 0.8) / step) * step;
+    return clamp(Math.max(step, target), 0, max);
+  }
+
+  return clamp(100, 0, max);
+}
+
+export default function FoodDetailScreen() {
+  const [, setLocation] = useLocation();
+  const [, params] = useRoute("/food/:id");
+
+  const food: any = FOODS.find((f: any) => f.id === params?.id);
+  const category: any = CATEGORIES.find((c: any) => c.id === food?.category);
+
+  if (!food) return <div className="p-6">Not Found</div>;
+
+  const step = useMemo(() => pickStepFromFood(food), [food]);
+  const max = useMemo(() => pickMaxFromFood(food), [food]);
+
+  const [portion, setPortion] = useState<number>(() =>
+    pickDefaultPortion(food, step, max),
+  );
 
   useEffect(() => {
-    if (!food) return;
-    setPortion(clamp(defaultPortion, min, max));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [params?.id]);
-
-  const activeSlot = getActiveSlot();
-  const activeDate = getActiveDate();
+    setPortion(pickDefaultPortion(food, step, max));
+  }, [food?.id, step, max]);
 
   const scores = useMemo(() => {
     const s: Record<string, number> = {};
@@ -117,193 +105,184 @@ export default function FoodDetailScreen() {
   }, [food, portion]);
 
   const maxScore = Math.max(...Object.values(scores));
-  const statusColor =
-    viewMode === "traffic"
-      ? getTrafficColor(maxScore)
-      : getGradientColor(maxScore);
+  const statusCol = statusColor(maxScore);
+
+  const activeSlot = getActiveSlot();
+  const activeDate = getActiveDate();
 
   function onAdd() {
-    // Добавляем в текущий слот (который выбран в Конструкторе)
-    addToMeal(food.id, clamp(portion, min, max), activeSlot, activeDate);
+    addToMeal(food.id, portion, activeSlot, activeDate);
     setLocation("/builder");
   }
 
-  if (!food) return <div className="p-6">Not Found</div>;
-
-  const sliderValue = clamp(portion, min, max);
-  const midRaw = (min + max) / 2;
-  const mid = clamp(Math.round(midRaw / step) * step, min, max);
-
   return (
-    <div className="h-full bg-[#FBF9F6] flex flex-col overflow-hidden">
+    <div className="h-full bg-[#F6F6F7] flex flex-col overflow-hidden">
       <div className="flex-1 overflow-y-auto pb-28">
-        {/* Header */}
-        <div className="bg-white rounded-b-[40px] shadow-soft border-b border-white p-6 pb-8 relative overflow-hidden">
-          <div className="absolute top-0 right-0 opacity-5 -rotate-12 translate-x-10 -translate-y-5">
-            <span className="text-[150px]">{food.image}</span>
-          </div>
-
-          <div className="flex justify-between items-center mb-6 relative z-10">
+        {/* Header (compact) */}
+        <div className="bg-white border-b border-slate-200 p-4">
+          <div className="flex items-center gap-3">
             <Link href={`/catalog/${food.category}`}>
-              <button className="w-10 h-10 rounded-xl bg-white/80 backdrop-blur shadow-sm flex items-center justify-center text-[#1A1A1A] active:scale-95 transition-transform border border-white">
-                <ArrowLeft size={20} />
+              <button
+                className="w-10 h-10 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-slate-900 active:scale-95 transition-transform"
+                title="Назад"
+              >
+                <ArrowLeft size={18} />
               </button>
             </Link>
 
-            <button className="w-10 h-10 rounded-xl bg-white/80 backdrop-blur shadow-sm flex items-center justify-center text-red-500 active:scale-95 transition-transform border border-white">
-              <Heart size={20} />
-            </button>
-          </div>
-
-          <div className="flex flex-col items-center relative z-10">
-            <div className="text-6xl mb-4 drop-shadow-md">{food.image}</div>
-            <h1 className="text-3xl font-display font-bold text-[#1A1A1A] text-center mb-2">
-              {food.name}
-            </h1>
-
-            {category && (
-              <div className="flex items-center gap-2">
-                <span
-                  className={`px-3 py-1 rounded-full text-xs font-bold ${category.color} bg-opacity-10`}
-                >
-                  {category.name}
-                </span>
+            <div className="flex items-center gap-3 min-w-0 flex-1">
+              <div className="w-11 h-11 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center text-2xl shrink-0">
+                {food.image}
               </div>
-            )}
+
+              <div className="min-w-0">
+                <h1 className="text-base font-semibold text-slate-900 truncate">
+                  {food.name}
+                </h1>
+
+                {category && (
+                  <div className="mt-0.5">
+                    <span className="inline-flex px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-slate-50 border border-slate-200 text-slate-700">
+                      {category.name}
+                    </span>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <button
+              className="w-10 h-10 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-red-500 active:scale-95 transition-transform"
+              title="В избранное"
+            >
+              <Heart size={18} />
+            </button>
           </div>
         </div>
 
-        <div className="px-6 pt-8 space-y-8">
-          {/* Status Badge */}
-          <div className="bg-white rounded-[40px] p-8 shadow-soft border border-white flex flex-col items-center gap-5">
-            <motion.div
-              animate={{ backgroundColor: statusColor }}
-              className="w-full h-14 rounded-3xl flex items-center justify-center text-white font-bold text-xl shadow-inner transition-colors"
-            >
-              {viewMode === "traffic"
-                ? getStatusText(maxScore)
-                : `x${maxScore.toFixed(2)}`}
-            </motion.div>
-
-            <div className="flex gap-3 w-full">
-              <button
-                onClick={() => setViewMode("traffic")}
-                className={
-                  viewMode === "traffic"
-                    ? "flex-1 py-3 text-sm font-bold rounded-2xl bg-secondary/20 text-foreground transition-colors"
-                    : "flex-1 py-3 text-sm font-bold rounded-2xl text-muted-foreground hover:bg-secondary/10 transition-colors"
-                }
-              >
-                🚦 Светофор
-              </button>
-              <button
-                onClick={() => setViewMode("gradient")}
-                className={
-                  viewMode === "gradient"
-                    ? "flex-1 py-3 text-sm font-bold rounded-2xl bg-secondary/20 text-foreground transition-colors"
-                    : "flex-1 py-3 text-sm font-bold rounded-2xl text-muted-foreground hover:bg-secondary/10 transition-colors"
-                }
-              >
-                🌈 Градиент
-              </button>
+        <div className="px-5 pt-5 space-y-4">
+          {/* Status */}
+          <div className="bg-white rounded-3xl border border-slate-200 p-4">
+            <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-widest">
+              Риск по порции
             </div>
 
-            <div className="text-xs font-bold text-muted-foreground bg-secondary/5 px-4 py-2 rounded-full">
-              Добавится в: <span className="text-[#1A1A1A]">{activeSlot}</span>{" "}
+            <motion.div
+              animate={{ backgroundColor: statusCol }}
+              className="mt-2 w-full h-12 rounded-2xl flex items-center justify-center text-white font-semibold text-lg shadow-inner transition-colors"
+            >
+              {statusText(maxScore)}
+              <span className="ml-2 text-sm opacity-90">
+                x{maxScore.toFixed(2)}
+              </span>
+            </motion.div>
+
+            <div className="mt-2 text-[11px] font-medium text-slate-500">
+              Добавится в: <span className="text-slate-900">{activeSlot}</span>{" "}
               • {activeDate}
             </div>
           </div>
 
           {/* Portion */}
-          <div className="space-y-4">
-            <div className="flex justify-between items-end px-1">
-              <label className="text-base font-bold text-muted-foreground">
-                Размер порции
-              </label>
-              <span className="text-3xl font-display font-bold text-primary">
-                {sliderValue} <span className="text-lg text-muted-foreground font-medium">г</span>
-              </span>
+          <div className="bg-white rounded-3xl border border-slate-200 p-4">
+            <div className="flex justify-between items-end">
+              <div>
+                <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-widest">
+                  Порция
+                </div>
+                <div className="text-sm font-medium text-slate-600 mt-1">
+                  шаг: {step}г • max: {max}г
+                </div>
+              </div>
+
+              <div className="text-2xl font-semibold text-slate-900">
+                {portion} <span className="text-sm text-slate-500">г</span>
+              </div>
             </div>
 
-            <div className="h-14 bg-white rounded-3xl p-2 shadow-sm border border-white flex items-center">
+            <div className="mt-3 flex items-center gap-2">
+              <button
+                onClick={() => setPortion((p) => clamp(p - step, 0, max))}
+                className="w-10 h-10 rounded-2xl bg-white border border-slate-200 flex items-center justify-center active:scale-95 transition-transform"
+                title={`- ${step}г`}
+              >
+                <Minus size={16} />
+              </button>
+
               <input
                 type="range"
-                min={min}
+                min="0"
                 max={max}
                 step={step}
-                value={sliderValue}
-                onChange={(e) =>
-                  setPortion(clamp(Number(e.target.value), min, max))
-                }
-                className="w-full h-4 bg-secondary/20 rounded-xl appearance-none cursor-pointer accent-primary hover:accent-primary/80 transition-all"
+                value={portion}
+                onChange={(e) => setPortion(Number(e.target.value))}
+                className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900"
               />
+
+              <button
+                onClick={() => setPortion((p) => clamp(p + step, 0, max))}
+                className="w-10 h-10 rounded-2xl bg-[#111827] text-white flex items-center justify-center active:scale-95 transition-transform"
+                title={`+ ${step}г`}
+              >
+                <Plus size={16} />
+              </button>
             </div>
 
-            <div className="flex justify-between px-2 text-xs font-bold text-muted-foreground/60">
-              <span>{min}г</span>
-              <span>{mid}г</span>
-              <span>{max}г</span>
+            <div className="flex justify-between mt-2 text-xs font-medium text-slate-400">
+              <span>0</span>
+              <span>{Math.round(max / 2)}</span>
+              <span>{max}</span>
             </div>
           </div>
 
-          {/* FODMAP Bars */}
-          <div className="space-y-6">
-            <h3 className="font-bold text-xl px-1">Детализация</h3>
+          {/* Details */}
+          <div className="bg-white rounded-3xl border border-slate-200 p-4">
+            <div className="text-sm font-semibold text-slate-900">
+              Детализация
+            </div>
 
-            <div className="grid gap-5">
+            <div className="mt-3 space-y-3">
               {GROUPS.map((g) => {
                 const score = scores[g.key] ?? 0;
-                const isTrigger = score > 1.0;
                 const width = clamp(score * 100, 0, 100);
-                const barColor = isTrigger ? "#ef4444" : "#4ade80";
+                const col = statusColor(score);
 
                 return (
-                  <div key={g.key} className="space-y-2">
-                    <div className="flex justify-between text-sm font-bold px-1">
-                      <span
-                        className={
-                          isTrigger ? "text-red-500" : "text-muted-foreground"
-                        }
-                      >
-                        {g.label}
-                      </span>
-                      <span
-                        className={
-                          isTrigger ? "text-red-500" : "text-muted-foreground"
-                        }
-                      >
+                  <div key={g.key}>
+                    <div className="flex justify-between text-[11px] font-medium">
+                      <span className="text-slate-600">{g.label}</span>
+                      <span className="text-slate-600">
                         x{score.toFixed(2)}
                       </span>
                     </div>
 
-                    <div className="h-4 w-full bg-white rounded-full overflow-hidden shadow-inner ring-1 ring-black/5">
+                    <div className="mt-1 h-2 w-full bg-slate-100 rounded-full overflow-hidden border border-slate-200">
                       <div
-                        className="h-full rounded-full transition-all duration-500 ease-out"
-                        style={{ width: `${width}%`, backgroundColor: barColor }}
+                        className="h-full rounded-full"
+                        style={{ width: `${width}%`, backgroundColor: col }}
                       />
                     </div>
                   </div>
                 );
               })}
             </div>
-          </div>
 
-          {food.notes && (
-            <div className="bg-orange-50/80 backdrop-blur-sm rounded-[32px] p-6 flex gap-4 text-orange-800 text-sm font-medium leading-relaxed shadow-sm border border-orange-100/50">
-              <Info className="shrink-0 mt-0.5 text-orange-600" size={20} />
-              <span>{food.notes}</span>
-            </div>
-          )}
+            {food.notes && (
+              <div className="mt-4 bg-slate-50 rounded-2xl border border-slate-200 p-3 flex gap-2 text-slate-700 text-sm leading-relaxed">
+                <Info className="shrink-0 mt-0.5" size={16} />
+                <span>{food.notes}</span>
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
       {/* Bottom Button */}
-      <div className="absolute bottom-6 left-6 right-6 z-20">
+      <div className="absolute bottom-6 left-5 right-5 z-20">
         <button
           onClick={onAdd}
-          className="w-full h-14 bg-[#1A1A1A] text-white rounded-[24px] font-bold shadow-xl shadow-black/20 flex items-center justify-center gap-2 active:scale-95 transition-transform"
+          className="w-full h-14 bg-[#111827] text-white rounded-3xl font-semibold shadow-xl shadow-black/10 flex items-center justify-center gap-2 active:scale-95 transition-transform"
         >
-          <Plus size={20} /> Добавить в приём
+          <Plus size={18} /> Добавить в приём
         </button>
       </div>
     </div>

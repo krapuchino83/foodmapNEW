@@ -1,5 +1,13 @@
 import { motion } from "framer-motion";
-import { Plus, Minus, ChefHat, Info, Trash2, Clock } from "lucide-react";
+import {
+  Plus,
+  Minus,
+  ChefHat,
+  Info,
+  Trash2,
+  Clock,
+  ChevronDown,
+} from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useLocation } from "wouter";
 
@@ -28,6 +36,7 @@ const GROUPS = [
 ] as const;
 
 type GroupKey = (typeof GROUPS)[number]["key"];
+type FocusKey = GroupKey | "none";
 
 const SLOTS: { key: MealSlot; label: string; emoji: string }[] = [
   { key: "breakfast", label: "Завтрак", emoji: "🍳" },
@@ -52,45 +61,23 @@ function calculateScore(limit: number | undefined, portion: number) {
   return portion / limit;
 }
 
-function statusColorHex(score: number) {
-  if (score <= 1.0) return "#22c55e";
-  if (score <= 1.4) return "#facc15";
-  return "#ef4444";
-}
-
 function statusText(score: number) {
   if (score <= 1.0) return "Низкий";
   if (score <= 1.4) return "Средний";
   return "Высокий";
 }
 
-function chipTone(score: number) {
-  if (score <= 0) return "none" as const;
-  if (score <= 1.0) return "green" as const;
-  if (score <= 1.4) return "yellow" as const;
-  return "red" as const;
+function statusColor(score: number) {
+  if (score <= 1.0) return "#22c55e";
+  if (score <= 1.4) return "#facc15";
+  return "#ef4444";
 }
 
 function chipClass(score: number) {
-  const tone = chipTone(score);
-  if (tone === "green")
-    return "bg-green-50 text-green-700 border border-green-100";
-  if (tone === "yellow")
-    return "bg-yellow-50 text-yellow-800 border border-yellow-200";
-  if (tone === "red") return "bg-red-50 text-red-600 border border-red-100";
-  return "bg-slate-50 text-slate-500 border border-slate-100";
-}
-
-function ringClass(score: number) {
-  const tone = chipTone(score);
-  if (tone === "green") return "ring-2 ring-green-200";
-  if (tone === "yellow") return "ring-2 ring-yellow-200";
-  if (tone === "red") return "ring-2 ring-red-200";
-  return "ring-2 ring-slate-200";
-}
-
-function groupLabel(key: GroupKey) {
-  return GROUPS.find((g) => g.key === key)?.label ?? key;
+  if (score <= 0) return "bg-slate-50 text-slate-500 border-slate-100";
+  if (score <= 1.0) return "bg-green-50 text-green-700 border-green-100";
+  if (score <= 1.4) return "bg-yellow-50 text-yellow-800 border-yellow-200";
+  return "bg-red-50 text-red-600 border-red-100";
 }
 
 function formatAgo(msAgo: number) {
@@ -115,8 +102,7 @@ export default function MealBuilderScreen() {
   const [dateISO, setDateISO] = useState<string>(() => getActiveDate());
   const [items, setItems] = useState<MealItem[]>([]);
   const [nowTick, setNowTick] = useState<number>(() => Date.now());
-
-  const [focusGroup, setFocusGroup] = useState<GroupKey | null>(null);
+  const [focus, setFocus] = useState<FocusKey>("none");
 
   function reload() {
     const d = getActiveDate();
@@ -156,61 +142,55 @@ export default function MealBuilderScreen() {
       .filter(Boolean) as { food: any; portion: number }[];
   }, [items]);
 
-  // totals = сумма (portion / limit) по каждой группе
   const totals = useMemo(() => {
     const t = {} as Record<GroupKey, number>;
     for (const g of GROUPS) t[g.key] = 0;
 
     for (const row of ingredients) {
       for (const g of GROUPS) {
-        t[g.key] += calculateScore(row.food.limits?.[g.key], row.portion);
+        t[g.key] += calculateScore(row.food?.limits?.[g.key], row.portion);
       }
     }
     return t;
   }, [ingredients]);
 
-  const focusMealTotal = useMemo(() => {
-    if (!focusGroup) return 0;
-    return totals[focusGroup] ?? 0;
-  }, [focusGroup, totals]);
-
-  const topSources = useMemo(() => {
-    if (!focusGroup) return [];
-    if (focusMealTotal <= 0.0001) return [];
-
-    return ingredients
-      .map(({ food, portion }) => ({
-        id: food.id as string,
-        name: food.name as string,
-        image: food.image as string,
-        portion: portion as number,
-        score: calculateScore(food.limits?.[focusGroup], portion),
-      }))
-      .filter((x) => x.score > 0)
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 3);
-  }, [focusGroup, focusMealTotal, ingredients]);
-
-  // Данные для "итога" (показываем ВСЕ группы, не только один "главный риск")
-  const { maxScore, groupStats, overflowStats } = useMemo(() => {
+  const { maxScore, topRisks } = useMemo(() => {
     const stats = GROUPS.map((g) => ({
       key: g.key,
       label: g.label,
       score: totals[g.key] ?? 0,
-    }));
-
-    const max = Math.max(0, ...stats.map((s) => s.score));
+    })).filter((x) => x.score > 0);
 
     const over = stats
-      .filter((s) => s.score > 1.0)
+      .filter((x) => x.score > 1.0)
       .sort((a, b) => b.score - a.score);
 
-    return { maxScore: max, groupStats: stats, overflowStats: over };
+    const max = Math.max(0, ...GROUPS.map((g) => totals[g.key] ?? 0));
+
+    return {
+      maxScore: max,
+      topRisks: (over.length
+        ? over
+        : stats.sort((a, b) => b.score - a.score)
+      ).slice(0, 2),
+    };
   }, [totals]);
 
-  const badgeColor = statusColorHex(maxScore);
+  const lastEaten = getLastEatenTime(dateISO);
+  const msAgo = lastEaten ? nowTick - lastEaten : null;
 
-  const focusEnabled = focusGroup != null && focusMealTotal > 0.0001;
+  const targetMin = 180;
+  const hardMin = 240;
+  const elapsedMin = msAgo ? Math.floor(msAgo / 60000) : 0;
+  const pauseProgress = clamp(elapsedMin / targetMin, 0, 1);
+
+  const pauseStatus = !msAgo
+    ? { text: "Не отмечено", color: "#94a3b8" }
+    : elapsedMin >= hardMin
+      ? { text: "Ок", color: "#22c55e" }
+      : elapsedMin >= targetMin
+        ? { text: "Можно", color: "#84cc16" }
+        : { text: "Подожди", color: "#f59e0b" };
 
   function inc(foodId: string, current: number, step: number, max: number) {
     const next = clamp(current + step, 0, max);
@@ -230,53 +210,43 @@ export default function MealBuilderScreen() {
     setItems([]);
   }
 
-  const lastEaten = getLastEatenTime(dateISO);
-  const msAgo = lastEaten ? nowTick - lastEaten : null;
-
-  const targetMin = 180;
-  const hardMin = 240;
-
-  const elapsedMin = msAgo ? Math.floor(msAgo / 60000) : 0;
-  const progress = clamp(elapsedMin / targetMin, 0, 1);
-
-  const pauseStatus = !msAgo
-    ? { text: "Не отмечено", color: "#94a3b8" }
-    : elapsedMin >= hardMin
-      ? { text: "Ок, можно спокойно", color: "#22c55e" }
-      : elapsedMin >= targetMin
-        ? { text: "Уже можно", color: "#84cc16" }
-        : { text: "Лучше подождать", color: "#f59e0b" };
-
   return (
-    <div className="min-h-full flex flex-col px-6 pt-6 pb-[160px] bg-[#FBF9F6]">
+    <div className="min-h-full bg-[#F6F6F7] px-5 pt-5 pb-[160px]">
       {/* Header */}
-      <div className="flex justify-between items-center mb-4">
-        <h1 className="text-2xl font-display font-bold flex items-center gap-3">
-          <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white">
-            <ChefHat size={22} />
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-2xl bg-[#111827] text-white flex items-center justify-center">
+            <ChefHat size={20} />
           </div>
-          Конструктор
-        </h1>
+          <div>
+            <div className="text-lg font-semibold text-[#111827]">
+              Конструктор
+            </div>
+            <div className="text-[11px] font-medium text-slate-500">
+              {SLOT_LABEL[slot]} • {dateISO}
+            </div>
+          </div>
+        </div>
 
         <div className="flex items-center gap-2">
           <button
             onClick={onClearThisMeal}
-            className="text-muted-foreground hover:bg-white p-2 rounded-xl transition-colors border border-white shadow-sm"
-            title="Очистить текущий прием"
+            className="w-10 h-10 rounded-2xl bg-white border border-slate-200 text-slate-700 flex items-center justify-center active:scale-95 transition-transform"
+            title="Очистить текущий приём"
           >
             <Trash2 size={18} />
           </button>
           <button
-            className="text-primary hover:bg-orange-50 p-2 rounded-xl transition-colors"
+            className="w-10 h-10 rounded-2xl bg-white border border-slate-200 text-slate-700 flex items-center justify-center active:scale-95 transition-transform"
             title="Инфо"
           >
-            <Info size={20} />
+            <Info size={18} />
           </button>
         </div>
       </div>
 
-      {/* Tabs */}
-      <div className="bg-white rounded-[22px] p-3 border border-white shadow-sm mb-3">
+      {/* Slot tabs */}
+      <div className="mt-4 bg-white rounded-3xl border border-slate-200 p-2">
         <div className="flex gap-2 overflow-x-auto no-scrollbar">
           {SLOTS.map((s) => {
             const active = s.key === slot;
@@ -286,339 +256,309 @@ export default function MealBuilderScreen() {
                 onClick={() => onPickSlot(s.key)}
                 className={
                   active
-                    ? "px-4 py-2 rounded-2xl bg-[#1A1A1A] text-white font-extrabold text-xs flex items-center gap-2 border-2 border-[#1A1A1A]"
-                    : "px-4 py-2 rounded-2xl bg-white text-[#1A1A1A] font-extrabold text-xs flex items-center gap-2 border-2 border-slate-200"
+                    ? "px-4 py-2 rounded-2xl bg-[#111827] text-white font-semibold text-xs flex items-center gap-2 whitespace-nowrap"
+                    : "px-4 py-2 rounded-2xl bg-slate-50 text-slate-800 font-medium text-xs flex items-center gap-2 border border-slate-200 whitespace-nowrap"
                 }
               >
-                <span className="text-base">{s.emoji}</span>
+                <span className="text-sm">{s.emoji}</span>
                 {s.label}
               </button>
             );
           })}
         </div>
-
-        <div className="mt-2 text-[11px] font-bold text-muted-foreground">
-          Сейчас: <span className="text-[#1A1A1A]">{SLOT_LABEL[slot]}</span> •{" "}
-          {dateISO}
-        </div>
       </div>
 
-      {/* Pause timer card */}
-      <div className="bg-white rounded-[22px] p-4 border border-white shadow-sm mb-6">
+      {/* Summary */}
+      <div className="mt-4 bg-white rounded-3xl border border-slate-200 p-4">
         <div className="flex items-start justify-between gap-3">
-          <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-slate-100 flex items-center justify-center">
-              <Clock size={18} className="text-slate-600" />
+          <div>
+            <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-widest">
+              Итог по FODMAP (приём)
             </div>
-            <div>
-              <div className="text-sm font-extrabold text-[#1A1A1A]">
-                Пауза между приёмами
+
+            <div className="mt-1 flex items-baseline gap-2">
+              <div
+                className="text-2xl font-semibold"
+                style={{ color: statusColor(maxScore) }}
+              >
+                {statusText(maxScore)}
               </div>
-              <div className="text-xs text-muted-foreground font-bold mt-0.5">
-                Ориентир: 2-3ч, осторожнее: 3-4ч
+              <div className="text-sm font-medium text-slate-500">
+                x{maxScore.toFixed(2)}
               </div>
+            </div>
+
+            <div className="mt-2 flex flex-wrap gap-2">
+              {topRisks.length ? (
+                topRisks.map((r) => (
+                  <div
+                    key={r.key}
+                    className={`px-2 py-1 rounded-xl text-[10px] font-medium border ${chipClass(
+                      r.score,
+                    )}`}
+                    title={r.label}
+                  >
+                    {r.label}{" "}
+                    <span className="opacity-60">x{r.score.toFixed(2)}</span>
+                  </div>
+                ))
+              ) : (
+                <div className="px-2 py-1 rounded-xl text-[10px] font-medium border bg-green-50 text-green-700 border-green-100">
+                  Рисков нет
+                </div>
+              )}
             </div>
           </div>
 
-          <div className="text-right">
-            <div
-              className="text-xs font-extrabold"
-              style={{ color: pauseStatus.color }}
-            >
-              {pauseStatus.text}
-            </div>
-            <div className="text-[11px] text-muted-foreground font-bold mt-0.5">
-              {lastEaten
-                ? `Последний: ${formatClock(lastEaten)} • ${formatAgo(msAgo!)}`
-                : 'Нажми "Отметить сейчас"'}
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-3 h-2 w-full bg-slate-100 rounded-full overflow-hidden">
-          <div
-            className="h-full rounded-full"
-            style={{
-              width: `${Math.round(progress * 100)}%`,
-              backgroundColor: pauseStatus.color,
-            }}
-          />
-        </div>
-
-        <div className="mt-3 flex gap-2">
-          <button
-            onClick={() => setLastEatenTimeNow(dateISO)}
-            className="flex-1 h-10 rounded-2xl bg-[#1A1A1A] text-white font-extrabold text-xs shadow-sm active:scale-95 transition-transform"
-          >
-            Отметить прием сейчас
-          </button>
           <button
             onClick={() => setLocation("/catalog")}
-            className="flex-1 h-10 rounded-2xl bg-white border-2 border-slate-200 text-[#1A1A1A] font-extrabold text-xs active:scale-95 transition-transform"
+            className="h-10 px-4 rounded-2xl bg-[#111827] text-white font-semibold text-xs flex items-center gap-2 active:scale-95 transition-transform"
           >
-            Добавить продукты
+            <Plus size={16} />
+            Продукты
           </button>
         </div>
-      </div>
 
-      {/* Visual Bowl & Result Card */}
-      <div className="relative mb-10 flex flex-col items-center">
-        <div className="absolute top-0 opacity-10 pointer-events-none scale-75 select-none grayscale blur-[1px]">
-          <span className="text-[180px]">🥣</span>
-        </div>
-
-        <div className="bg-white px-8 py-6 rounded-[40px] shadow-soft border border-white flex flex-col items-center min-w-[300px] z-20 relative">
-          <span className="text-[10px] text-muted-foreground uppercase tracking-widest font-extrabold mb-2 bg-secondary/10 px-3 py-1 rounded-full">
-            Итог по FODMAP (текущий прием)
-          </span>
-
-          <div
-            className="text-4xl font-display font-black mb-4 flex items-baseline gap-2"
-            style={{ color: badgeColor }}
-          >
-            {statusText(maxScore)}
-            <span className="text-base text-muted-foreground font-bold">
-              x{maxScore.toFixed(2)}
+        {/* Advanced */}
+        <details className="mt-4 group">
+          <summary className="cursor-pointer list-none flex items-center justify-between text-xs font-medium text-slate-600 select-none">
+            <span className="flex items-center gap-2">
+              <ChevronDown
+                size={16}
+                className="transition-transform group-open:rotate-180"
+              />
+              Детали и фокус
             </span>
-          </div>
+            <span className="text-[11px] text-slate-400">не обязательно</span>
+          </summary>
 
-          {/* Сводка по ВСЕМ сахарам/группам за приём */}
-          <div className="flex flex-wrap justify-center gap-2 mt-2">
-            {groupStats.map((g) => {
-              const active = focusGroup === g.key;
-              return (
-                <button
-                  type="button"
-                  key={g.key}
-                  onClick={() =>
-                    setFocusGroup((cur) => (cur === g.key ? null : g.key))
-                  }
-                  className={`px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all active:scale-95 ${chipClass(
-                    g.score,
-                  )} ${active ? "ring-2 ring-black/10 scale-105 shadow-sm" : ""}`}
-                  title={
-                    g.score > 1
-                      ? `Перелёт: ${g.label}`
-                      : g.score > 0
-                        ? `${g.label} в норме`
-                        : `${g.label}: нет данных/0`
-                  }
-                >
-                  {g.label}
-                  <span className="opacity-60 text-[10px]">
-                    x{g.score.toFixed(2)}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          {focusGroup && (
-            <div className="mt-4 w-full bg-secondary/5 rounded-2xl p-4">
-              <div className="text-xs font-bold text-slate-600 mb-2 flex justify-between items-center">
-                <span>
-                  Фокус:{" "}
-                  <span className="text-[#1A1A1A] text-sm">{groupLabel(focusGroup)}</span>
-                  <span className="ml-2 text-slate-400">
-                    x{focusMealTotal.toFixed(2)}
-                  </span>
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setFocusGroup(null)}
-                  className="text-[10px] font-bold text-slate-500 hover:text-slate-700 bg-white px-2 py-1 rounded-lg border border-slate-100 shadow-sm"
-                >
-                  сбросить
-                </button>
-              </div>
-
-              {focusMealTotal <= 0.0001 ? (
-                <div className="text-xs font-bold text-slate-400 text-center py-2">
-                  В этом приёме почти нет {groupLabel(focusGroup)}.
-                </div>
-              ) : topSources.length > 0 ? (
-                <div className="w-full">
-                  <div className="text-[10px] font-extrabold text-muted-foreground mb-2 uppercase tracking-wide">
-                    Топ источники
+          <div className="mt-3 space-y-4">
+            <div className="flex flex-wrap gap-2">
+              {GROUPS.map((g) => {
+                const v = totals[g.key] ?? 0;
+                return (
+                  <div
+                    key={g.key}
+                    className={`px-2 py-1 rounded-xl text-[10px] font-medium border ${chipClass(
+                      v,
+                    )}`}
+                    title={g.label}
+                  >
+                    {g.label}{" "}
+                    <span className="opacity-60">x{v.toFixed(2)}</span>
                   </div>
-
-                  <div className="flex flex-col gap-2">
-                    {topSources.map((s) => (
-                      <div
-                        key={s.id}
-                        className="flex items-center justify-between gap-3 bg-white border border-slate-100 rounded-xl px-3 py-2 shadow-sm"
-                      >
-                        <div className="flex items-center gap-2 min-w-0">
-                          <span className="text-lg">{s.image}</span>
-                          <span className="truncate text-xs font-bold text-[#1A1A1A]">
-                            {s.name}
-                          </span>
-                        </div>
-
-                        <span
-                          className={`shrink-0 px-2 py-1 rounded-lg text-[10px] font-bold ${chipClass(
-                            s.score,
-                          )}`}
-                        >
-                          x{s.score.toFixed(2)}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ) : null}
+                );
+              })}
             </div>
-          )}
 
-          {overflowStats.length > 0 && (
-            <div className="mt-4 text-xs font-bold text-red-500 bg-red-50 px-3 py-2 rounded-xl border border-red-100 w-full text-center">
-              Перелёт:{" "}
-              {overflowStats
-                .slice(0, 3)
-                .map((x) => x.label)
-                .join(", ")}
-              {overflowStats.length > 3
-                ? ` + ещё ${overflowStats.length - 3}`
-                : ""}
+            <div className="flex items-center justify-between gap-3">
+              <div className="text-xs font-medium text-slate-600">Фокус</div>
+              <select
+                value={focus}
+                onChange={(e) => setFocus(e.target.value as FocusKey)}
+                className="h-10 px-3 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-800"
+              >
+                <option value="none">Нет</option>
+                {GROUPS.map((g) => (
+                  <option key={g.key} value={g.key}>
+                    {g.label}
+                  </option>
+                ))}
+              </select>
             </div>
-          )}
-        </div>
-      </div>
 
-      {/* Ingredients */}
-      <div className="space-y-5">
-        <div className="flex justify-between items-center px-2 mb-2">
-          <h3 className="font-bold text-lg text-[#1A1A1A]">
-            Ингредиенты
-          </h3>
-          <span className="text-xs font-bold text-primary bg-orange-50 px-3 py-1.5 rounded-xl">
-            {ingredients.length} добавлено
-          </span>
-        </div>
-
-        {ingredients.length === 0 && (
-          <div className="bg-white rounded-[28px] p-6 border border-white shadow-sm text-center text-sm text-muted-foreground">
-            Пусто. Открой продукт в каталоге и нажми "Добавить в прием".
-          </div>
-        )}
-
-        {ingredients.map(({ food, portion }) => {
-          const stepFromFood =
-            food.stepPortion ??
-            food.portionStep ??
-            food.step ??
-            food.portion_step;
-
-          const limits = GROUPS.map((g) => Number(food.limits?.[g.key])).filter(
-            (n) => Number.isFinite(n) && n > 0,
-          ) as number[];
-
-          const minLimit = limits.length ? Math.min(...limits) : null;
-          const heuristicStep =
-            minLimit == null
-              ? 10
-              : minLimit <= 10
-                ? 1
-                : minLimit <= 50
-                  ? 5
-                  : 10;
-
-          const step = stepFromFood ?? heuristicStep;
-          const max =
-            food.maxPortion ??
-            food.portionMax ??
-            food.max ??
-            food.portion_max ??
-            500;
-
-          const focusScore =
-            focusEnabled && focusGroup
-              ? calculateScore(food.limits?.[focusGroup], portion)
-              : null;
-
-          const focusRing = focusScore == null ? "" : ringClass(focusScore);
-          const focusFade =
-            focusScore != null && focusScore <= 0 ? "opacity-60" : "";
-
-          return (
-            <motion.div
-              key={food.id}
-              layout
-              className={`bg-white p-5 rounded-[28px] shadow-sm border border-white flex flex-col gap-3 group hover:shadow-md transition-all ${focusRing} ${focusFade}`}
-            >
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-4 flex-1 min-w-0">
-                  <div className="w-14 h-14 bg-amber-50 rounded-2xl flex items-center justify-center text-2xl shadow-inner group-hover:scale-110 transition-transform">
-                    {food.image}
+            <div className="bg-slate-50 rounded-2xl border border-slate-200 p-3">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-start gap-2">
+                  <div className="w-9 h-9 rounded-2xl bg-white border border-slate-200 flex items-center justify-center">
+                    <Clock size={16} className="text-slate-700" />
                   </div>
-                  <div className="min-w-0">
-                    <h4 className="font-extrabold text-[#1A1A1A] text-sm leading-snug break-words pr-2">
-                      {food.name}
-                    </h4>
-                    <div className="flex items-center gap-2 mt-0.5">
-                      <span className="text-[10px] font-bold text-muted-foreground">
-                        {portion}г
-                      </span>
-                      <div className="w-1 h-1 rounded-full bg-slate-200" />
-                      <button
-                        onClick={() => {
-                          removeMealItem(food.id, slot, dateISO);
-                          setItems(getMeal(slot, dateISO));
-                        }}
-                        className="text-[10px] font-bold text-red-500 hover:bg-red-50 px-2 py-1 rounded-lg"
-                      >
-                        удалить
-                      </button>
+                  <div>
+                    <div className="text-xs font-semibold text-slate-800">
+                      Пауза между приёмами
+                    </div>
+                    <div className="text-[11px] font-medium text-slate-500 mt-0.5">
+                      Ориентир: 2–3ч • Осторожнее: 3–4ч
                     </div>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1 bg-[#FBF9F6] rounded-2xl p-1.5 border border-white shadow-inner shrink-0">
-                  <button
-                    onClick={() => dec(food.id, portion, step)}
-                    className="w-8 h-8 rounded-xl bg-white shadow-sm flex items-center justify-center text-[#1A1A1A] hover:bg-orange-50 active:scale-90 transition-all border border-white"
+                <div className="text-right">
+                  <div
+                    className="text-xs font-semibold"
+                    style={{ color: pauseStatus.color }}
                   >
-                    <Minus size={14} />
-                  </button>
-
-                  <span className="text-sm font-black w-12 text-center text-[#1A1A1A]">
-                    {portion}
-                  </span>
-
-                  <button
-                    onClick={() => inc(food.id, portion, step, max)}
-                    className="w-8 h-8 rounded-xl bg-primary text-white shadow-md flex items-center justify-center hover:bg-orange-600 active:scale-90 transition-all"
-                  >
-                    <Plus size={14} />
-                  </button>
+                    {pauseStatus.text}
+                  </div>
+                  <div className="text-[11px] text-slate-500 font-medium mt-0.5">
+                    {lastEaten
+                      ? `Последний: ${formatClock(lastEaten)} • ${formatAgo(msAgo!)}`
+                      : 'Нажми "Отметить"'}
+                  </div>
                 </div>
               </div>
 
-              {focusEnabled && focusScore != null && focusScore > 0 && (
-                <div className="flex justify-end">
-                  <div
-                    className={`inline-flex px-2 py-1 rounded-lg text-[10px] font-bold items-center gap-1 ${chipClass(
-                      focusScore ?? 0,
-                    )}`}
-                  >
-                    {groupLabel(focusGroup)}
-                    <span className="opacity-60 text-[8px]">
-                      x{(focusScore ?? 0).toFixed(2)}
-                    </span>
+              <div className="mt-3 h-2 w-full bg-white rounded-full overflow-hidden border border-slate-200">
+                <div
+                  className="h-full rounded-full"
+                  style={{
+                    width: `${Math.round(pauseProgress * 100)}%`,
+                    backgroundColor: pauseStatus.color,
+                  }}
+                />
+              </div>
+
+              <div className="mt-3 flex gap-2">
+                <button
+                  onClick={() => setLastEatenTimeNow(dateISO)}
+                  className="flex-1 h-10 rounded-2xl bg-[#111827] text-white font-semibold text-xs active:scale-95 transition-transform"
+                >
+                  Отметить
+                </button>
+                <button
+                  onClick={() => setLocation("/protocol")}
+                  className="flex-1 h-10 rounded-2xl bg-white border border-slate-200 text-slate-800 font-medium text-xs active:scale-95 transition-transform"
+                >
+                  Протокол дня
+                </button>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      {/* Ingredients */}
+      <div className="mt-6">
+        <div className="flex items-center justify-between px-1">
+          <div className="text-xs font-semibold text-slate-500 uppercase tracking-widest">
+            Ингредиенты
+          </div>
+          <div className="text-xs font-medium text-slate-600">
+            {ingredients.length} шт
+          </div>
+        </div>
+
+        <div className="mt-3 space-y-3">
+          {ingredients.length === 0 && (
+            <div className="bg-white rounded-3xl border border-slate-200 p-5 text-sm font-medium text-slate-500">
+              Пока пусто. Добавь продукт из каталога.
+            </div>
+          )}
+
+          {ingredients.map(({ food, portion }) => {
+            const stepFromFood =
+              food.stepPortion ??
+              food.portionStep ??
+              food.step ??
+              food.portion_step;
+
+            const limits = GROUPS.map((g) =>
+              Number(food.limits?.[g.key]),
+            ).filter((n) => Number.isFinite(n) && n > 0) as number[];
+
+            const minLimit = limits.length ? Math.min(...limits) : null;
+            const heuristicStep =
+              minLimit == null
+                ? 10
+                : minLimit <= 10
+                  ? 1
+                  : minLimit <= 50
+                    ? 5
+                    : 10;
+
+            const step = stepFromFood ?? heuristicStep;
+            const max =
+              food.maxPortion ??
+              food.portionMax ??
+              food.max ??
+              food.portion_max ??
+              500;
+
+            const focusScore =
+              focus === "none"
+                ? null
+                : calculateScore(food.limits?.[focus], portion);
+
+            return (
+              <motion.div
+                key={food.id}
+                layout
+                className="bg-white rounded-3xl border border-slate-200 p-4"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center text-2xl shrink-0">
+                      {food.image}
+                    </div>
+
+                    <div className="min-w-0">
+                      <div className="font-semibold text-slate-900 text-sm truncate">
+                        {food.name}
+                      </div>
+                      <div className="mt-1 flex items-center gap-2 flex-wrap">
+                        <span className="text-[11px] font-medium text-slate-500">
+                          {portion}г
+                        </span>
+
+                        <button
+                          onClick={() => {
+                            removeMealItem(food.id, slot, dateISO);
+                            setItems(getMeal(slot, dateISO));
+                          }}
+                          className="text-[11px] font-semibold text-red-600 hover:bg-red-50 px-2 py-1 rounded-xl"
+                        >
+                          удалить
+                        </button>
+
+                        {focusScore != null && (
+                          <span
+                            className={`text-[10px] font-medium px-2 py-1 rounded-xl border ${chipClass(
+                              focusScore,
+                            )}`}
+                            title="Фокус"
+                          >
+                            {String(focus).toUpperCase()} x
+                            {focusScore.toFixed(2)}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-1 rounded-2xl bg-slate-50 border border-slate-200 p-1.5 shrink-0">
+                    <button
+                      onClick={() => dec(food.id, portion, step)}
+                      className="w-9 h-9 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-slate-900 active:scale-95 transition-transform"
+                      title={`- ${step}г`}
+                    >
+                      <Minus size={14} />
+                    </button>
+
+                    <div className="w-12 text-center font-semibold text-slate-900">
+                      {portion}
+                    </div>
+
+                    <button
+                      onClick={() => inc(food.id, portion, step, max)}
+                      className="w-9 h-9 rounded-2xl bg-[#111827] text-white flex items-center justify-center active:scale-95 transition-transform"
+                      title={`+ ${step}г`}
+                    >
+                      <Plus size={14} />
+                    </button>
                   </div>
                 </div>
-              )}
-            </motion.div>
-          );
-        })}
+              </motion.div>
+            );
+          })}
 
-        <button
-          onClick={() => setLocation("/catalog")}
-          className="w-full py-5 rounded-[28px] border-2 border-dashed border-primary/20 bg-white/60 text-primary font-extrabold text-sm hover:bg-primary/5 hover:border-primary/40 transition-all flex items-center justify-center gap-2"
-        >
-          <Plus size={18} />
-          Добавить продукты
-        </button>
+          <button
+            onClick={() => setLocation("/catalog")}
+            className="w-full py-4 rounded-3xl border-2 border-dashed border-slate-300 bg-white text-slate-800 font-semibold text-sm active:scale-[0.99] transition-transform flex items-center justify-center gap-2"
+          >
+            <Plus size={18} />
+            Добавить продукты
+          </button>
+        </div>
       </div>
     </div>
   );

@@ -1,131 +1,192 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Link, useRoute } from "wouter";
-import { ArrowLeft, Search, Heart, Filter } from "lucide-react";
+import { ArrowLeft, Search, Heart, ChevronRight } from "lucide-react";
 import { FOODS, CATEGORIES, Food } from "@/data/foods";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 type FilterType = "all" | "low" | "portion" | "high" | "favorites";
 
-function getStatus(food: Food, portion = 100): "low" | "portion" | "high" {
-  // Simplified logic for list view (assuming standard 100g portion for quick check)
-  // Real app might use a standard serving size defined in data
+function getStatus(food: Food): "low" | "portion" | "high" {
+  // Быстрая оценка: считаем maxScore на стандартные 100г
   const maxScore = Math.max(
-    ...Object.values(food.limits).map(limit => (limit && limit > 0) ? 100 / limit : 0)
+    ...Object.values(food.limits).map((limit) =>
+      limit && limit > 0 ? 100 / limit : 0,
+    ),
   );
-  
+
   if (maxScore <= 1.0) return "low";
   if (maxScore <= 1.4) return "portion";
   return "high";
 }
 
+function pillClass(status: "low" | "portion" | "high") {
+  if (status === "low") return "bg-green-50 text-green-700 border-green-200";
+  if (status === "portion")
+    return "bg-yellow-50 text-yellow-800 border-yellow-200";
+  return "bg-red-50 text-red-700 border-red-200";
+}
+
+function dotColor(status: "low" | "portion" | "high") {
+  if (status === "low") return "#22c55e";
+  if (status === "portion") return "#facc15";
+  return "#ef4444";
+}
+
+function statusLabel(status: "low" | "portion" | "high") {
+  if (status === "low") return "Низкий";
+  if (status === "portion") return "Порционно";
+  return "Высокий";
+}
+
 export default function FoodListScreen() {
   const [, params] = useRoute("/catalog/:categoryId");
   const categoryId = params?.categoryId;
-  const category = CATEGORIES.find(c => c.id === categoryId);
+  const category = CATEGORIES.find((c) => c.id === categoryId);
+
   const [filter, setFilter] = useState<FilterType>("all");
   const [search, setSearch] = useState("");
 
-  const filteredFoods = FOODS.filter(food => {
-    if (categoryId && food.category !== categoryId) return false;
-    if (search && !food.name.toLowerCase().includes(search.toLowerCase())) return false;
-    
-    // Logic for filters
-    const status = getStatus(food);
-    if (filter === "favorites" && !food.isFavorite) return false;
-    if (filter === "low" && status !== "low") return false;
-    if (filter === "portion" && status !== "portion") return false;
-    if (filter === "high" && status !== "high") return false;
-    
-    return true;
-  });
+  const filteredFoods = useMemo(() => {
+    const q = search.trim().toLowerCase();
+
+    return FOODS.filter((food) => {
+      if (categoryId && food.category !== categoryId) return false;
+      if (q && !food.name.toLowerCase().includes(q)) return false;
+
+      const status = getStatus(food);
+      if (filter === "favorites" && !food.isFavorite) return false;
+      if (filter === "low" && status !== "low") return false;
+      if (filter === "portion" && status !== "portion") return false;
+      if (filter === "high" && status !== "high") return false;
+
+      return true;
+    });
+  }, [categoryId, filter, search]);
 
   return (
-    <div className="h-full px-6 pt-6 pb-24 bg-[#FBF9F6] flex flex-col">
+    <div className="h-full bg-[#F6F6F7] px-5 pt-5 pb-24 flex flex-col overflow-hidden">
       {/* Header */}
-      <div className="flex items-center gap-4 mb-6">
+      <div className="flex items-center gap-3 mb-4">
         <Link href="/catalog">
-          <button className="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center text-[#1A1A1A] active:scale-95 transition-transform border border-white hover:bg-secondary/10">
-            <ArrowLeft size={20} />
+          <button
+            className="w-10 h-10 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-slate-900 active:scale-95 transition-transform"
+            title="Назад"
+          >
+            <ArrowLeft size={18} />
           </button>
         </Link>
-        <h1 className="text-2xl font-display font-bold text-[#1A1A1A] flex items-center gap-2">
-          {category?.icon} {category?.name || "Продукты"}
-        </h1>
+
+        <div className="flex items-center gap-3 min-w-0 flex-1">
+          <div className="w-11 h-11 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center text-2xl shrink-0">
+            {category?.icon ?? "🍽️"}
+          </div>
+          <div className="min-w-0">
+            <div className="text-lg font-black text-slate-900 truncate">
+              {category?.name || "Продукты"}
+            </div>
+            <div className="text-[11px] font-bold text-slate-500">
+              {filteredFoods.length} найдено
+            </div>
+          </div>
+        </div>
       </div>
 
-      {/* Search & Filter */}
-      <div className="space-y-4 mb-6">
-        <div className="relative">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground h-4 w-4" />
-          <input 
-            className="w-full bg-white h-12 pl-10 pr-4 rounded-2xl shadow-sm border border-white text-sm outline-none focus:ring-2 focus:ring-primary/10 transition-all" 
-            placeholder={`Поиск в категории ${category?.name}...`}
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-        </div>
+      {/* Search */}
+      <div className="relative mb-3">
+        <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 h-4 w-4" />
+        <input
+          className="w-full bg-white h-12 pl-10 pr-4 rounded-2xl border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 outline-none focus:ring-2 focus:ring-slate-900/5 transition-all"
+          placeholder={`Поиск в категории…`}
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+      </div>
 
-        <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-          {[
-            { id: "all", label: "Все" },
-            { id: "low", label: "🟢 Низкий" },
-            { id: "portion", label: "🟡 Порционно" },
-            { id: "high", label: "🔴 Высокий" },
-            { id: "favorites", label: "❤️ Избранное" },
-          ].map(f => (
-            <button
-              key={f.id}
-              onClick={() => setFilter(f.id as FilterType)}
-              className={cn(
-                "px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-colors border shadow-sm",
-                filter === f.id 
-                  ? "bg-primary text-white border-primary shadow-lg shadow-orange-200" 
-                  : "bg-white text-foreground border-white hover:bg-secondary/10"
-              )}
-            >
-              {f.label}
-            </button>
-          ))}
-        </div>
+      {/* Filters */}
+      <div className="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-2">
+        {[
+          { id: "all", label: "Все" },
+          { id: "low", label: "🟢 Низкий" },
+          { id: "portion", label: "🟡 Порционно" },
+          { id: "high", label: "🔴 Высокий" },
+          { id: "favorites", label: "❤️ Избранное" },
+        ].map((f) => (
+          <button
+            key={f.id}
+            onClick={() => setFilter(f.id as FilterType)}
+            className={cn(
+              "px-4 py-2 rounded-2xl text-xs font-extrabold whitespace-nowrap transition-colors border",
+              filter === f.id
+                ? "bg-[#111827] text-white border-[#111827]"
+                : "bg-white text-slate-800 border-slate-200",
+            )}
+          >
+            {f.label}
+          </button>
+        ))}
       </div>
 
       {/* List */}
-      <div className="flex-1 overflow-y-auto space-y-4 pb-24 -mx-6 px-6 pt-2">
+      <div className="flex-1 overflow-y-auto pb-2 space-y-2">
         {filteredFoods.map((food, index) => {
           const status = getStatus(food);
-          const statusColor = 
-            status === 'low' ? 'bg-green-500 shadow-green-200' :
-            status === 'portion' ? 'bg-amber-400 shadow-amber-200' :
-            'bg-red-500 shadow-red-200';
-            
+          const pill = pillClass(status);
+          const dot = dotColor(status);
+
           return (
             <Link key={food.id} href={`/food/${food.id}`}>
               <motion.div
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.05 }}
-                className="bg-white p-5 rounded-[28px] shadow-sm border border-white flex items-center gap-5 active:scale-[0.98] transition-transform hover:shadow-md cursor-pointer"
+                transition={{ delay: Math.min(index, 12) * 0.02 }}
+                className="bg-white rounded-3xl border border-slate-200 p-4 flex items-center gap-3 active:scale-[0.99] transition-transform cursor-pointer"
               >
-                <div className="w-16 h-16 bg-secondary/10 rounded-3xl flex items-center justify-center text-4xl shrink-0">
+                <div className="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center text-2xl shrink-0">
                   {food.image}
                 </div>
-                
-                <div className="flex-1 min-w-0 py-1">
-                  <h3 className="font-bold text-[#1A1A1A] truncate text-lg">{food.name}</h3>
-                  <div className="flex items-center gap-2.5 mt-2">
-                    <div className={`w-2.5 h-2.5 rounded-full ${statusColor} shadow-[0_0_8px_currentColor]`} />
-                    <span className="text-sm font-bold text-muted-foreground">
-                      {status === 'low' ? 'Без ограничений' : status === 'portion' ? 'Осторожно' : 'Высокий риск'}
+
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="font-black text-slate-900 text-sm truncate">
+                      {food.name}
+                    </div>
+
+                    {food.isFavorite && (
+                      <Heart
+                        size={18}
+                        className="text-red-500 fill-red-500 shrink-0"
+                      />
+                    )}
+                  </div>
+
+                  <div className="mt-2 flex items-center gap-2 flex-wrap">
+                    <div
+                      className="w-2.5 h-2.5 rounded-full"
+                      style={{ backgroundColor: dot }}
+                    />
+                    <span
+                      className={`px-2 py-1 rounded-xl text-[10px] font-extrabold border ${pill}`}
+                    >
+                      {statusLabel(status)}
+                    </span>
+                    <span className="text-[11px] font-bold text-slate-500">
+                      оценка на 100г
                     </span>
                   </div>
                 </div>
 
-                {food.isFavorite && <Heart size={24} className="text-red-500 fill-red-500" />}
+                <ChevronRight size={16} className="text-slate-300" />
               </motion.div>
             </Link>
           );
         })}
+
+        {filteredFoods.length === 0 && (
+          <div className="bg-white rounded-3xl border border-slate-200 p-5 text-sm font-bold text-slate-500 text-center">
+            Ничего не найдено
+          </div>
+        )}
       </div>
     </div>
   );
