@@ -56,6 +56,7 @@ function clamp(n: number, min: number, max: number) {
   return Math.max(min, Math.min(max, n));
 }
 
+// score = portion / greenLimit
 function calculateScore(limit: number | undefined, portion: number) {
   if (!limit || limit <= 0) return 0;
   return portion / limit;
@@ -69,14 +70,14 @@ function statusText(score: number) {
 
 function statusColor(score: number) {
   if (score <= 1.0) return "#22c55e";
-  if (score <= 1.4) return "#facc15";
+  if (score <= 1.4) return "#f59e0b";
   return "#ef4444";
 }
 
 function chipClass(score: number) {
   if (score <= 0) return "bg-slate-50 text-slate-500 border-slate-100";
   if (score <= 1.0) return "bg-green-50 text-green-700 border-green-100";
-  if (score <= 1.4) return "bg-yellow-50 text-yellow-800 border-yellow-200";
+  if (score <= 1.4) return "bg-amber-50 text-amber-800 border-amber-200";
   return "bg-red-50 text-red-600 border-red-100";
 }
 
@@ -179,6 +180,7 @@ export default function MealBuilderScreen() {
   const lastEaten = getLastEatenTime(dateISO);
   const msAgo = lastEaten ? nowTick - lastEaten : null;
 
+  // ориентиры паузы (минуты)
   const targetMin = 180;
   const hardMin = 240;
   const elapsedMin = msAgo ? Math.floor(msAgo / 60000) : 0;
@@ -210,19 +212,25 @@ export default function MealBuilderScreen() {
     setItems([]);
   }
 
+  const accent = "#FB923C"; // мягкий оранжевый как на главной
+
   return (
-    <div className="min-h-full bg-[#F6F6F7] px-5 pt-5 pb-[160px]">
+    <div className="min-h-full bg-[#F6F6F7] px-5 pt-5 pb-[170px]">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-[#111827] text-white flex items-center justify-center">
-            <ChefHat size={20} />
+      <div className="flex items-start justify-between">
+        <div className="flex items-start gap-3">
+          <div
+            className="w-11 h-11 rounded-2xl flex items-center justify-center border border-slate-200 bg-white shadow-[0_10px_30px_rgba(15,23,42,0.06)]"
+            aria-hidden
+          >
+            <ChefHat size={20} style={{ color: accent }} />
           </div>
+
           <div>
-            <div className="text-lg font-semibold text-[#111827]">
+            <div className="text-lg font-semibold text-slate-900 leading-tight">
               Конструктор
             </div>
-            <div className="text-[11px] font-medium text-slate-500">
+            <div className="text-[11px] font-medium text-slate-500 mt-1">
               {SLOT_LABEL[slot]} • {dateISO}
             </div>
           </div>
@@ -246,7 +254,7 @@ export default function MealBuilderScreen() {
       </div>
 
       {/* Slot tabs */}
-      <div className="mt-4 bg-white rounded-3xl border border-slate-200 p-2">
+      <div className="mt-4 bg-white rounded-3xl border border-slate-200 p-2 shadow-[0_10px_30px_rgba(15,23,42,0.06)]">
         <div className="flex gap-2 overflow-x-auto no-scrollbar">
           {SLOTS.map((s) => {
             const active = s.key === slot;
@@ -256,9 +264,10 @@ export default function MealBuilderScreen() {
                 onClick={() => onPickSlot(s.key)}
                 className={
                   active
-                    ? "px-4 py-2 rounded-2xl bg-[#111827] text-white font-semibold text-xs flex items-center gap-2 whitespace-nowrap"
-                    : "px-4 py-2 rounded-2xl bg-slate-50 text-slate-800 font-medium text-xs flex items-center gap-2 border border-slate-200 whitespace-nowrap"
+                    ? "px-4 py-2 rounded-2xl text-white text-xs font-semibold flex items-center gap-2 whitespace-nowrap shadow-sm"
+                    : "px-4 py-2 rounded-2xl bg-slate-50 text-slate-700 text-xs font-semibold flex items-center gap-2 border border-slate-200 whitespace-nowrap"
                 }
+                style={active ? { backgroundColor: accent } : undefined}
               >
                 <span className="text-sm">{s.emoji}</span>
                 {s.label}
@@ -269,7 +278,7 @@ export default function MealBuilderScreen() {
       </div>
 
       {/* Summary */}
-      <div className="mt-4 bg-white rounded-3xl border border-slate-200 p-4">
+      <div className="mt-4 bg-white rounded-3xl border border-slate-200 p-4 shadow-[0_10px_30px_rgba(15,23,42,0.06)]">
         <div className="flex items-start justify-between gap-3">
           <div>
             <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-widest">
@@ -283,12 +292,12 @@ export default function MealBuilderScreen() {
               >
                 {statusText(maxScore)}
               </div>
-              <div className="text-sm font-medium text-slate-500">
+              <div className="text-sm font-semibold text-slate-500">
                 x{maxScore.toFixed(2)}
               </div>
             </div>
 
-            <div className="mt-2 flex flex-wrap gap-2">
+            <div className="mt-3 flex flex-wrap gap-2">
               {topRisks.length ? (
                 topRisks.map((r) => (
                   <div
@@ -312,16 +321,17 @@ export default function MealBuilderScreen() {
 
           <button
             onClick={() => setLocation("/catalog")}
-            className="h-10 px-4 rounded-2xl bg-[#111827] text-white font-semibold text-xs flex items-center gap-2 active:scale-95 transition-transform"
+            className="h-10 px-4 rounded-2xl text-white text-xs font-semibold flex items-center gap-2 active:scale-95 transition-transform shadow-sm"
+            style={{ backgroundColor: accent }}
           >
             <Plus size={16} />
             Продукты
           </button>
         </div>
 
-        {/* Advanced */}
+        {/* Advanced (collapsed) */}
         <details className="mt-4 group">
-          <summary className="cursor-pointer list-none flex items-center justify-between text-xs font-medium text-slate-600 select-none">
+          <summary className="cursor-pointer list-none flex items-center justify-between text-xs font-semibold text-slate-600 select-none">
             <span className="flex items-center gap-2">
               <ChevronDown
                 size={16}
@@ -329,10 +339,13 @@ export default function MealBuilderScreen() {
               />
               Детали и фокус
             </span>
-            <span className="text-[11px] text-slate-400">не обязательно</span>
+            <span className="text-[11px] text-slate-400 font-medium">
+              не обязательно
+            </span>
           </summary>
 
-          <div className="mt-3 space-y-4">
+          <div className="mt-4 space-y-4">
+            {/* All groups chips */}
             <div className="flex flex-wrap gap-2">
               {GROUPS.map((g) => {
                 const v = totals[g.key] ?? 0;
@@ -351,8 +364,9 @@ export default function MealBuilderScreen() {
               })}
             </div>
 
+            {/* Focus selector */}
             <div className="flex items-center justify-between gap-3">
-              <div className="text-xs font-medium text-slate-600">Фокус</div>
+              <div className="text-xs font-semibold text-slate-600">Фокус</div>
               <select
                 value={focus}
                 onChange={(e) => setFocus(e.target.value as FocusKey)}
@@ -367,6 +381,7 @@ export default function MealBuilderScreen() {
               </select>
             </div>
 
+            {/* Pause */}
             <div className="bg-slate-50 rounded-2xl border border-slate-200 p-3">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-start gap-2">
@@ -411,13 +426,14 @@ export default function MealBuilderScreen() {
               <div className="mt-3 flex gap-2">
                 <button
                   onClick={() => setLastEatenTimeNow(dateISO)}
-                  className="flex-1 h-10 rounded-2xl bg-[#111827] text-white font-semibold text-xs active:scale-95 transition-transform"
+                  className="flex-1 h-10 rounded-2xl text-white text-xs font-semibold active:scale-95 transition-transform"
+                  style={{ backgroundColor: accent }}
                 >
                   Отметить
                 </button>
                 <button
                   onClick={() => setLocation("/protocol")}
-                  className="flex-1 h-10 rounded-2xl bg-white border border-slate-200 text-slate-800 font-medium text-xs active:scale-95 transition-transform"
+                  className="flex-1 h-10 rounded-2xl bg-white border border-slate-200 text-slate-800 text-xs font-semibold active:scale-95 transition-transform"
                 >
                   Протокол дня
                 </button>
@@ -428,19 +444,19 @@ export default function MealBuilderScreen() {
       </div>
 
       {/* Ingredients */}
-      <div className="mt-6">
+      <div className="mt-5">
         <div className="flex items-center justify-between px-1">
           <div className="text-xs font-semibold text-slate-500 uppercase tracking-widest">
             Ингредиенты
           </div>
-          <div className="text-xs font-medium text-slate-600">
+          <div className="text-xs font-medium text-slate-500">
             {ingredients.length} шт
           </div>
         </div>
 
         <div className="mt-3 space-y-3">
           {ingredients.length === 0 && (
-            <div className="bg-white rounded-3xl border border-slate-200 p-5 text-sm font-medium text-slate-500">
+            <div className="bg-white rounded-3xl border border-slate-200 p-5 text-sm font-medium text-slate-500 shadow-[0_10px_30px_rgba(15,23,42,0.06)]">
               Пока пусто. Добавь продукт из каталога.
             </div>
           )}
@@ -483,7 +499,7 @@ export default function MealBuilderScreen() {
               <motion.div
                 key={food.id}
                 layout
-                className="bg-white rounded-3xl border border-slate-200 p-4"
+                className="bg-white rounded-3xl border border-slate-200 p-4 shadow-[0_10px_30px_rgba(15,23,42,0.06)]"
               >
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
@@ -495,6 +511,7 @@ export default function MealBuilderScreen() {
                       <div className="font-semibold text-slate-900 text-sm truncate">
                         {food.name}
                       </div>
+
                       <div className="mt-1 flex items-center gap-2 flex-wrap">
                         <span className="text-[11px] font-medium text-slate-500">
                           {portion}г
@@ -512,13 +529,12 @@ export default function MealBuilderScreen() {
 
                         {focusScore != null && (
                           <span
-                            className={`text-[10px] font-medium px-2 py-1 rounded-xl border ${chipClass(
+                            className={`text-[10px] font-semibold px-2 py-1 rounded-xl border ${chipClass(
                               focusScore,
                             )}`}
                             title="Фокус"
                           >
-                            {String(focus).toUpperCase()} x
-                            {focusScore.toFixed(2)}
+                            {focus.toUpperCase()} x{focusScore.toFixed(2)}
                           </span>
                         )}
                       </div>
@@ -540,7 +556,8 @@ export default function MealBuilderScreen() {
 
                     <button
                       onClick={() => inc(food.id, portion, step, max)}
-                      className="w-9 h-9 rounded-2xl bg-[#111827] text-white flex items-center justify-center active:scale-95 transition-transform"
+                      className="w-9 h-9 rounded-2xl text-white flex items-center justify-center active:scale-95 transition-transform"
+                      style={{ backgroundColor: accent }}
                       title={`+ ${step}г`}
                     >
                       <Plus size={14} />
@@ -555,7 +572,7 @@ export default function MealBuilderScreen() {
             onClick={() => setLocation("/catalog")}
             className="w-full py-4 rounded-3xl border-2 border-dashed border-slate-300 bg-white text-slate-800 font-semibold text-sm active:scale-[0.99] transition-transform flex items-center justify-center gap-2"
           >
-            <Plus size={18} />
+            <Plus size={18} style={{ color: accent }} />
             Добавить продукты
           </button>
         </div>
