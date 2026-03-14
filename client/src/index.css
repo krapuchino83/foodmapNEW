@@ -47,16 +47,16 @@
     @apply border-border;
   }
   body {
-    @apply font-sans antialiased bg-background text-foreground h-full overflow-hidden;
+    @apply font-sans antialiased bg-background text-foreground h-screen overflow-hidden;
   }
   #root {
-    @apply h-full w-full flex justify-center items-center bg-zinc-200;
+    @apply h-screen w-full flex justify-center bg-zinc-200;
   }
 }
 
 @layer components {
   .mobile-container {
-    @apply w-full h-full sm:h-[844px] sm:w-[390px] bg-background sm:rounded-[40px] shadow-2xl overflow-hidden relative flex flex-col;
+    @apply w-full h-full sm:h-[844px] sm:w-[390px] bg-background sm:rounded-[40px] shadow-2xl relative flex flex-col;
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
   }
   
