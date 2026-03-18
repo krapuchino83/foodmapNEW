@@ -65,7 +65,7 @@ export default function FoodListScreen() {
   }, [categoryId, filter, search]);
 
   return (
-    <div className="h-full bg-[#F6F6F7] px-5 pt-5 pb-24 flex flex-col overflow-hidden">
+    <div className="h-full bg-[#F6F6F7] px-5 pt-5 pb-4 flex flex-col overflow-hidden">
       {/* Header */}
       <div className="flex items-center gap-3 mb-4">
         <Link href="/catalog">

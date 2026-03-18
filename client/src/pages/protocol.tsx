@@ -141,12 +141,9 @@ export default function ProtocolScreen() {
     setLocation("/builder");
   }
 
-  // высота таббара + небольшой запас (под твой UI)
-  const stickyBottom = "calc(86px + env(safe-area-inset-bottom))";
-
   return (
     <div className="min-h-screen bg-[#F6F6F7] overflow-x-hidden">
-      <div className="mx-auto w-full max-w-[420px] px-5 pt-5 pb-[140px]">
+      <div className="mx-auto w-full max-w-[420px] px-5 pt-5 pb-16">
         {/* Header */}
         <div className="flex items-start justify-between gap-3">
           <div>
@@ -295,9 +292,9 @@ export default function ProtocolScreen() {
           ))}
         </div>
 
-        {/* Bottom CTA (sticky внутри экрана, не fixed к окну IDE) */}
-        <div className="sticky z-20 mt-4" style={{ bottom: stickyBottom }}>
-          <div className="-mx-5 px-5 pt-3 pb-4 bg-gradient-to-t from-[#F6F6F7] via-[#F6F6F7] to-transparent rounded-t-[32px]">
+        {/* Bottom CTA */}
+        <div className="mt-6">
+          <div className="-mx-5 px-5 pt-3">
             <button
               onClick={() => openSlot("breakfast")}
               className="w-full h-14 rounded-3xl font-semibold text-white flex items-center justify-center gap-2 active:scale-95 transition-transform shadow-lg"

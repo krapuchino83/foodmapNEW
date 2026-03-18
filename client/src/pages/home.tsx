@@ -51,7 +51,7 @@ function levelColor(level: Level) {
 
 export default function HomeScreen() {
   return (
-    <div className="min-h-full bg-[#F6F6F7] px-5 pt-5 pb-16">
+    <div className="min-h-full bg-[#F6F6F7] px-5 pt-5 pb-4">
       {/* Header */}
       <header className="flex items-start justify-between gap-3">
         <div>

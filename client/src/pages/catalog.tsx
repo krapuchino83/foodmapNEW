@@ -14,7 +14,7 @@ export default function CatalogScreen() {
   }, [search]);
 
   return (
-    <div className="min-h-full bg-[#F6F6F7] px-5 pt-5 pb-24 flex flex-col">
+    <div className="min-h-full bg-[#F6F6F7] px-5 pt-5 pb-4 flex flex-col">
       <div className="flex items-end justify-between">
         <div>
           <div className="text-[11px] font-semibold text-slate-500 tracking-widest uppercase">

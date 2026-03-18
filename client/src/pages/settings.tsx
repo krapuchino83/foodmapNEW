@@ -2,7 +2,7 @@ import { Settings as SettingsIcon, ChevronRight, Bell, Shield, Moon, LogOut } fr
 
 export default function SettingsScreen() {
   return (
-    <div className="h-full px-6 pt-6 pb-24">
+    <div className="h-full px-6 pt-6 pb-4">
       <h1 className="text-2xl font-display font-bold mb-8">Настройки</h1>
 
       <div className="bg-white rounded-3xl shadow-sm p-2 space-y-1">

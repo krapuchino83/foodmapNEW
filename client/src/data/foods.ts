@@ -36,22 +36,22 @@ export type Category = {
 };
 
 export const CATEGORIES: Category[] = [
-  { id: "fruits", name: "Фрукты", icon: "🍎", color: "bg-rose-50 text-rose-700" },
-  { id: "vegetables", name: "Овощи", icon: "🥦", color: "bg-green-50 text-green-700" },
-  { id: "grains", name: "Крупы", icon: "🌾", color: "bg-amber-50 text-amber-800" },
-  { id: "dairy", name: "Молочка", icon: "🥛", color: "bg-sky-50 text-sky-700" },
-  { id: "protein", name: "Белок", icon: "🍗", color: "bg-slate-50 text-slate-700" },
-  { id: "nuts_seeds", name: "Орехи/Семечки", icon: "🥜", color: "bg-yellow-50 text-yellow-800" },
-  { id: "legumes", name: "Бобовые", icon: "🫘", color: "bg-lime-50 text-lime-800" },
-  { id: "drinks", name: "Напитки", icon: "🥤", color: "bg-cyan-50 text-cyan-800" },
-  { id: "condiments_spices", name: "Соусы/Специи", icon: "🧄", color: "bg-orange-50 text-orange-800" },
-  { id: "sweets_snacks", name: "Снэки/Сладкое", icon: "🍬", color: "bg-fuchsia-50 text-fuchsia-700" },
+  { id: "fruits", name: "Fruits", icon: "🍎", color: "bg-rose-50 text-rose-700" },
+  { id: "vegetables", name: "Vegetables", icon: "🥦", color: "bg-green-50 text-green-700" },
+  { id: "grains", name: "Grains", icon: "🌾", color: "bg-amber-50 text-amber-800" },
+  { id: "dairy", name: "Dairy", icon: "🥛", color: "bg-sky-50 text-sky-700" },
+  { id: "protein", name: "Protein", icon: "🍗", color: "bg-slate-50 text-slate-700" },
+  { id: "nuts_seeds", name: "Nuts & Seeds", icon: "🥜", color: "bg-yellow-50 text-yellow-800" },
+  { id: "legumes", name: "Legumes", icon: "🫘", color: "bg-lime-50 text-lime-800" },
+  { id: "drinks", name: "Drinks", icon: "🥤", color: "bg-cyan-50 text-cyan-800" },
+  { id: "condiments_spices", name: "Condiments & Spices", icon: "🧄", color: "bg-orange-50 text-orange-800" },
+  { id: "sweets_snacks", name: "Sweets & Snacks", icon: "🍬", color: "bg-fuchsia-50 text-fuchsia-700" },
 ];
 
 export const FOODS: Food[] = [
   {
     id: "dip_eggplant",
-    name: "Соус из баклажанов",
+    name: "Dip, Eggplant",
     category: "protein",
     image: "🍗",
     limits: {
@@ -68,7 +68,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "dip_horseradish",
-    name: "Соус с хреном",
+    name: "Dip, Horseradish",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -85,7 +85,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "dip_hummus",
-    name: "Хумус",
+    name: "Dip, Hummus",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -102,7 +102,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "dip_tzatziki",
-    name: "Дзадзики",
+    name: "Dip, Tzatziki",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -119,7 +119,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "mayonnaise_japanese",
-    name: "Японский майонез",
+    name: "Mayonnaise, Japanese",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -136,7 +136,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "mayonnaise_low_fat",
-    name: "Низкожирный майонез",
+    name: "Mayonnaise, Low Fat",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -153,7 +153,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "mayonnaise_regular_fat",
-    name: "Майонез обычной жирности",
+    name: "Mayonnaise, Regular Fat",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -170,7 +170,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "pasta_sauce_cream_based",
-    name: "Сливочный соус для пасты",
+    name: "Pasta Sauce, Cream Based",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -187,7 +187,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "paste_miso",
-    name: "Мисо-паста",
+    name: "Paste, Miso",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -204,7 +204,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "paste_quince",
-    name: "Айвовая паста",
+    name: "Paste, Quince",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -221,7 +221,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "paste_shrimp",
-    name: "Креветочная паста",
+    name: "Paste, Shrimp",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -238,7 +238,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "paste_tahini",
-    name: "Тахини",
+    name: "Paste, Tahini",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -255,7 +255,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "paste_tomato",
-    name: "Томатная паста",
+    name: "Paste, Tomato",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -272,7 +272,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "paste_wasabi",
-    name: "Паста васаби",
+    name: "Paste, Wasabi",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -289,7 +289,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "salsa_tomato_medium",
-    name: "Томатная сальса, средней остроты",
+    name: "Salsa, Tomato, Medium",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -306,7 +306,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "sauce___ketchup_tomato",
-    name: "Томатный соус / кетчуп",
+    name: "Sauce / Ketchup, Tomato",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -323,7 +323,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "sauce_bbq",
-    name: "Соус барбекю",
+    name: "Sauce, BBQ",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -340,7 +340,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "sauce_fish",
-    name: "Рыбный соус",
+    name: "Sauce, Fish",
     category: "protein",
     image: "🍗",
     limits: {
@@ -357,7 +357,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "sauce_marinara",
-    name: "Соус маринара",
+    name: "Sauce, Marinara",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -374,7 +374,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "sauce_mint",
-    name: "Мятный соус",
+    name: "Sauce, Mint",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -391,7 +391,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "sauce_oyster",
-    name: "Устричный соус",
+    name: "Sauce, Oyster",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -408,7 +408,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "sauce_pesto_basil",
-    name: "Песто из базилика",
+    name: "Sauce, Pesto, Basil",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -425,7 +425,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "sauce_shoyu",
-    name: "Соус сёю",
+    name: "Sauce, Shoyu",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -442,7 +442,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "sauce_soy",
-    name: "Соевый соус",
+    name: "Sauce, Soy",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -459,7 +459,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "sauce_sweet_and_sour",
-    name: "Кисло-сладкий соус",
+    name: "Sauce, Sweet and Sour",
     category: "sweets_snacks",
     image: "🍬",
     limits: {
@@ -476,7 +476,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "sauce_tamari",
-    name: "Соус тамари",
+    name: "Sauce, Tamari",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -493,7 +493,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "sauce_worcestershire",
-    name: "Вустерширский соус",
+    name: "Sauce, Worcestershire",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -510,7 +510,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "seasoning_mirin",
-    name: "Мирин",
+    name: "Seasoning, Mirin",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -527,7 +527,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spread_almond_100%",
-    name: "Миндальная паста 100%",
+    name: "Spread, Almond 100%",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -544,7 +544,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spread_cashew_100%",
-    name: "Паста из кешью 100%",
+    name: "Spread, Cashew 100%",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -561,7 +561,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spread_chocolate_hazelnut",
-    name: "Шоколадно-ореховая паста",
+    name: "Spread, Chocolate Hazelnut",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -578,7 +578,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spread_jam___jelly_mixed_berry",
-    name: "Джем / желе из ягодного микса",
+    name: "Spread, Jam / Jelly, Mixed Berry",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -595,7 +595,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spread_jam___jelly_strawberry",
-    name: "Клубничный джем / желе",
+    name: "Spread, Jam / Jelly, Strawberry",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -612,7 +612,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spread_marmalade",
-    name: "Мармелад",
+    name: "Spread, Marmalade",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -629,7 +629,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spread_mustard",
-    name: "Горчица",
+    name: "Spread, Mustard",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -646,7 +646,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spread_mustard_dijon",
-    name: "Дижонская горчица",
+    name: "Spread, Mustard, Dijon",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -663,7 +663,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spread_mustard_dijon_wholegrain",
-    name: "Дижонская цельнозерновая горчица",
+    name: "Spread, Mustard, Dijon, Wholegrain",
     category: "grains",
     image: "🍞",
     limits: {
@@ -680,7 +680,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spread_peanut_butter",
-    name: "Арахисовая паста",
+    name: "Spread, Peanut Butter",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -697,7 +697,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spread_vegemite",
-    name: "Паста Vegemite",
+    name: "Spread, Vegemite",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -714,7 +714,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "vanilla_essence",
-    name: "Ванильная эссенция",
+    name: "Vanilla Essence",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -731,7 +731,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "vinegar_apple_cider",
-    name: "Яблочный уксус",
+    name: "Vinegar, Apple Cider",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -748,7 +748,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "vinegar_balsamic",
-    name: "Бальзамический уксус",
+    name: "Vinegar, Balsamic",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -765,7 +765,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "vinegar_red_wine",
-    name: "Красный винный уксус",
+    name: "Vinegar, Red Wine",
     category: "drinks",
     image: "🍹",
     limits: {
@@ -782,7 +782,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "vinegar_rice_wine",
-    name: "Рисовый уксус",
+    name: "Vinegar, Rice Wine",
     category: "grains",
     image: "🍞",
     limits: {
@@ -799,7 +799,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "vinegar_white",
-    name: "Белый уксус",
+    name: "Vinegar, White",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -816,7 +816,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "beer",
-    name: "пиво",
+    name: "Beer",
     category: "drinks",
     image: "🍹",
     limits: {
@@ -833,7 +833,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "coffee_espresso",
-    name: "Эспрессо",
+    name: "Coffee, Espresso",
     category: "drinks",
     image: "🍹",
     limits: {
@@ -850,7 +850,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "coffee_espresso_decaf",
-    name: "Эспрессо без кофеина",
+    name: "Coffee, Espresso, Decaf",
     category: "drinks",
     image: "🍹",
     limits: {
@@ -867,7 +867,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "ice",
-    name: "лёд",
+    name: "Ice",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -884,7 +884,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "juice_apple_concentrate",
-    name: "Яблочный сок, концентрат",
+    name: "Juice, Apple, Concentrate",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -901,7 +901,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "juice_cranberry",
-    name: "Клюквенный сок",
+    name: "Juice, Cranberry",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -918,7 +918,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "juice_grapefruit",
-    name: "Грейпфрутовый сок",
+    name: "Juice, Grapefruit",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -935,7 +935,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "juice_lemon_100%_fresh",
-    name: "Лимонный сок, 100% свежий",
+    name: "Juice, Lemon, 100% fresh",
     category: "drinks",
     image: "🍹",
     limits: {
@@ -952,7 +952,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "juice_lime_100%_fresh",
-    name: "Лаймовый сок, 100% свежий",
+    name: "Juice, Lime, 100% fresh",
     category: "drinks",
     image: "🍹",
     limits: {
@@ -969,7 +969,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "juice_orange_100%_fresh",
-    name: "Апельсиновый сок, 100% свежий",
+    name: "Juice, Orange, 100% fresh",
     category: "drinks",
     image: "🍹",
     limits: {
@@ -986,7 +986,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "juice_mee_concentrate",
-    name: "Сок, концентрат",
+    name: "Juice, Mee Concentrate",
     category: "drinks",
     image: "🍹",
     limits: {
@@ -1003,7 +1003,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "juice_wheatgrass",
-    name: "Сок из ростков пшеницы",
+    name: "Juice, Wheatgrass",
     category: "grains",
     image: "🍞",
     limits: {
@@ -1020,7 +1020,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "kombucha_unflavoured",
-    name: "Комбуча без добавок",
+    name: "Kombucha, unflavored",
     category: "drinks",
     image: "🍽️",
     limits: {
@@ -1037,7 +1037,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "powder_cacao",
-    name: "Какао-порошок",
+    name: "Powder, Cacao",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -1054,7 +1054,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "powder_carob",
-    name: "Кэроб в порошке",
+    name: "Powder, Carob",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -1071,7 +1071,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "powder_cocoa_100%",
-    name: "Какао-порошок 100%",
+    name: "Powder, Cocoa, 100%",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -1088,7 +1088,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "powder_coffee_instant",
-    name: "Растворимый кофе",
+    name: "Powder, Coffee, Instant",
     category: "drinks",
     image: "🍹",
     limits: {
@@ -1105,7 +1105,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "powder_drinking_chocolate_60%_cocoa",
-    name: "Порошок для горячего шоколада, 60% какао",
+    name: "Powder, Drinking Chocolate, 60% cocoa",
     category: "sweets_snacks",
     image: "🍬",
     limits: {
@@ -1122,7 +1122,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "powder_drinking_chocolate_70%_cocoa",
-    name: "Порошок для горячего шоколада, 70% какао",
+    name: "Powder, Drinking Chocolate, 70% cocoa",
     category: "sweets_snacks",
     image: "🍬",
     limits: {
@@ -1139,7 +1139,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "powder_matcha_100%",
-    name: "Матча, порошок 100%",
+    name: "Powder, Matcha, 100%",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -1156,7 +1156,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "powder_wheatgrass",
-    name: "Порошок из ростков пшеницы",
+    name: "Powder, Wheatgrass",
     category: "grains",
     image: "🍞",
     limits: {
@@ -1173,7 +1173,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "rose_water",
-    name: "розовая вода",
+    name: "Rose Water",
     category: "drinks",
     image: "🍽️",
     limits: {
@@ -1190,7 +1190,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spirit_rum",
-    name: "ром",
+    name: "Spirit, Rum",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -1207,7 +1207,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "tea_black_strong",
-    name: "Чёрный чай, крепкий",
+    name: "Tea, Black, Strong",
     category: "drinks",
     image: "🍹",
     limits: {
@@ -1224,7 +1224,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "tea_chai",
-    name: "Чай масала",
+    name: "Tea, Chai",
     category: "drinks",
     image: "🍹",
     limits: {
@@ -1241,7 +1241,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "tea_chamomile",
-    name: "Ромашковый чай",
+    name: "Tea, Chamomile",
     category: "drinks",
     image: "🍹",
     limits: {
@@ -1258,7 +1258,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "tea_chrysanthemum",
-    name: "Чай из хризантемы",
+    name: "Tea, Chrysanthemum",
     category: "drinks",
     image: "🍹",
     limits: {
@@ -1275,7 +1275,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "tea_dandelion",
-    name: "Чай из одуванчика",
+    name: "Tea, Dandelion",
     category: "drinks",
     image: "🍹",
     limits: {
@@ -1292,7 +1292,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "tea_green",
-    name: "Зелёный чай",
+    name: "Tea, Green",
     category: "drinks",
     image: "🍹",
     limits: {
@@ -1309,7 +1309,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "tea_oolong",
-    name: "Чай улун",
+    name: "Tea, Oolong",
     category: "drinks",
     image: "🍹",
     limits: {
@@ -1326,7 +1326,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "tea_peppermint",
-    name: "Мятный чай",
+    name: "Tea, Peppermint",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -1343,7 +1343,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "tea_rooibos",
-    name: "Чай ройбуш",
+    name: "Tea, Rooibos",
     category: "drinks",
     image: "🍹",
     limits: {
@@ -1360,7 +1360,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "water",
-    name: "вода",
+    name: "Water",
     category: "drinks",
     image: "🍽️",
     limits: {
@@ -1377,7 +1377,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "wine_red",
-    name: "Красное вино",
+    name: "Wine, Red",
     category: "drinks",
     image: "🍹",
     limits: {
@@ -1394,7 +1394,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "wine_white",
-    name: "Белое вино",
+    name: "Wine, White",
     category: "drinks",
     image: "🍹",
     limits: {
@@ -1411,7 +1411,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "almond_meal",
-    name: "Миндальная мука",
+    name: "Almond Meal",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -1428,7 +1428,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "bran_oat_unprocessed",
-    name: "отруби, овёс, необработанный",
+    name: "Bran, Oat, Unprocessed",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -1445,7 +1445,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "bran_rice_unprocessed",
-    name: "отруби, рис, необработанный",
+    name: "Bran, Rice, Unprocessed",
     category: "grains",
     image: "🍞",
     limits: {
@@ -1462,7 +1462,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "bran_wheat_processed",
-    name: "отруби, пшеница, обработанный",
+    name: "Bran, Wheat, Processed",
     category: "grains",
     image: "🍞",
     limits: {
@@ -1479,7 +1479,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "bran_wheat_unprocessed",
-    name: "отруби, пшеница, необработанный",
+    name: "Bran, Wheat, Unprocessed",
     category: "grains",
     image: "🍞",
     limits: {
@@ -1496,7 +1496,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "bread_crumbs_panko",
-    name: "панировочные сухари, панко",
+    name: "Bread Crumbs, Panko",
     category: "grains",
     image: "🍞",
     limits: {
@@ -1513,7 +1513,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "bread_multigrain_wheat",
-    name: "хлеб, многозерновой, пшеница",
+    name: "Bread, Multigrain, Wheat",
     category: "grains",
     image: "🍞",
     limits: {
@@ -1530,7 +1530,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "bread_roti_wheat",
-    name: "хлеб, роти, пшеница",
+    name: "Bread, Roti Wheat",
     category: "grains",
     image: "🍞",
     limits: {
@@ -1547,7 +1547,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "bread_raisin_toast",
-    name: "хлеб, изюмный тост",
+    name: "Bread, Raisin Toast",
     category: "grains",
     image: "🍞",
     limits: {
@@ -1564,7 +1564,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "bread_naan_wheat",
-    name: "хлеб, наан, пшеница",
+    name: "Bread, Naan, Wheat",
     category: "grains",
     image: "🍞",
     limits: {
@@ -1581,7 +1581,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "rye_dark",
-    name: "Ржаной хлеб, тёмный",
+    name: "Rye, Dark",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -1598,7 +1598,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "bread_rye_light",
-    name: "хлеб, рожь, светлый",
+    name: "Bread, Rye, Light",
     category: "grains",
     image: "🍞",
     limits: {
@@ -1615,7 +1615,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "bread_sourdough_spelt",
-    name: "хлеб, закваска, спельта",
+    name: "Bread, Sourdough, Spelt",
     category: "grains",
     image: "🍞",
     limits: {
@@ -1632,7 +1632,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "bread_sourdough_wheat",
-    name: "хлеб, закваска, пшеница",
+    name: "Bread, Sourdough, Wheat",
     category: "grains",
     image: "🍞",
     limits: {
@@ -1649,7 +1649,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "bread_white_wheat",
-    name: "хлеб, белый, пшеница",
+    name: "Bread, White, Wheat",
     category: "grains",
     image: "🍞",
     limits: {
@@ -1666,7 +1666,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "bread_wholemeal_spelt",
-    name: "хлеб, цельнозерновой, спельта",
+    name: "Bread, Whole Wheat, Spelt",
     category: "grains",
     image: "🍞",
     limits: {
@@ -1683,7 +1683,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "bread_wholemeal_wheat",
-    name: "хлеб, цельнозерновой, пшеница",
+    name: "Bread, Whole Wheat, Wheat",
     category: "grains",
     image: "🍞",
     limits: {
@@ -1700,7 +1700,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cereal_corn_flakes",
-    name: "Кукурузные хлопья",
+    name: "Cereal, Corn Flakes",
     category: "grains",
     image: "🍞",
     limits: {
@@ -1717,7 +1717,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "c_cereal_rice_brown_puffed___popped",
-    name: "Воздушный коричневый рис",
+    name: "C Cereal, Rice, Brown, Puffed / Popped",
     category: "grains",
     image: "🍞",
     limits: {
@@ -1734,7 +1734,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "c_cereal_rice_white_puffed___popped",
-    name: "Воздушный белый рис",
+    name: "C Cereal, Rice, White, Puffed / Popped",
     category: "grains",
     image: "🍞",
     limits: {
@@ -1751,7 +1751,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cereal_spelt_puffed___popped",
-    name: "Воздушная спельта",
+    name: "Cereal, Spelt, Puffed / Popped",
     category: "grains",
     image: "🍞",
     limits: {
@@ -1768,7 +1768,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cornbread",
-    name: "кукурузный хлеб",
+    name: "Cornbread",
     category: "grains",
     image: "🍞",
     limits: {
@@ -1785,7 +1785,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "couscous_gluten_free_rice_corn",
-    name: "кускус, без глютена, (рис, кукуруза)",
+    name: "Couscous, Gluten Free, (rice, Corn)",
     category: "grains",
     image: "🍞",
     limits: {
@@ -1802,7 +1802,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "couscous_wheat",
-    name: "кускус, пшеница",
+    name: "Couscous, Wheat",
     category: "grains",
     image: "🍞",
     limits: {
@@ -1819,7 +1819,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "flakes_amaranth_rolled",
-    name: "хлопья, амарант, плющеный",
+    name: "Flakes, Amaranth, Rolled",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -1836,7 +1836,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "flakes_quinoa",
-    name: "хлопья, киноа",
+    name: "Flakes, Quinoa",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -1853,7 +1853,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "flakes_rice",
-    name: "хлопья, рис",
+    name: "Flakes, Rice",
     category: "grains",
     image: "🍞",
     limits: {
@@ -1870,7 +1870,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "flakes_savoury___nutritional",
-    name: "Пищевые дрожжевые хлопья",
+    name: "Flakes, Savoury / Nutritional",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -1887,7 +1887,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "flakes_spelt",
-    name: "хлопья, спельта",
+    name: "Flakes, Spelt",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -1904,7 +1904,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "flour_arrowroot",
-    name: "мука, арроурут",
+    name: "Flour, Arrowroot",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -1921,7 +1921,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "flour_barley",
-    name: "мука, ячмень",
+    name: "Flour, Barley",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -1938,7 +1938,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "flour_buckwheat",
-    name: "мука, гречка",
+    name: "Flour, Buckwheat",
     category: "grains",
     image: "🍞",
     limits: {
@@ -1955,7 +1955,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "flour_cassava",
-    name: "мука, кассава",
+    name: "Flour, Cassava",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -1972,7 +1972,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "flour_chickpea___besan",
-    name: "мука, нутовый / бесан",
+    name: "Flour, Chickpea / Besan",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -1989,7 +1989,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "flour_coconut",
-    name: "мука, кокосовый",
+    name: "Flour, Coconut",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -2006,7 +2006,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "flour_corn",
-    name: "мука, кукуруза",
+    name: "Flour, Corn",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -2023,7 +2023,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "flour_einkorn",
-    name: "мука, эйнкорн",
+    name: "Flour, Einkorn",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -2040,7 +2040,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "flour_gluten_free_pasta___pastry_rice_corn",
-    name: "мука, без глютена, паста / выпечка, (рис, кукуруза)",
+    name: "Flour, Gluten Free, Pasta / Pastry, (rice, Corn)",
     category: "grains",
     image: "🍞",
     limits: {
@@ -2057,7 +2057,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "all_purpose_ee_cor",
-    name: "Безглютеновая универсальная мука",
+    name: "Flour, Gluten-Free All-Purpose",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -2074,7 +2074,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "flour_gluten_free_raising_rice_corn_tapioca",
-    name: "мука, без глютена, разрыхлитель, (рис, кукуруза, тапиока)",
+    name: "Flour, Gluten Free, Raising, (rice, Corn, Tapioca)",
     category: "grains",
     image: "🍞",
     limits: {
@@ -2091,7 +2091,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "flour_green_banana",
-    name: "мука, зелёный банан",
+    name: "Flour, Green Banana",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -2108,7 +2108,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "flour_maize",
-    name: "мука, кукуруза",
+    name: "Flour, Maize",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -2125,7 +2125,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "flour_millet",
-    name: "мука, просо",
+    name: "Flour, Millet",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -2142,7 +2142,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "flour_oat_gluten_free",
-    name: "мука, овёс, без глютена",
+    name: "Flour, Oat, Gluten Free",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -2159,7 +2159,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "flour_quinoa",
-    name: "мука, киноа",
+    name: "Flour, Quinoa",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -2176,7 +2176,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "flour_rice",
-    name: "мука, рис",
+    name: "Flour, Rice",
     category: "grains",
     image: "🍞",
     limits: {
@@ -2193,7 +2193,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "flour_rice_roasted",
-    name: "мука, рис, обжаренный",
+    name: "Flour, Rice, Roasted",
     category: "grains",
     image: "🍞",
     limits: {
@@ -2210,7 +2210,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "flour_rye_wholemeal",
-    name: "мука, рожь, цельнозерновой",
+    name: "Flour, Rye, Whole Wheat",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -2227,7 +2227,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "flour_soy",
-    name: "мука, соя",
+    name: "Flour, Soy",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -2244,7 +2244,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "flour_spelt_self_raising",
-    name: "мука, спельта, селф, разрыхлитель",
+    name: "Flour, Spelt, Self, Raising",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -2261,7 +2261,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "flour_spelt_white",
-    name: "мука, спельта, белый",
+    name: "Flour, Spelt, White",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -2278,7 +2278,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "flour_spelt_wholemeal",
-    name: "мука, спельта, цельнозерновой",
+    name: "Flour, Spelt, Whole Wheat",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -2295,7 +2295,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "flour_tapioca",
-    name: "мука, тапиока",
+    name: "Flour, Tapioca",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -2312,7 +2312,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "flour_teff_brown",
-    name: "мука, тефф, коричневый",
+    name: "Flour, Teff, Brown",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -2329,7 +2329,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "flour_teff_ivory",
-    name: "мука, тефф, ивори",
+    name: "Flour, Teff, Ivory",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -2346,7 +2346,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "flour_tigernut",
-    name: "мука, чуфа",
+    name: "Flour, Tigernut",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -2363,7 +2363,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "flour_wheat_plain___all_purpose",
-    name: "мука, пшеница, без добавок / универсальная, универсальная",
+    name: "Flour, Wheat, Plain / All, Purpose",
     category: "grains",
     image: "🍞",
     limits: {
@@ -2380,7 +2380,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "flour_wheat_self_raising",
-    name: "мука, пшеница, селф, разрыхлитель",
+    name: "Flour, Wheat, Self, Raising",
     category: "grains",
     image: "🍞",
     limits: {
@@ -2397,7 +2397,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "grain_buckwheat",
-    name: "зерно, гречка",
+    name: "Grain, Buckwheat",
     category: "grains",
     image: "🍞",
     limits: {
@@ -2414,7 +2414,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "grain_farro_cooked",
-    name: "зерно, фарро, приготовленный",
+    name: "Grain, Farro, Cooked",
     category: "grains",
     image: "🍞",
     limits: {
@@ -2431,7 +2431,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "grain_farro_raw",
-    name: "зерно, фарро, сырой",
+    name: "Grain, Farro, Raw",
     category: "grains",
     image: "🍞",
     limits: {
@@ -2448,7 +2448,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "grain_freekeh_cooked",
-    name: "зерно, фрике, приготовленный",
+    name: "Grain, Freekeh, Cooked",
     category: "grains",
     image: "🍞",
     limits: {
@@ -2465,7 +2465,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "grain_millet_hulled",
-    name: "зерно, просо, очищенный",
+    name: "Grain, Millet, Hulled",
     category: "grains",
     image: "🍞",
     limits: {
@@ -2482,7 +2482,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "grain_pearl_barley",
-    name: "зерно, жемчужный ячмень",
+    name: "Grain, Pearl Barley",
     category: "grains",
     image: "🍞",
     limits: {
@@ -2499,7 +2499,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "grain_semolina_fine_uncooked",
-    name: "зерно, манка, фине, ункоокед",
+    name: "Grain, Semolina, Fine, Uncooked",
     category: "grains",
     image: "🍞",
     limits: {
@@ -2516,7 +2516,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "grain_teff_brown",
-    name: "зерно, тефф, коричневый",
+    name: "Grain, Teff, Brown",
     category: "grains",
     image: "🍞",
     limits: {
@@ -2533,7 +2533,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "grain_teff_ivory",
-    name: "зерно, тефф, ивори",
+    name: "Grain, Teff, Ivory",
     category: "grains",
     image: "🍞",
     limits: {
@@ -2550,7 +2550,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "grits_cooked",
-    name: "Кукурузная каша grits, приготовленная",
+    name: "Grits, Cooked",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -2567,7 +2567,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "groats_oat",
-    name: "крупа, овёс",
+    name: "Groats, Oat",
     category: "grains",
     image: "🍞",
     limits: {
@@ -2584,7 +2584,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "noodles_brown_rice_vermicelli_cooked",
-    name: "лапша, коричневый рис, вермишель, приготовленный",
+    name: "Noodles, Brown Rice, Vermicelli, Cooked",
     category: "grains",
     image: "🍞",
     limits: {
@@ -2601,7 +2601,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "noodles_instant_wheat_plain_cooked",
-    name: "лапша, быстрого приготовления, пшеница, без добавок, приготовленный",
+    name: "Noodles, Instant, Wheat, Plain, Cooked",
     category: "grains",
     image: "🍞",
     limits: {
@@ -2618,7 +2618,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "noodles_kelp",
-    name: "лапша, ламинария",
+    name: "Noodles, Kelp",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -2635,7 +2635,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "noodles_rice_vermicelli_cooked",
-    name: "лапша, рис, вермишель, приготовленный",
+    name: "Noodles, Rice, Vermicelli, Cooked",
     category: "grains",
     image: "🍞",
     limits: {
@@ -2652,7 +2652,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "noodles_soba_wheat___buckwheat",
-    name: "лапша, соба, пшеница / гречка",
+    name: "Noodles, Soba, Wheat / Buckwheat",
     category: "grains",
     image: "🍞",
     limits: {
@@ -2669,7 +2669,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "noodles_wheat",
-    name: "лапша, пшеница",
+    name: "Noodles, Wheat",
     category: "grains",
     image: "🍞",
     limits: {
@@ -2686,7 +2686,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "oats_quick",
-    name: "овсяные хлопья, быстрый",
+    name: "Oats, Quick",
     category: "grains",
     image: "🍞",
     limits: {
@@ -2703,7 +2703,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "oats_rolled",
-    name: "овсяные хлопья, плющеный",
+    name: "Oats, Rolled",
     category: "grains",
     image: "🍞",
     limits: {
@@ -2720,7 +2720,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "oats_rolled_gluten_free",
-    name: "овсяные хлопья, плющеный, без глютена",
+    name: "Oats, Rolled, Gluten Free",
     category: "grains",
     image: "🍞",
     limits: {
@@ -2737,7 +2737,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "pasta_gluten_free_corn___rice",
-    name: "паста, без глютена, (кукуруза / рис)",
+    name: "Pasta, Gluten Free, (corn / Rice)",
     category: "grains",
     image: "🍞",
     limits: {
@@ -2754,7 +2754,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "pasta_ance_gluten_free_rice",
-    name: "паста, анке без глютена (рис",
+    name: "Pasta, Ance Gluten Free (rice",
     category: "grains",
     image: "🍞",
     limits: {
@@ -2771,7 +2771,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "pasta_gnocchi_wheat",
-    name: "паста, ньокки, пшеница",
+    name: "Pasta, Gnocchi, Wheat",
     category: "grains",
     image: "🍞",
     limits: {
@@ -2788,7 +2788,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "pasta_quinoa",
-    name: "паста, киноа",
+    name: "Pasta, Quinoa",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -2805,7 +2805,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "pasta_rice",
-    name: "паста, рис",
+    name: "Pasta, Rice",
     category: "grains",
     image: "🍞",
     limits: {
@@ -2822,7 +2822,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "pasta_spelt",
-    name: "паста, спельта",
+    name: "Pasta, Spelt",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -2839,7 +2839,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "pasta_spelt_raw",
-    name: "паста, спельта, сырой",
+    name: "Pasta, Spelt, Raw",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -2856,7 +2856,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "pasta_wheat_cooked_5_mins",
-    name: "паста, пшеница, приготовленный 5 минс",
+    name: "Pasta, Wheat, Cooked 5 Mins",
     category: "grains",
     image: "🍞",
     limits: {
@@ -2873,7 +2873,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "pasta_wheat_cooked_9_mins",
-    name: "паста, пшеница, приготовленный 9 минс",
+    name: "Pasta, Wheat, Cooked 9 Mins",
     category: "grains",
     image: "🍞",
     limits: {
@@ -2890,7 +2890,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "reechiledandreheated",
-    name: "Пшеничная паста, охлаждённая и затем разогретая",
+    name: "Pasta, wheat, chilled and reheated",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -2907,7 +2907,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "eee_illedovernight",
-    name: "Пшеничная паста, охлаждённая на ночь",
+    name: "Pasta, wheat, chilled overnight",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -2924,7 +2924,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "pasta_wheat_raw",
-    name: "паста, пшеница, сырой",
+    name: "Pasta, Wheat, Raw",
     category: "grains",
     image: "🍞",
     limits: {
@@ -2941,7 +2941,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "pastry_filo_cooked",
-    name: "выпечка, фило, приготовленный",
+    name: "Pastry, Filo, Cooked",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -2958,7 +2958,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "pastry_puff_cooked",
-    name: "выпечка, слоёный, приготовленный",
+    name: "Pastry, Puff, Cooked",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -2975,7 +2975,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "polenta",
-    name: "полента",
+    name: "Polenta",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -2992,7 +2992,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "psyllium_husk",
-    name: "псиллиум шелуха",
+    name: "Psyllium Husk",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -3009,7 +3009,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "quinoa_black",
-    name: "Киноа чёрная",
+    name: "Quinoa, Black",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -3026,7 +3026,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "red",
-    name: "Киноа красная",
+    name: "Red",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -3043,7 +3043,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "quinoa_white",
-    name: "Киноа белая",
+    name: "Quinoa, White",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -3060,7 +3060,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "rice_arborio_cooked",
-    name: "рис, арборио, приготовленный",
+    name: "Rice, Arborio, Cooked",
     category: "grains",
     image: "🍞",
     limits: {
@@ -3077,7 +3077,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "rice_basmati",
-    name: "рис, басмати",
+    name: "Rice, Basmati",
     category: "grains",
     image: "🍞",
     limits: {
@@ -3094,7 +3094,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "rice_bomba_cooked",
-    name: "рис, бомба, приготовленный",
+    name: "Rice, Bomba, Cooked",
     category: "grains",
     image: "🍞",
     limits: {
@@ -3111,7 +3111,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "rice_brown",
-    name: "рис, коричневый",
+    name: "Rice, Brown",
     category: "grains",
     image: "🍞",
     limits: {
@@ -3128,7 +3128,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "rice_glutinous",
-    name: "рис, клейкий",
+    name: "Rice, Glutinous",
     category: "grains",
     image: "🍞",
     limits: {
@@ -3145,7 +3145,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "rice_red",
-    name: "рис, красный",
+    name: "Rice, Red",
     category: "grains",
     image: "🍞",
     limits: {
@@ -3162,7 +3162,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "rice_white",
-    name: "рис, белый",
+    name: "Rice, White",
     category: "grains",
     image: "🍞",
     limits: {
@@ -3179,7 +3179,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "starch_corn",
-    name: "старч, кукуруза",
+    name: "Starch, Corn",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -3196,7 +3196,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "starch_maize",
-    name: "старч, кукуруза",
+    name: "Starch, Maize",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -3213,7 +3213,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "starch_potato",
-    name: "старч, картофель",
+    name: "Starch, Potato",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -3230,7 +3230,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "starch_tapioca",
-    name: "старч, тапиока",
+    name: "Starch, Tapioca",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -3247,7 +3247,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "taco_shell_corn",
-    name: "Кукурузная тако-ракушка",
+    name: "Taco Shell, Corn",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -3264,7 +3264,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "essen_cooked",
-    name: "Саго / тапиока, приготовленные",
+    name: "Sago / Tapioca, cooked",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -3281,7 +3281,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "tortilla_corn",
-    name: "Кукурузная тортилья",
+    name: "Tortilla, Corn",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -3298,7 +3298,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "tortilla_wheat_white",
-    name: "Белая пшеничная тортилья",
+    name: "Tortilla, Wheat, White",
     category: "grains",
     image: "🍞",
     limits: {
@@ -3315,7 +3315,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "wonton_wrappers_uncooked",
-    name: "вонтон обёртки, ункоокед",
+    name: "Wonton Wrappers, Uncooked",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -3332,7 +3332,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "yeast_dry___instant",
-    name: "Сухие дрожжи / быстродействующие",
+    name: "Yeast, dry / instant",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -3349,7 +3349,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "butter",
-    name: "Сливочное масло",
+    name: "Butter",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -3366,7 +3366,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "butter_coconut",
-    name: "Кокосовое масло",
+    name: "Butter, Coconut",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -3383,7 +3383,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "buttermilk",
-    name: "пахта",
+    name: "Buttermilk",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -3400,7 +3400,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cheese_bocconcini",
-    name: "Сыр боккончини",
+    name: "Cheese, Bocconcini",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -3417,7 +3417,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cheese_brie",
-    name: "Сыр бри",
+    name: "Cheese, Brie",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -3434,7 +3434,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cheese_camembert",
-    name: "Сыр камамбер",
+    name: "Cheese, Camembert",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -3451,7 +3451,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cheese_cheddar",
-    name: "Сыр чеддер",
+    name: "Cheese, Cheddar",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -3468,7 +3468,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cheese_colby",
-    name: "Сыр колби",
+    name: "Cheese, Colby",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -3485,7 +3485,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cheese_comte",
-    name: "Сыр конте",
+    name: "Cheese, Comte",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -3502,7 +3502,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cheese_cottage",
-    name: "Творожный сыр cottage",
+    name: "Cheese, Cottage",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -3519,7 +3519,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cheese_cream",
-    name: "Сливочный сыр",
+    name: "Cheese, Cream",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -3536,7 +3536,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cheese_cream_lactose_free",
-    name: "Сливочный сыр без лактозы",
+    name: "Cheese, Cream, lactose-free",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -3553,7 +3553,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cheese_edam",
-    name: "Сыр эдам",
+    name: "Cheese, Edam",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -3570,7 +3570,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cheese_emmentaler",
-    name: "Сыр эмменталь",
+    name: "Cheese, Emmental",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -3587,7 +3587,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cheese_feta_chevre___goat",
-    name: "Фета из козьего молока",
+    name: "Cheese, Feta (chevre / Goat)",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -3604,7 +3604,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cheese_feta_greek_sheep",
-    name: "Греческая фета из овечьего молока",
+    name: "Cheese, Feta, Greek (sheep)",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -3621,7 +3621,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cheese_gouda",
-    name: "Сыр гауда",
+    name: "Cheese, Gouda",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -3638,7 +3638,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cheese_grana_padano",
-    name: "Сыр грана падано",
+    name: "Cheese, Grana Padano",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -3655,7 +3655,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cheese_gruyere",
-    name: "Сыр грюйер",
+    name: "Cheese, Gruyere",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -3672,7 +3672,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cheese_haloumi",
-    name: "Сыр халуми",
+    name: "Cheese, Haloumi",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -3689,7 +3689,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cheese_havarti",
-    name: "Сыр хаварти",
+    name: "Cheese, Havarti",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -3706,7 +3706,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cheese_lactose_free",
-    name: "Сыр без лактозы",
+    name: "Cheese, lactose-free",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -3723,7 +3723,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cheese_manchego",
-    name: "Сыр манчего",
+    name: "Cheese, Manchego",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -3740,7 +3740,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cheese_monterey_jack",
-    name: "Сыр Монтерей Джек",
+    name: "Cheese, Monterey Jack",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -3757,7 +3757,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cheese_mozzarella",
-    name: "Сыр моцарелла",
+    name: "Cheese, Mozzarella",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -3774,7 +3774,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cheese_oaxaca",
-    name: "Сыр оахака",
+    name: "Cheese, Oaxaca",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -3791,7 +3791,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cheese_parmesan",
-    name: "Пармезан",
+    name: "Cheese, Parmesan",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -3808,7 +3808,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cheese_parmigiano_reggiano",
-    name: "Пармиджано реджано",
+    name: "Cheese, Parmigiano, Reggiano",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -3825,7 +3825,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cheese_pecorino",
-    name: "Пекорино",
+    name: "Cheese, Pecorino",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -3842,7 +3842,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cheese_pepper_jack",
-    name: "Сыр Пеппер Джек",
+    name: "Cheese, Pepper Jack",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -3859,7 +3859,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cheese_quark",
-    name: "Кварк",
+    name: "Cheese, Quark",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -3876,7 +3876,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cheese_ricotta",
-    name: "Рикотта",
+    name: "Cheese, Ricotta",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -3893,7 +3893,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cheese_stilton",
-    name: "Стилтон",
+    name: "Cheese, Stilton",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -3910,7 +3910,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cheese_swiss",
-    name: "Швейцарский сыр",
+    name: "Cheese, Swiss",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -3927,7 +3927,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cheese_taleggio",
-    name: "Таледжио",
+    name: "Cheese, Taleggio",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -3944,7 +3944,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cream_coconut",
-    name: "Кокосовые сливки",
+    name: "Cream, Coconut",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -3961,7 +3961,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cream_lactose_free",
-    name: "Сливки без лактозы",
+    name: "Cream, lactose-free",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -3978,7 +3978,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cream_pure",
-    name: "Натуральные сливки",
+    name: "Cream, Pure",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -3995,7 +3995,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cream_sour",
-    name: "Сметана",
+    name: "Cream, Sour",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -4012,7 +4012,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cream_thickened",
-    name: "Густые сливки",
+    name: "Cream, Thickened",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -4029,7 +4029,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cream_whipped",
-    name: "Взбитые сливки",
+    name: "Cream, Whipped",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -4046,7 +4046,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "ghee___clarified_butter",
-    name: "Топлёное масло",
+    name: "Ghee / Clarified Butter",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -4063,7 +4063,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "ice_cream_vanilla",
-    name: "Ванильное мороженое",
+    name: "Ice Cream, Vanilla",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -4080,7 +4080,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "kefir",
-    name: "кефир",
+    name: "Kefir",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -4097,7 +4097,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "milk_a2_fullcream",
-    name: "Молоко A2, цельное",
+    name: "Milk, A2, Fullcream",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -4114,7 +4114,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "milk_almond",
-    name: "Миндальное молоко",
+    name: "Milk, Almond",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -4131,7 +4131,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "mmcream_unsweetened",
-    name: "Миндальное молоко, несладкое",
+    name: "Milk, Almond, unsweetened",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -4148,7 +4148,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "milk_coconut_canned",
-    name: "Кокосовое молоко, консервированное",
+    name: "Milk, Coconut, Canned",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -4165,7 +4165,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "milk_coconut_long_life",
-    name: "Кокосовое молоко длительного хранения",
+    name: "Milk, Coconut, Long Life",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -4182,7 +4182,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "milk_cow_semi_skimmed",
-    name: "Коровье молоко, полужирное",
+    name: "Milk, cow, reduced-fat",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -4199,7 +4199,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "milk_cow_skimmed",
-    name: "Коровье молоко, обезжиренное",
+    name: "Milk, cow, skim",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -4216,7 +4216,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "milk_cow_whole",
-    name: "Коровье молоко, цельное",
+    name: "Milk, Cow, Whole",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -4233,7 +4233,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "milk_evaporated",
-    name: "Концентрированное молоко",
+    name: "Milk, Evaporated",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -4250,7 +4250,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "milk_evaporated_lactose_free",
-    name: "Концентрированное молоко без лактозы",
+    name: "Milk, Evaporated, lactose-free",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -4267,7 +4267,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "milk_goat_full_cream",
-    name: "Козье молоко, цельное",
+    name: "Milk, Goat, Full Cream",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -4284,7 +4284,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "milk_hemp",
-    name: "Конопляное молоко",
+    name: "Milk, Hemp",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -4301,7 +4301,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "milk_lactose_free_semi_skimmed",
-    name: "Молоко без лактозы, полужирное",
+    name: "Milk, lactose-free, reduced-fat",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -4318,7 +4318,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "milk_lactose_free_skimmed",
-    name: "Молоко без лактозы, обезжиренное",
+    name: "Milk, lactose-free, skim",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -4335,7 +4335,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "milk_lactose_free_whole",
-    name: "Молоко без лактозы, цельное",
+    name: "Milk, lactose-free, Whole",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -4352,7 +4352,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "milk_macadamia",
-    name: "Молоко из макадамии",
+    name: "Milk, Macadamia",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -4369,7 +4369,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "milk_oat",
-    name: "Овсяное молоко",
+    name: "Milk, Oat",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -4386,7 +4386,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "milk_rice",
-    name: "Рисовое молоко",
+    name: "Milk, Rice",
     category: "grains",
     image: "🍞",
     limits: {
@@ -4403,7 +4403,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "milk_soy_from_soy_protein",
-    name: "Соевое молоко из соевого белка",
+    name: "Milk, Soy, From Soy Protein",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -4420,7 +4420,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "milk_soy_from_soybean",
-    name: "Соевое молоко из соевых бобов",
+    name: "Milk, Soy, From Soybean",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -4437,7 +4437,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "milk_sweetened_condensed",
-    name: "Сгущённое сладкое молоко",
+    name: "Milk, Sweetened Condensed",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -4454,7 +4454,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spread_dairy_blend_butter_70%_30%_oil",
-    name: "Молочно-сливочная намазка: 70% масла, 30% растительного масла",
+    name: "Spread, Dairy Blend, Butter 70%, 30% Oil",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -4471,7 +4471,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "monounsaturated",
-    name: "Мононенасыщенные жиры",
+    name: "Monounsaturated",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -4488,7 +4488,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "polyunsaturated",
-    name: "Полиненасыщенные жиры",
+    name: "Polyunsaturated",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -4505,7 +4505,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "yoghurt_coconut",
-    name: "Кокосовый йогурт",
+    name: "Yoghurt, Coconut",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -4522,7 +4522,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "yoghurt_filmjolk_natural",
-    name: "Фильмьёльк, натуральный",
+    name: "Yoghurt, Filmjolk, Natural",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -4539,7 +4539,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "yoghurt_goat",
-    name: "Йогурт из козьего молока",
+    name: "Yoghurt, Goat",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -4556,7 +4556,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "yoghurt_greek",
-    name: "Греческий йогурт",
+    name: "Yoghurt, Greek",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -4573,7 +4573,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "yoghurt_lactose_free",
-    name: "Йогурт без лактозы",
+    name: "Yoghurt, lactose-free",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -4590,7 +4590,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "yoghurt_natural",
-    name: "Натуральный йогурт",
+    name: "Yoghurt, Natural",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -4607,7 +4607,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "yoghurt_natural_low_fat",
-    name: "Натуральный йогурт, низкожирный",
+    name: "Yoghurt, Natural, Low Fat",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -4624,7 +4624,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "yoghurt_strawberry_lactose_free",
-    name: "Клубничный йогурт без лактозы",
+    name: "Yoghurt, Strawberry, lactose-free",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -4641,7 +4641,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "yoghurt_vanilla",
-    name: "Ванильный йогурт",
+    name: "Yoghurt, Vanilla",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -4658,7 +4658,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "fat_duck",
-    name: "Утиный жир",
+    name: "Fat, Duck",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -4675,7 +4675,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "oil_a",
-    name: "масло, а",
+    name: "Oil, A",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -4692,7 +4692,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "oil_canola",
-    name: "масло, канола",
+    name: "Oil, Canola",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -4709,7 +4709,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "oil_coconut",
-    name: "масло, кокосовый",
+    name: "Oil, Coconut",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -4726,7 +4726,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "oil_flaxseed",
-    name: "масло, лён",
+    name: "Oil, Flaxseed",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -4743,7 +4743,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "oil_macadamia",
-    name: "масло, макадамия",
+    name: "Oil, Macadamia",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -4760,7 +4760,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "oil_olive",
-    name: "масло, оливе",
+    name: "Oil, Olive",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -4777,7 +4777,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "oil_olive_virgin",
-    name: "масло, оливе, виргин",
+    name: "Oil, Olive, Virgin",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -4794,7 +4794,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "oil_olive_garlic_infused",
-    name: "масло, оливе, чеснок инфузированный",
+    name: "Oil, Olive, Garlic Infused",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -4811,7 +4811,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "oil_olive_onion_infused",
-    name: "масло, оливе, лук инфузированный",
+    name: "Oil, Olive, Onion Infused",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -4828,7 +4828,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "oil_peanut",
-    name: "масло, арахис",
+    name: "Oil, Peanut",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -4845,7 +4845,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "oil_rapeseed",
-    name: "масло, рапесеед",
+    name: "Oil, Rapeseed",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -4862,7 +4862,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "oil_ricebran",
-    name: "масло, рикебран",
+    name: "Oil, Ricebran",
     category: "grains",
     image: "🍞",
     limits: {
@@ -4879,7 +4879,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "oil_sesame",
-    name: "масло, кунжут",
+    name: "Oil, Sesame",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -4896,7 +4896,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "oil_sunflower",
-    name: "масло, подсолнечник",
+    name: "Oil, Sunflower",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -4913,7 +4913,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "oil_truffle",
-    name: "масло, труффле",
+    name: "Oil, Truffle",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -4930,7 +4930,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "oil_vegetable",
-    name: "масло, овощ",
+    name: "Oil, Vegetable",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -4947,7 +4947,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "oil_walnut",
-    name: "масло, грецкий орех",
+    name: "Oil, Walnut",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -4964,7 +4964,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "acai_berry_powder",
-    name: "акаи ягода, порошок",
+    name: "Açaí berry, powder",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -4981,7 +4981,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "apple_dried",
-    name: "яблоко, сушёный",
+    name: "Apple, Dried",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -4998,7 +4998,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "apple_granny_smith_fresh",
-    name: "яблоко, гренни смит, свежий",
+    name: "Apple, Granny Smith, Fresh",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -5015,7 +5015,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "apple_pink_lady_fresh",
-    name: "яблоко, розовый леди, свежий",
+    name: "Apple, Pink Lady, Fresh",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -5032,7 +5032,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "apricot_fresh",
-    name: "абрикос, свежий",
+    name: "Apricot, Fresh",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -5049,7 +5049,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "apricots_canned_drained",
-    name: "абрикосы, консервированный, без жидкости",
+    name: "Apricots, Canned, Drained",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -5066,7 +5066,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "apricots_dried",
-    name: "абрикосы, сушёный",
+    name: "Apricots, Dried",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -5083,7 +5083,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "banana_common_ripe",
-    name: "банан, обычный, спелый",
+    name: "Banana, Common, Ripe",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -5100,7 +5100,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "banana_common_unripe",
-    name: "банан, обычный, неспелый",
+    name: "Banana, Common, Unripe",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -5117,7 +5117,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "banana_dried_chips",
-    name: "банан, сушёный, чипсы",
+    name: "Banana, Dried, Chips",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -5134,7 +5134,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "banana_dried_whole",
-    name: "банан, сушёный, целый",
+    name: "Banana, Dried, Whole",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -5151,7 +5151,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "banana_lady_mm___sugar_ripe",
-    name: "банан, леди мм / сугар, спелый",
+    name: "Banana, lady finger / sugar, ripe",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -5168,7 +5168,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "banana_lady_finger___sugar_unripe",
-    name: "банан, леди фингер / сугар, неспелый",
+    name: "Banana, lady finger / sugar, unripe",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -5185,7 +5185,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "blackberries_fresh",
-    name: "ежевика, свежий",
+    name: "Blackberries, Fresh",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -5202,7 +5202,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "blueberries_fresh",
-    name: "черника, свежий",
+    name: "Blueberries, Fresh",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -5219,7 +5219,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "boysenberries_fresh",
-    name: "бойзенова ягода, свежий",
+    name: "Boysenberries, Fresh",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -5236,7 +5236,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cantaloupe_ripe_fresh",
-    name: "канталупа, спелый, свежий",
+    name: "Cantaloupe, Ripe, Fresh",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -5253,7 +5253,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cantaloupe_unripe_fresh",
-    name: "канталупа, неспелый, свежий",
+    name: "Cantaloupe, Unripe, Fresh",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -5270,7 +5270,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cherries_organic_fresh",
-    name: "вишня, органический, свежий",
+    name: "Cherries, Organic, Fresh",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -5287,7 +5287,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "coconut_dried_shredded",
-    name: "кокосовый, сушёный, шреддед",
+    name: "Coconut, Dried, Shredded",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -5304,7 +5304,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cranberries_dried",
-    name: "клюква, сушёный",
+    name: "Cranberries, Dried",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -5321,7 +5321,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "currants_dried",
-    name: "смородина, сушёный",
+    name: "Currants, Dried",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -5338,7 +5338,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "dates_dried",
-    name: "финики, сушёный",
+    name: "Dates, Dried",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -5355,7 +5355,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "dates_medjool",
-    name: "финики, меджул",
+    name: "Dates, Medjool",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -5372,7 +5372,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "mm_fruit_fresh",
-    name: "мм фрукт, свежий",
+    name: "Fresh fruit (unclear source)",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -5389,7 +5389,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "figs_dried",
-    name: "инжир, сушёный",
+    name: "Figs, Dried",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -5406,7 +5406,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "figs_fresh_be",
-    name: "инжир, свежий",
+    name: "Figs, fresh",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -5423,7 +5423,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "fruit_test",
-    name: "фрукт тест",
+    name: "Fruit test entry",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -5440,7 +5440,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "goji_berries_dried",
-    name: "годжи ягоды, сушёный",
+    name: "Goji Berries, Dried",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -5457,7 +5457,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "grapefruit_fresh",
-    name: "грейпфрут, свежий",
+    name: "Grapefruit, Fresh",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -5474,7 +5474,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "grapefruit_ruby_fresh",
-    name: "грейпфрут, руби, свежий",
+    name: "Grapefruit, Ruby, Fresh",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -5491,7 +5491,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "grapes_black_fresh",
-    name: "виноград, чёрный, свежий",
+    name: "Grapes, Black, Fresh",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -5508,7 +5508,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "grapes_red_globe_fresh",
-    name: "Виноград Red Globe, свежий",
+    name: "Grapes, Red Globe, Fresh",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -5525,7 +5525,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "grapes_red_seedless",
-    name: "виноград, красный, без косточек",
+    name: "Grapes, Red, Seedless",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -5542,7 +5542,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "grapes_white_seedless",
-    name: "виноград, белый, без косточек",
+    name: "Grapes, White, Seedless",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -5559,7 +5559,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "guava_canned_with_syrup",
-    name: "Гуава, консервированная в сиропе",
+    name: "Guava, Canned With Syrup",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -5576,7 +5576,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "guava_ripe_fresh",
-    name: "Гуава, спелая, свежая",
+    name: "Guava, Ripe, Fresh",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -5593,7 +5593,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "guava_unripe_fresh",
-    name: "Гуава, неспелая, свежая",
+    name: "Guava, Unripe, Fresh",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -5610,7 +5610,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "jackfruit_young_canned_drained",
-    name: "Молодой джекфрут, консервированный, без жидкости",
+    name: "Jackfruit, Young, Canned, Drained",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -5627,7 +5627,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "kiwi_fruit_gold_fresh_peeled",
-    name: "Киви gold, свежий, очищенный",
+    name: "Kiwi Fruit, Gold, Fresh, Peeled",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -5644,7 +5644,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "kiwi_fruit_green_fresh_peeled",
-    name: "Киви зелёный, свежий, очищенный",
+    name: "Kiwi Fruit, Green, Fresh, Peeled",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -5661,7 +5661,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "kiwiberry_fresh",
-    name: "киви-ягода, свежий",
+    name: "Kiwiberry, Fresh",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -5678,7 +5678,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "lemon_fresh",
-    name: "лимон, свежий",
+    name: "Lemon, Fresh",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -5695,7 +5695,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "lime_fresh",
-    name: "лайм, свежий",
+    name: "Lime, Fresh",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -5712,7 +5712,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "lychee_fresh",
-    name: "личи, свежий",
+    name: "Lychee, Fresh",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -5729,7 +5729,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "mandarin_fresh",
-    name: "мандарин, свежий",
+    name: "Mandarin, Fresh",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -5746,7 +5746,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "mango_fresh",
-    name: "манго, свежий",
+    name: "Mango, Fresh",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -5763,7 +5763,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "melon_honeydew_fresh",
-    name: "дыня, медовая дыня, свежий",
+    name: "Melon, Honeydew, Fresh",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -5780,7 +5780,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "nectarine_white_fresh",
-    name: "нектарин, белый, свежий",
+    name: "Nectarine, White, Fresh",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -5797,7 +5797,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "nectarine_yellow_fresh",
-    name: "нектарин, жёлтый, свежий",
+    name: "Nectarine, Yellow, Fresh",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -5814,7 +5814,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "orange_blood_fresh",
-    name: "апельсин, кровавый, свежий",
+    name: "Orange, Blood, Fresh",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -5831,7 +5831,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "orange_navel_fresh",
-    name: "апельсин, навел, свежий",
+    name: "Orange, Navel, Fresh",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -5848,7 +5848,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "papaya_fresh",
-    name: "папайя, свежий",
+    name: "Papaya, Fresh",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -5865,7 +5865,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "passionfruit_pulp_fresh",
-    name: "пассионфруит, пулп, свежий",
+    name: "Passionfruit, Pulp, Fresh",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -5882,7 +5882,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "paw_paw_dried",
-    name: "Папайя, сушёная",
+    name: "Paw Paw, Dried",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -5899,7 +5899,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "peach_white_fresh",
-    name: "персик, белый, свежий",
+    name: "Peach, White, Fresh",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -5916,7 +5916,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "peach_yellow_fresh",
-    name: "персик, жёлтый, свежий",
+    name: "Peach, Yellow, Fresh",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -5933,7 +5933,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "peaches_canned_drained",
-    name: "пеачес, консервированный, без жидкости",
+    name: "Peaches, canned, drained",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -5950,7 +5950,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "pear_nashi_fresh_gy",
-    name: "груша, наши, свежий ги",
+    name: "Pears, nashi, fresh",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -5967,7 +5967,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "pear_packham_fresh",
-    name: "груша, пакхам, свежий",
+    name: "Pear, Packham, Fresh",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -5984,7 +5984,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "persimmon_fresh",
-    name: "персиммон, свежий",
+    name: "Persimmon, Fresh",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6001,7 +6001,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "pineapple_canned_with_juice_drained",
-    name: "Ананас консервированный в соке, без жидкости",
+    name: "Pineapple, Canned With Juice, Drained",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -6018,7 +6018,7 @@ export const FOODS: Food[] = [
   },
     {
       id: "pineapple_dried",
-      name: "ананас, сушёный",
+      name: "Pineapple, Dried",
       category: "fruits",
       image: "🍍",
       limits: {
@@ -6035,7 +6035,7 @@ export const FOODS: Food[] = [
     },
     {
       id: "pineapple_fresh",
-    name: "ананас, свежий",
+    name: "Pineapple, Fresh",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -6052,7 +6052,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "plum_ne_fresh",
-    name: "плум, не свежий",
+    name: "Plums, fresh",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6069,7 +6069,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "pomegranate_seeds_fresh",
-    name: "помегранате, семена, свежий",
+    name: "Pomegranate, Seeds, Fresh",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -6086,7 +6086,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "prunes_dried_yee",
-    name: "чернослив, сушёный ее",
+    name: "Prunes, dried",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6103,7 +6103,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "prunes_dried",
-    name: "чернослив, сушёный",
+    name: "Prunes, dried",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6120,7 +6120,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "raisins_dried",
-    name: "раисинс, сушёный",
+    name: "Raisins, Dried",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6137,7 +6137,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "raspberries_fresh",
-    name: "распберриес, свежий",
+    name: "Raspberries, Fresh",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6154,7 +6154,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "strawberries_dried",
-    name: "клубника, сушёный",
+    name: "Strawberries, Dried",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6171,7 +6171,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "strawberries_fresh",
-    name: "клубника, свежий",
+    name: "Strawberries, Fresh",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -6188,7 +6188,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "sultanas_dried",
-    name: "султанас, сушёный",
+    name: "Sultanas, Dried",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -6205,7 +6205,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "tamarind_fresh",
-    name: "тамаринд, свежий",
+    name: "Tamarind, Fresh",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -6222,7 +6222,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "watermelon_fresh",
-    name: "арбуз, свежий",
+    name: "Watermelon, Fresh",
     category: "fruits",
     image: "🍎",
     limits: {
@@ -6239,7 +6239,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "chilli_green_fresh",
-    name: "чили, зелёный, свежий",
+    name: "Chili, Green, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -6256,7 +6256,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "chilli_green_mild_canned",
-    name: "чили, зелёный, мягкий, консервированный",
+    name: "Chili, Green, Mild, Canned",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -6273,7 +6273,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "chilli_jalapeno_fresh",
-    name: "чили, халапеньо, свежий",
+    name: "Chili, Jalapeno, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -6290,7 +6290,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "chilli_red_fresh",
-    name: "чили, красный, свежий",
+    name: "Chili, Red, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -6307,7 +6307,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "garlic_fresh",
-    name: "чеснок, свежий",
+    name: "Garlic, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -6324,7 +6324,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "garlic_peeled_pickled_drained",
-    name: "чеснок, очищенный, маринованный, без жидкости",
+    name: "Garlic, Peeled, Pickled, Drained",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -6341,7 +6341,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "ginger_fresh",
-    name: "имбирь, свежий",
+    name: "Ginger, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -6358,7 +6358,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "ginger_pickled_plain",
-    name: "имбирь, маринованный, без добавок",
+    name: "Ginger, Pickled, Plain",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -6375,7 +6375,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "herb_basil_fresh",
-    name: "херб, базилик, свежий",
+    name: "Herb, Basil, Fresh",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6392,7 +6392,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "herb_basil_thai_fresh_dried",
-    name: "херб, базилик, заи, свежий / сушёный",
+    name: "Herb, Basil, Thai, fresh / dried",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6409,7 +6409,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "herb_bay_leaves_dried",
-    name: "херб, лавровый леавес, сушёный",
+    name: "Herb, Bay Leaves, Dried",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6426,7 +6426,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "herb_a_fresh_dried",
-    name: "херб, а свежий / сушёный",
+    name: "Herb, A fresh / dried",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6443,7 +6443,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "herb_coriander_cilantro_fresh",
-    name: "херб, кориандр / кинза, свежий",
+    name: "Herb, Coriander / Cilantro, Fresh",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6460,7 +6460,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "herb_curry_leaves_fresh_dried",
-    name: "херб, карри леавес, свежий / сушёный",
+    name: "Herb, Curry Leaves, fresh / dried",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6477,7 +6477,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "herb_dill_fresh_dried",
-    name: "херб, укроп, свежий / сушёный",
+    name: "Herb, Dill, fresh / dried",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6494,7 +6494,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "c_herb_kaffir_lime_leaves_fresh_dried",
-    name: "к херб, каффир лайм леавес, свежий / сушёный",
+    name: "C Herb, Kaffir Lime Leaves, fresh / dried",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6511,7 +6511,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "herb_lemongrass_fresh_dried",
-    name: "херб, лемонграсс, свежий / сушёный",
+    name: "Herb, Lemongrass, fresh / dried",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6528,7 +6528,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "herb_mint_fresh_dried",
-    name: "херб, мята, свежий / сушёный",
+    name: "Herb, Mint, fresh / dried",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6545,7 +6545,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "herb_oregano_fresh_dried",
-    name: "херб, орегано, свежий / сушёный",
+    name: "Herb, Oregano, fresh / dried",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6562,7 +6562,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "c_herb_pandan_leaves_fresh_dried_ow_ql_wo",
-    name: "к херб, пандан леавес, свежий / сушёный ов кл во",
+    name: "Herb, pandan leaves, fresh / dried",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6579,7 +6579,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "herb_parsley_fresh_dried",
-    name: "херб, парслей, свежий / сушёный",
+    name: "Herb, Parsley, fresh / dried",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6596,7 +6596,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "herb_rosemary_fresh_dried",
-    name: "херб, росемари, свежий / сушёный",
+    name: "Herb, Rosemary, fresh / dried",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6613,7 +6613,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "herb_sage_fresh_dried",
-    name: "херб, саге, свежий / сушёный",
+    name: "Herb, Sage, fresh / dried",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6630,7 +6630,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "herb_tarragon_fresh_dried",
-    name: "херб, таррагон, свежий / сушёный",
+    name: "Herb, Tarragon, fresh / dried",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6647,7 +6647,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "herb_thyme_fresh_dried",
-    name: "херб, зиме, свежий / сушёный",
+    name: "Herb, Thyme, fresh / dried",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6664,7 +6664,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spice_all_spice_whole_ground",
-    name: "Душистый перец, целый / молотый",
+    name: "Spice, All Spice, whole / ground",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6681,7 +6681,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spice_asafoetida_powder",
-    name: "Асафетида, порошок",
+    name: "Spice, Asafoetida, Powder",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6698,7 +6698,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spice_cardamom_pods_ground",
-    name: "Кардамон, коробочки / молотый",
+    name: "Spice, Cardamom, pods / ground",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6715,7 +6715,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spice_chilli_powder",
-    name: "Чили, порошок",
+    name: "Spice, Chili, Powder",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6732,7 +6732,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spice_cinnamon_stick_ground",
-    name: "Корица, палочки / молотая",
+    name: "Spice, Cinnamon, stick / ground",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6749,7 +6749,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spice_cloves_whole_ground",
-    name: "Гвоздика, целая / молотая",
+    name: "Spice, Cloves, whole / ground",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6766,7 +6766,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spice_coriander_seeds_ground",
-    name: "Кориандр, семена / молотый",
+    name: "Spice, Coriander, seeds / ground",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6783,7 +6783,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spice_cumin_seeds_ground",
-    name: "Кумин, семена / молотый",
+    name: "Spice, Cumin, seeds / ground",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6800,7 +6800,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spice_curry_powder",
-    name: "Карри, порошок",
+    name: "Spice, Curry, Powder",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6817,7 +6817,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spice_fennel_seeds_ground",
-    name: "Фенхель, семена / молотый",
+    name: "Spice, Fennel, seeds / ground",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6834,7 +6834,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spice_five_spice_powder_ee",
-    name: "Пять специй, порошок",
+    name: "Spice, Five Spice, Powder Ee",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6851,7 +6851,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spice_galangal_fresh_ground",
-    name: "Галангал, свежий / молотый",
+    name: "Spice, Galangal, Fresh / Ground",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6868,7 +6868,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spice_mustard_seeds_ground",
-    name: "Горчица, семена / молотая",
+    name: "Spice, Mustard, seeds / ground",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6885,7 +6885,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spice_nutmeg_seed_ground",
-    name: "Мускатный орех, целый / молотый",
+    name: "Spice, Nutmeg, Seed / Ground",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6902,7 +6902,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spice_paprika_powder",
-    name: "Паприка, порошок",
+    name: "Spice, Paprika, Powder",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6919,7 +6919,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spice_pepper_black_whole_ground_bi_oy_pg_ba",
-    name: "Чёрный перец, целый / молотый",
+    name: "Spice, Pepper, Black, whole / ground (bi Oy Pg Ba",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6936,7 +6936,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spice_saffron_threads_ground",
-    name: "Шафран, рыльца / молотый",
+    name: "Spice, Saffron, threads / ground",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6953,7 +6953,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spice_salt",
-    name: "Соль",
+    name: "Spice, Salt",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6970,7 +6970,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spice_star_anise_whole_ground",
-    name: "Бадьян, целый / молотый",
+    name: "Spice, Star Anise, whole / ground",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -6987,7 +6987,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spice_turmeric_fresh_ground",
-    name: "Куркума, свежая / молотая",
+    name: "Spice, Turmeric, Fresh / Ground",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -7004,7 +7004,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "stock_beef_no_onion_no_garic",
-    name: "Говяжий бульон, без лука и чеснока",
+    name: "Stock, beef, no onion, no garlic",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -7021,7 +7021,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "stock_chiken_no_onion_no_garic",
-    name: "Куриный бульон, без лука и чеснока",
+    name: "Stock, chicken, no onion, no garlic",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -7038,7 +7038,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "stock_vegfetable_no_onion_no_garic",
-    name: "Овощной бульон, без лука и чеснока",
+    name: "Stock, vegetable, no onion, no garlic",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -7055,7 +7055,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "biscuit_anzac",
-    name: "печенье, анзак",
+    name: "Biscuit, Anzac",
     category: "sweets_snacks",
     image: "🍬",
     limits: {
@@ -7072,7 +7072,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "biscuit_chocolate_chip",
-    name: "печенье, шоколад чипс",
+    name: "Biscuit, Chocolate Chip",
     category: "sweets_snacks",
     image: "🍬",
     limits: {
@@ -7089,7 +7089,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "biscuit_shortbread",
-    name: "печенье, шортбреад",
+    name: "Biscuit, Shortbread",
     category: "sweets_snacks",
     image: "🍬",
     limits: {
@@ -7106,7 +7106,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "biscuit_stem_ginger",
-    name: "печенье, стем имбирь",
+    name: "Biscuit, Stem Ginger",
     category: "sweets_snacks",
     image: "🍬",
     limits: {
@@ -7123,7 +7123,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "chips_corn_plain",
-    name: "чипсы, кукуруза, без добавок",
+    name: "Chips, Corn, Plain",
     category: "sweets_snacks",
     image: "🍬",
     limits: {
@@ -7140,7 +7140,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "chips_potato_plain",
-    name: "чипсы, картофель, без добавок",
+    name: "Chips, Potato, Plain",
     category: "sweets_snacks",
     image: "🍬",
     limits: {
@@ -7157,7 +7157,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "corn_thin_plain",
-    name: "Тонкие кукурузные хлебцы, без добавок",
+    name: "Corn Thin, Plain",
     category: "grains",
     image: "🍞",
     limits: {
@@ -7174,7 +7174,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cracker_rice_plain",
-    name: "крекер, рис, без добавок",
+    name: "Cracker, Rice, Plain",
     category: "grains",
     image: "🍞",
     limits: {
@@ -7191,7 +7191,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "liquorice_licorice",
-    name: "ликуорике / ликорике",
+    name: "Liquorice / Licorice",
     category: "sweets_snacks",
     image: "🍬",
     limits: {
@@ -7208,7 +7208,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "crispbread_rye",
-    name: "хрустящий хлебец, рожь",
+    name: "Crispbread, Rye",
     category: "grains",
     image: "🍞",
     limits: {
@@ -7225,7 +7225,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "popcorn_plain",
-    name: "попкорн, без добавок",
+    name: "Popcorn, Plain",
     category: "grains",
     image: "🍞",
     limits: {
@@ -7242,7 +7242,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "pretzels",
-    name: "претзелс",
+    name: "Pretzels",
     category: "grains",
     image: "🍞",
     limits: {
@@ -7259,7 +7259,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "rice_cakes_plain",
-    name: "рис кексы, без добавок",
+    name: "Rice Cakes, Plain",
     category: "grains",
     image: "🍞",
     limits: {
@@ -7276,7 +7276,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spelt_cake_plain",
-    name: "спельта кекс, без добавок",
+    name: "Spelt Cake, Plain",
     category: "grains",
     image: "🍞",
     limits: {
@@ -7293,7 +7293,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "nut_almond",
-    name: "орех, миндаль",
+    name: "Nut, Almond",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -7310,7 +7310,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "nut_brazil",
-    name: "орех, бразил",
+    name: "Nut, Brazil",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -7327,7 +7327,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "nut_cashew",
-    name: "орех, кешью",
+    name: "Nut, Cashew",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -7344,7 +7344,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "nut_cashew_roasted",
-    name: "орех, кешью, обжаренный",
+    name: "Nut, Cashew, Roasted",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -7361,7 +7361,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "nut_chestnut",
-    name: "орех, каштан",
+    name: "Nut, Chestnut",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -7378,7 +7378,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "nut_chestnut_roasted",
-    name: "орех, каштан, обжаренный",
+    name: "Nut, Chestnut, Roasted",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -7395,7 +7395,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "nut_hazelnut",
-    name: "орех, фундук",
+    name: "Nut, Hazelnut",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -7412,7 +7412,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "nut_macadamia",
-    name: "орех, макадамия",
+    name: "Nut, Macadamia",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -7429,7 +7429,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "nut_mixed",
-    name: "орех, смесь",
+    name: "Nut, Mixed",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -7446,7 +7446,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "nut_peanut",
-    name: "орех, арахис",
+    name: "Nut, Peanut",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -7463,7 +7463,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "nut_pecan",
-    name: "орех, пекан",
+    name: "Nut, Pecan",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -7480,7 +7480,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "nut_pine",
-    name: "орех, пине",
+    name: "Nut, Pine",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -7497,7 +7497,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "nut_pistachio",
-    name: "орех, фисташка",
+    name: "Nut, Pistachio",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -7514,7 +7514,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "nut_tiger",
-    name: "орех, тигер",
+    name: "Nut, Tiger",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -7531,7 +7531,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "nut_wanut",
-    name: "орех, ванут",
+    name: "Nut, Wanut",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -7548,7 +7548,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "seeds_chia",
-    name: "семена, чиа",
+    name: "Seeds, Chia",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -7565,7 +7565,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "seeds_hemp",
-    name: "семена, конопля",
+    name: "Seeds, Hemp",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -7582,7 +7582,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "seeds_linseed_flaxseed",
-    name: "семена, лён / лён",
+    name: "Seeds, Linseed / Flaxseed",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -7599,7 +7599,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "seeds_pepita_pumpkin",
-    name: "семена, пепита / тыква",
+    name: "Seeds, Pepita / Pumpkin",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -7616,7 +7616,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "seeds_poppy_black",
-    name: "семена, поппи, чёрный",
+    name: "Seeds, Poppy, Black",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -7633,7 +7633,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "seeds_sesame",
-    name: "семена, кунжут",
+    name: "Seeds, Sesame",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -7650,7 +7650,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "seeds_sunflower_kernals",
-    name: "семена, подсолнечник керналс",
+    name: "Seeds, Sunflower Kernels",
     category: "nuts_seeds",
     image: "🥜",
     limits: {
@@ -7667,7 +7667,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "bacon_rasher_cooked",
-    name: "Бекон, ломтики, приготовленный",
+    name: "Bacon, Rasher, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -7684,7 +7684,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "beef_brisket_plain_cooked",
-    name: "говядина, грудинка, без добавок, приготовленный",
+    name: "Beef, Brisket, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -7701,7 +7701,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "beef_burger_patty_plain_cooked",
-    name: "говядина, бургер / котлета, без добавок, приготовленный",
+    name: "Beef, Burger / Patty, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -7718,7 +7718,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "beef_chuck_plain_cooked",
-    name: "говядина, чук, без добавок, приготовленный",
+    name: "Beef, Chuck, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -7735,7 +7735,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "beef_mince_plain_cooked",
-    name: "говядина, фарш, без добавок, приготовленный",
+    name: "Beef, Mince, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -7752,7 +7752,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "beef_ribs_plain_cooked",
-    name: "говядина, рёбра, без добавок, приготовленный",
+    name: "Beef, Ribs, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -7769,7 +7769,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "beef_sausage_plain_cooked",
-    name: "говядина, колбаса, без добавок, приготовленный",
+    name: "Beef, Sausage, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -7786,7 +7786,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "beef_steak_plain_cooked",
-    name: "говядина, стейк, без добавок, приготовленный",
+    name: "Beef, Steak, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -7803,7 +7803,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "beef_topside_plain_cooked",
-    name: "говядина, топсиде, без добавок, приготовленный",
+    name: "Beef, Topside, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -7820,7 +7820,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "chicken_breast_plain_cooked",
-    name: "курица, грудка, без добавок, приготовленный",
+    name: "Chicken, Breast, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -7837,7 +7837,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "chicken_burger_patty_plain_cooked",
-    name: "курица, бургер / котлета, без добавок, приготовленный",
+    name: "Chicken, Burger / Patty, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -7854,7 +7854,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "chicken_drumstick_plain_p_cooked",
-    name: "курица, голень, без добавок, п приготовленный",
+    name: "Chicken, Drumstick, Plain, P Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -7871,7 +7871,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "chicken_leg_plain_cooked",
-    name: "курица, ножка, без добавок, приготовленный",
+    name: "Chicken, Leg, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -7888,7 +7888,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "chicken_mince_plain_cooked",
-    name: "курица, фарш, без добавок, приготовленный",
+    name: "Chicken, Mince, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -7905,7 +7905,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "chicken_sausage_plain_cooked",
-    name: "курица, колбаса, без добавок, приготовленный",
+    name: "Chicken, Sausage, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -7922,7 +7922,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "chicken_tenderloin_plain_cooked",
-    name: "курица, вырезка, без добавок, приготовленный",
+    name: "Chicken, Tenderloin, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -7939,7 +7939,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "chicken_thigh_plain_cooked",
-    name: "курица, бедро, без добавок, приготовленный",
+    name: "Chicken, Thigh, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -7956,7 +7956,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "chicken_whole_plain_cooked",
-    name: "курица, целый, без добавок, приготовленный",
+    name: "Chicken, Whole, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -7973,7 +7973,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "chicken_wing_plain_cooked",
-    name: "курица, крыло, без добавок, приготовленный",
+    name: "Chicken, Wing, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -7990,7 +7990,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "chorizo_sliced",
-    name: "чоризо, нарезанный",
+    name: "Chorizo, Sliced",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8007,7 +8007,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "deli_meat_chicken_breast_plain_e_sliced",
-    name: "дели меат, курица грудка, без добавок, нарезка",
+    name: "Deli Meat, Chicken Breast, Plain, E Sliced",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8024,7 +8024,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "deli_meat_ham_plain_sliced",
-    name: "дели меат, ветчина, без добавок, нарезанный",
+    name: "Deli Meat, Ham, Plain, Sliced",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8041,7 +8041,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "deli_meer_laan_added",
-    name: "Мясная нарезка",
+    name: "Deli Meer Laan Added",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8058,7 +8058,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "deli_meat_prosciutto_plain_e_sliced",
-    name: "дели меат, прошутто, без добавок, нарезка",
+    name: "Deli Meat, Prosciutto, Plain, E Sliced",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8075,7 +8075,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "deli_meat_salami_plain_sliced",
-    name: "дели меат, салями, без добавок, нарезанный",
+    name: "Deli Meat, Salami, Plain, Sliced",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8092,7 +8092,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "deli_meat_turkey_breast_plain_e_sliced",
-    name: "дели меат, индейка грудка, без добавок, нарезка",
+    name: "Deli Meat, Turkey Breast, Plain, E Sliced",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8109,7 +8109,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "duck_breast_plain_cooked",
-    name: "утка, грудка, без добавок, приготовленный",
+    name: "Duck, Breast, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8126,7 +8126,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "duck_neck_plain_cooked",
-    name: "утка, шея, без добавок, приготовленный",
+    name: "Duck, Neck, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8143,7 +8143,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "duck_whole_plain_cooked",
-    name: "утка, целый, без добавок, приготовленный",
+    name: "Duck, Whole, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8160,7 +8160,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "duck_wing_plain_cooked",
-    name: "утка, крыло, без добавок, приготовленный",
+    name: "Duck, Wing, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8177,7 +8177,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "egg_white",
-    name: "яйцо белый",
+    name: "Egg White",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8194,7 +8194,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "egg_chicken",
-    name: "яйцо, курица",
+    name: "Egg, Chicken",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8211,7 +8211,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "egg_duck",
-    name: "яйцо, утка",
+    name: "Egg, Duck",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8228,7 +8228,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "egg_quail",
-    name: "яйцо, куаил",
+    name: "Egg, Quail",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8245,7 +8245,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "egg_replacer_potato_tapioca_starch",
-    name: "яйцо, заменитель, (картофель, тапиока старч)",
+    name: "Egg, Replacer, (potato, Tapioca Starch)",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8262,7 +8262,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "vee_cooked_eanned",
-    name: "вее приготовленный / еаннед",
+    name: "Vee Cooked / Eanned",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8279,7 +8279,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "fish_barramundi_plain_raw_cooked",
-    name: "рыба, баррамунди, без добавок, сырой / приготовленный",
+    name: "Fish, Barramundi, Plain, raw / cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8296,7 +8296,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "fish_basa_plain_raw_cooked",
-    name: "рыба, баса, без добавок, сырой / приготовленный",
+    name: "Fish, Basa, Plain, raw / cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8313,7 +8313,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "fish_cod_plain_raw_cooked",
-    name: "рыба, код, без добавок, сырой / приготовленный",
+    name: "Fish, Cod, Plain, raw / cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8330,7 +8330,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "fish_flake_plain_raw_cooked",
-    name: "рыба, флаке, без добавок, сырой / приготовленный",
+    name: "Fish, Flake, Plain, raw / cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8347,7 +8347,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "fish_flathead_plain_raw",
-    name: "рыба, флазеад, без добавок, сырой",
+    name: "Fish, Flathead, Plain, Raw",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8364,7 +8364,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "fish_haddock_plain_raw_cooked",
-    name: "рыба, хаддок, без добавок, сырой / приготовленный",
+    name: "Fish, Haddock, Plain, raw / cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8381,7 +8381,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "fish_mackerel_plain_raw",
-    name: "рыба, макерел без добавок, сырой",
+    name: "Fish, Mackerel Plain, Raw",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8398,7 +8398,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "en_goked_jeanned",
-    name: "ен гокед жеаннед.",
+    name: "En Goked Jeanned",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8415,7 +8415,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "fish_snapper_plain_raw",
-    name: "рыба, снаппер, без добавок, сырой",
+    name: "Fish, Snapper, Plain, Raw",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8432,7 +8432,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "fish_trout_plain_raw_cooked",
-    name: "рыба, троут, без добавок, сырой / приготовленный",
+    name: "Fish, Trout, Plain, raw / cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8449,7 +8449,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "fish_tuna_plain_raw_cooked_canned",
-    name: "рыба, тунец, без добавок, сырой / приготовленный / консервированный .",
+    name: "Fish, Tuna, Plain, raw / cooked / Canned",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8466,7 +8466,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "fish_whiting_plain_raw_cooked",
-    name: "рыба, витинг, без добавок, сырой / приготовленный",
+    name: "Fish, Whiting, Plain, raw / cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8483,7 +8483,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "foie_gras_plain",
-    name: "фоие грас, без добавок",
+    name: "Foie Gras, Plain",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8500,7 +8500,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "kangaroo_burger_patty_plain_cooked",
-    name: "кенгуру, бургер / котлета, без добавок, приготовленный",
+    name: "Kangaroo, Burger / Patty, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8517,7 +8517,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "kangaroo_leg_rump_plain_cooked",
-    name: "кенгуру, ножка бедро, без добавок, приготовленный",
+    name: "Kangaroo, Leg Rump, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8534,7 +8534,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "kangaroo_mince_plain_cooked",
-    name: "кенгуру, фарш, без добавок, приготовленный",
+    name: "Kangaroo, Mince, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8551,7 +8551,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "kangaroo_sausage_plain_cooked",
-    name: "кенгуру, колбаса, без добавок, приготовленный",
+    name: "Kangaroo, Sausage, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8568,7 +8568,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "kangaroo_tenderloin_plain_cooked",
-    name: "кенгуру, вырезка, без добавок, приготовленный",
+    name: "Kangaroo, Tenderloin, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8585,7 +8585,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "lamb_burger_patty_plain_cooked",
-    name: "ягнёнок, бургер / котлета, без добавок, приготовленный",
+    name: "Lamb, Burger / Patty, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8602,7 +8602,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "lamb_chop_plain_cooked",
-    name: "ягнёнок, отбивная, без добавок, приготовленный",
+    name: "Lamb, Chop, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8619,7 +8619,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "lamb_leg_plain_cooked",
-    name: "ягнёнок, ножка, без добавок, приготовленный",
+    name: "Lamb, Leg, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8636,7 +8636,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "lamb_loin_chop_plain_cooked",
-    name: "ягнёнок, корейка отбивная, без добавок, приготовленный",
+    name: "Lamb, Loin Chop, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8653,7 +8653,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "lamb_neck_plain_cooked",
-    name: "ягнёнок, шея, без добавок, приготовленный",
+    name: "Lamb, Neck, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8670,7 +8670,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "lamb_rump_plain_cooked",
-    name: "ягнёнок, бедро, без добавок, приготовленный",
+    name: "Lamb, Rump, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8687,7 +8687,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "lamb_sausage_plain_cooked",
-    name: "ягнёнок, колбаса, без добавок, приготовленный",
+    name: "Lamb, Sausage, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8704,7 +8704,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "lamb_shoulder_plain_cooked",
-    name: "ягнёнок, лопатка, без добавок, приготовленный",
+    name: "Lamb, Shoulder, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8721,7 +8721,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "pepperoni_no_onion_no_garlic",
-    name: "Пепперони без лука и чеснока",
+    name: "Pepperoni (no Onion, no Garlic)",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8738,7 +8738,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "pork_belly_plain_cooked",
-    name: "свинина, грудинка, без добавок, приготовленный",
+    name: "Pork, Belly, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8755,7 +8755,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "c_pork_burger_patty_plain_cooked",
-    name: "к свинина, бургер / котлета, без добавок, приготовленный",
+    name: "C Pork, Burger / Patty, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8772,7 +8772,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "pork_cheeks_plain_cooked",
-    name: "Свиные щёки, без добавок, приготовленные",
+    name: "Pork, Cheeks, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8789,7 +8789,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "pork_loin_chops_plain_cooked",
-    name: "свинина, корейка отбивные, без добавок, приготовленный",
+    name: "Pork, Loin Chops, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8806,7 +8806,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "pork_mince_plain_cooked",
-    name: "свинина, фарш, без добавок, приготовленный",
+    name: "Pork, Mince, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8823,7 +8823,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "pork_neck_plain_cooked",
-    name: "свинина, шея, без добавок, приготовленный",
+    name: "Pork, Neck, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8840,7 +8840,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "pork_sausage_plain_cooked",
-    name: "свинина, колбаса, без добавок, приготовленный",
+    name: "Pork, Sausage, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8857,7 +8857,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "pork_shoulder_plain_cooked",
-    name: "свинина, лопатка, без добавок, приготовленный",
+    name: "Pork, Shoulder, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8874,7 +8874,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "pork_spare_ribs_plain_cooked",
-    name: "Свиные рёбрышки, без добавок, приготовленные",
+    name: "Pork, Spare Ribs, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8891,7 +8891,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "pork_tenderloin_plain_cooked",
-    name: "свинина, вырезка, без добавок, приготовленный",
+    name: "Pork, Tenderloin, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8908,7 +8908,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "seafood_abalone_plain_raw",
-    name: "морепродукты, морское ушко, без добавок, сырой",
+    name: "Seafood, Abalone, Plain, Raw",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8925,7 +8925,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "seafood_charm_plain_raw",
-    name: "морепродукты, чарм без добавок, сырой",
+    name: "Seafood, Charm Plain, Raw",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8942,7 +8942,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "seafood_crab_plain_raw_cooked",
-    name: "морепродукты, краб, без добавок, сырой / , приготовленный",
+    name: "Seafood, Crab, Plain, Raw /, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8959,7 +8959,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "seafood_lobster_plain_raw_cooked",
-    name: "морепродукты, лобстер, без добавок, сырой / , приготовленный",
+    name: "Seafood, Lobster, Plain, Raw /, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8976,7 +8976,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "noctynun_nnatexk_cenuac_vv_249_00_p_b_mara3uh_monster_bot",
-    name: "Нераспознанное название",
+    name: "Unrecognized entry",
     category: "protein",
     image: "🍗",
     limits: {
@@ -8993,7 +8993,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "seafood_squid_plain_raw_cooked",
-    name: "морепродукты, скуид, без добавок, сырой / , приготовленный",
+    name: "Seafood, Squid, Plain, Raw /, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -9010,7 +9010,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "turkey_back_plain_cooked",
-    name: "индейка, бак, без добавок, приготовленный",
+    name: "Turkey, Back, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -9027,7 +9027,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "turkey_breast_plain_cooked",
-    name: "индейка, грудка, без добавок, приготовленный",
+    name: "Turkey, Breast, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -9044,7 +9044,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "turkey_burger_patty_plain_cooked",
-    name: "индейка, бургер / котлета, без добавок, приготовленный",
+    name: "Turkey, Burger / Patty, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -9061,7 +9061,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "turkey_drumstick_plain_cooked",
-    name: "индейка, голень, без добавок, приготовленный",
+    name: "Turkey, Drumstick, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -9078,7 +9078,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "turkey_mince_plain_cooked",
-    name: "индейка, фарш, без добавок, приготовленный",
+    name: "Turkey, Mince, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -9095,7 +9095,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "turkey_tenderloin_plain_cooked",
-    name: "индейка, вырезка, без добавок, приготовленный",
+    name: "Turkey, Tenderloin, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -9112,7 +9112,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "turkey_thigh_plain_cooked",
-    name: "индейка, бедро, без добавок, приготовленный",
+    name: "Turkey, Thigh, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -9129,7 +9129,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "turkey_whole_plain_cooked",
-    name: "индейка, целый, без добавок, приготовленный",
+    name: "Turkey, Whole, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -9146,7 +9146,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "veal_breast_plain_cooked",
-    name: "телятина, грудка, без добавок, приготовленный",
+    name: "Veal, Breast, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -9163,7 +9163,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "veal_flank_plain_cooked",
-    name: "телятина, фланк, без добавок, приготовленный",
+    name: "Veal, Flank, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -9180,7 +9180,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "veal_front_shank_plain_cooked",
-    name: "телятина, фронт шанк, без добавок, приготовленный",
+    name: "Veal, Front Shank, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -9197,7 +9197,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "veal_leg_plain_cooked",
-    name: "телятина, ножка, без добавок, приготовленный",
+    name: "Veal, Leg, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -9214,7 +9214,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "veal_mince_plain_cooked",
-    name: "телятина, фарш, без добавок, приготовленный",
+    name: "Veal, Mince, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -9231,7 +9231,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "veal_shoulder_plain_cooked",
-    name: "телятина, лопатка, без добавок, приготовленный",
+    name: "Veal, Shoulder, Plain, Cooked",
     category: "protein",
     image: "🍗",
     limits: {
@@ -9248,7 +9248,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "agar_agar",
-    name: "агар агар",
+    name: "Agar Agar",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -9265,7 +9265,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "baking_powder",
-    name: "пекарский порошок",
+    name: "Baking Powder",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -9282,7 +9282,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "bi_carb_baking_soda",
-    name: "би, карб / пекарский сода",
+    name: "Bi, Carb / Baking Soda",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -9299,7 +9299,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "gelatin_powdered_unflavoured",
-    name: "гелатин, порошковый, без вкуса",
+    name: "Gelatin, powdered, unflavored",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -9316,7 +9316,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "gum_guar",
-    name: "Камедь, гуаровая",
+    name: "Gum, Guar",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -9333,7 +9333,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "gum_xantham",
-    name: "Камедь, ксантановая",
+    name: "Gum, Xantham",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -9350,7 +9350,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "inulin",
-    name: "инулин",
+    name: "Inulin",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -9367,7 +9367,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "isomaltodextrin",
-    name: "Изомальтодекстрин",
+    name: "Isomaltodextrin",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -9384,7 +9384,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "protein_pea_isolate_100_y",
-    name: "белок, горох, исолате, 100% и",
+    name: "Protein, pea isolate, 100%",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -9401,7 +9401,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "protein_soy_isolate",
-    name: "белок, соя, исолате",
+    name: "Protein, Soy, Isolate",
     category: "condiments_spices",
     image: "🍽️",
     limits: {
@@ -9418,7 +9418,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "baked_beans_canned",
-    name: "бакед бобы, консервированный",
+    name: "Baked Beans, Canned",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -9435,7 +9435,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "beans_adzuki_boiled_drained",
-    name: "бобы, адзуки, варёный, без жидкости",
+    name: "Beans, Adzuki, Boiled, Drained",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -9452,7 +9452,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "beans_adzuki_canned_drained",
-    name: "бобы, адзуки, консервированный, без жидкости",
+    name: "Beans, Adzuki, Canned, Drained",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -9469,7 +9469,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "beans_black_boiled_drained",
-    name: "бобы, чёрный, варёный, без жидкости",
+    name: "Beans, Black, Boiled, Drained",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -9486,7 +9486,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "beans_black_canned_drained_y",
-    name: "бобы, чёрный, консервированный, без жидкости и",
+    name: "Beans, Black, Canned, Drained Y",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -9503,7 +9503,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "beans_broad",
-    name: "бобы, широкие",
+    name: "Beans, Broad",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -9520,7 +9520,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "beans_butter_canned_drained",
-    name: "бобы, масло, консервированный, без жидкости",
+    name: "Beans, Butter, Canned, Drained",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -9537,7 +9537,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "beans_cannelini",
-    name: "бобы, каннеллини",
+    name: "Beans, Cannelini",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -9554,7 +9554,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "neereconned_drained",
-    name: "неереконнед без жидкости",
+    name: "Neereconned Drained",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -9571,7 +9571,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "beans_guar_cluster_fresh",
-    name: "бобы, гуар / клустер, свежий",
+    name: "Beans, Guar / Cluster, Fresh",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -9588,7 +9588,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "beans_lima_boiled_drained",
-    name: "бобы, лима, варёный, без жидкости",
+    name: "Beans, Lima, Boiled, Drained",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -9605,7 +9605,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "beans_mung_boiled_drained",
-    name: "бобы, маш, варёный, без жидкости",
+    name: "Beans, Mung, Boiled, Drained",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -9622,7 +9622,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "beans_red_kidney_canned_drained",
-    name: "бобы, красный кидни, консервированный, без жидкости",
+    name: "Beans, Red Kidney, Canned, Drained",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -9639,7 +9639,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "beans_refried",
-    name: "бобы, рефриед",
+    name: "Beans, Refried",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -9656,7 +9656,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "beans_snakebean",
-    name: "бобы, снакебеан",
+    name: "Beans, Snakebean",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -9673,7 +9673,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "beans_soya_boiled_drained",
-    name: "бобы, соя, варёный, без жидкости",
+    name: "Beans, Soya, Boiled, Drained",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -9690,7 +9690,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "lentils_brown_canned_drained",
-    name: "чечевица, коричневый, консервированный, без жидкости",
+    name: "Lentils, Brown, Canned, Drained",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -9707,7 +9707,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "lentils_green_boiled_drained",
-    name: "чечевица, зелёный, варёный, без жидкости",
+    name: "Lentils, Green, Boiled, Drained",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -9724,7 +9724,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "lentils_green_canned_drained",
-    name: "чечевица, зелёный, консервированный, без жидкости",
+    name: "Lentils, Green, Canned, Drained",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -9741,7 +9741,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "lentils_red_boiled_drained",
-    name: "чечевица, красный, варёный, без жидкости",
+    name: "Lentils, Red, Boiled, Drained",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -9758,7 +9758,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "seitan_soy_flavoured_cooked",
-    name: "сеитан, соя, ароматизированный, приготовленный",
+    name: "Seitan, soy, flavored, cooked",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -9775,7 +9775,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "tempeh_plain_cooked",
-    name: "темпех, без добавок, приготовленный",
+    name: "Tempeh, Plain, Cooked",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -9792,7 +9792,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "textured_vegetable_protein_tvp",
-    name: "Текстурированный растительный белок (TVP)",
+    name: "Textured Vegetable Protein (tvp)",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -9809,7 +9809,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "tofu_firm",
-    name: "тофу, твёрдый",
+    name: "Tofu, Firm",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -9826,7 +9826,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "tofu_silken",
-    name: "тофу, силкен",
+    name: "Tofu, Silken",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -9843,7 +9843,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cacao_nibs",
-    name: "какао, нибс",
+    name: "Cacao, Nibs",
     category: "sweets_snacks",
     image: "🍬",
     limits: {
@@ -9860,7 +9860,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "chocolate_dark",
-    name: "шоколад, тёмный",
+    name: "Chocolate, Dark",
     category: "sweets_snacks",
     image: "🍬",
     limits: {
@@ -9877,7 +9877,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "chocolate_milk",
-    name: "шоколад, молоко",
+    name: "Chocolate, Milk",
     category: "sweets_snacks",
     image: "🍬",
     limits: {
@@ -9894,7 +9894,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "chocolate_white",
-    name: "шоколад, белый",
+    name: "Chocolate, White",
     category: "sweets_snacks",
     image: "🍬",
     limits: {
@@ -9911,7 +9911,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "custard_powdered",
-    name: "заварной крем, порошковый",
+    name: "Custard, Powdered",
     category: "sweets_snacks",
     image: "🍬",
     limits: {
@@ -9928,7 +9928,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "honey_red_gum",
-    name: "Мёд, ред гам",
+    name: "Honey, Red Gum",
     category: "sweets_snacks",
     image: "🍬",
     limits: {
@@ -9945,7 +9945,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "instant_jelly_sugar_and_flavouring_no_polyols",
-    name: "быстрого приготовления желе, сугар & флавоуринг, без полёлс",
+    name: "Instant Jelly, Sugar & Flavouring, no Polyols",
     category: "sweets_snacks",
     image: "🍬",
     limits: {
@@ -9962,7 +9962,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "sugar_brown",
-    name: "сугар, коричневый",
+    name: "Sugar, Brown",
     category: "sweets_snacks",
     image: "🍬",
     limits: {
@@ -9979,7 +9979,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "sugar_coconut",
-    name: "сугар, кокосовый",
+    name: "Sugar, Coconut",
     category: "sweets_snacks",
     image: "🍬",
     limits: {
@@ -9996,7 +9996,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "sugar_icing",
-    name: "сугар, икинг",
+    name: "Sugar, Icing",
     category: "sweets_snacks",
     image: "🍬",
     limits: {
@@ -10013,7 +10013,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "sugar_maple",
-    name: "сугар, кленовый",
+    name: "Sugar, Maple",
     category: "sweets_snacks",
     image: "🍬",
     limits: {
@@ -10030,7 +10030,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "sugar_palm",
-    name: "сугар, палм",
+    name: "Sugar, Palm",
     category: "sweets_snacks",
     image: "🍬",
     limits: {
@@ -10047,7 +10047,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "sugar_raw",
-    name: "сугар, сырой",
+    name: "Sugar, Raw",
     category: "sweets_snacks",
     image: "🍬",
     limits: {
@@ -10064,7 +10064,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "sugar_white_granulated",
-    name: "сугар, белый, гранулированный",
+    name: "Sugar, White, Granulated",
     category: "sweets_snacks",
     image: "🍬",
     limits: {
@@ -10081,7 +10081,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "sweetener_stevia",
-    name: "свеетенер, стевиа",
+    name: "Sweetener, Stevia",
     category: "sweets_snacks",
     image: "🍬",
     limits: {
@@ -10098,7 +10098,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "syrup_agave",
-    name: "сируп, агаве",
+    name: "Syrup, Agave",
     category: "sweets_snacks",
     image: "🍬",
     limits: {
@@ -10115,7 +10115,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "syrup_golden",
-    name: "сируп, голден",
+    name: "Syrup, Golden",
     category: "sweets_snacks",
     image: "🍬",
     limits: {
@@ -10132,7 +10132,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "syrup_maple",
-    name: "сируп, кленовый",
+    name: "Syrup, Maple",
     category: "sweets_snacks",
     image: "🍬",
     limits: {
@@ -10149,7 +10149,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "syrup_molasses",
-    name: "сируп, меласса",
+    name: "Syrup, Molasses",
     category: "sweets_snacks",
     image: "🍬",
     limits: {
@@ -10166,7 +10166,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "syrup_rice_malt",
-    name: "сируп, рис малт",
+    name: "Syrup, Rice Malt",
     category: "sweets_snacks",
     image: "🍬",
     limits: {
@@ -10183,7 +10183,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "alfalfa_fresh",
-    name: "алфалфа, свежий",
+    name: "Alfalfa, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10200,7 +10200,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "artichoke_hearts_canned_p_drained",
-    name: "артичоке хеартс, консервированный, п без жидкости .",
+    name: "Artichoke Hearts, Canned, P Drained",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10217,7 +10217,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "artichoke_globe_fresh",
-    name: "Артишок globe, свежий",
+    name: "Artichoke, Globe, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10234,7 +10234,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "artichokes_pickled_in_oil",
-    name: "артичокес, маринованный, ин масло",
+    name: "Artichokes, Pickled, In Oil",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10251,7 +10251,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "asparagus_fresh",
-    name: "спаржа, свежий",
+    name: "Asparagus, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10268,7 +10268,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "avocado_hass_ripe_fresh",
-    name: "авокадо, хасс, спелый, свежий",
+    name: "Avocado, Hass, Ripe, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10285,7 +10285,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "avocado_hass_unripe_fresh",
-    name: "авокадо, хасс, неспелый, свежий",
+    name: "Avocado, Hass, Unripe, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10302,7 +10302,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "bamboo_shoots_canned",
-    name: "бамбук побеги, консервированный",
+    name: "Bamboo Shoots, Canned",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10319,7 +10319,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "bamboo_shoots_fresh",
-    name: "бамбук побеги, свежий",
+    name: "Bamboo Shoots, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10336,7 +10336,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "banana_pepper_fresh",
-    name: "банан перец, свежий",
+    name: "Banana Pepper, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10353,7 +10353,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "bean_sprouts_fresh",
-    name: "фасоль проростки, свежий",
+    name: "Bean Sprouts, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10370,7 +10370,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "beans_green_fresh",
-    name: "бобы, зелёный, свежий",
+    name: "Beans, Green, Fresh",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -10387,7 +10387,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "beetroot_baby_canned_whole",
-    name: "свёкла, молодой, консервированный, целый",
+    name: "Beetroot, Baby, Canned, Whole",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10404,7 +10404,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "beetroot_canned_sliced",
-    name: "свёкла, консервированный, нарезанный",
+    name: "Beetroot, Canned, Sliced",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10421,7 +10421,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "beetroot_pickled",
-    name: "свёкла, маринованный",
+    name: "Beetroot, Pickled",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10438,7 +10438,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "bok_choy_fresh",
-    name: "бок чой, свежий",
+    name: "Bok Choy, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10455,7 +10455,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "broccoli_fresh",
-    name: "брокколи, свежий",
+    name: "Broccoli, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10472,7 +10472,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "broccolini_fresh",
-    name: "брокколини, свежий",
+    name: "Broccolini, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10489,7 +10489,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "brussels_sprouts_cooked",
-    name: "брусселс проростки, приготовленный",
+    name: "Brussels Sprouts, Cooked",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10506,7 +10506,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cabbage_chinese_fresh",
-    name: "капуста, китайский, свежий",
+    name: "Cabbage, Chinese, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10523,7 +10523,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cabbage_common_fresh",
-    name: "капуста, обычный, свежий",
+    name: "Cabbage, green, fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10540,7 +10540,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cabbage_red_fresh",
-    name: "капуста, красный, свежий",
+    name: "Cabbage, Red, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10557,7 +10557,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cabbage_savoy_fresh",
-    name: "капуста, савойский, свежий",
+    name: "Cabbage, Savoy, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10574,7 +10574,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "capers_in_vinegar_drained",
-    name: "Каперсы в уксусе, без жидкости",
+    name: "Capers, In Vinegar, Drained",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10591,7 +10591,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "capsicum_pepper_green_fresh",
-    name: "сладкий перец / перец, зелёный, свежий",
+    name: "Bell Pepper, Green, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10608,7 +10608,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "capsicum_pepper_red_fresh",
-    name: "сладкий перец / перец, красный, свежий",
+    name: "Bell Pepper, Red, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10625,7 +10625,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "capsicum_pepper_yellow_fresh",
-    name: "сладкий перец / перец, жёлтый, свежий",
+    name: "Bell Pepper, Yellow, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10642,7 +10642,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "carrot_orange_fresh",
-    name: "морковь, апельсин, свежий",
+    name: "Carrot, Orange, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10659,7 +10659,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "carrot_purple_fresh",
-    name: "морковь, фиолетовый, свежий",
+    name: "Carrot, Purple, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10676,7 +10676,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "carrot_yellow_fresh",
-    name: "морковь, жёлтый, свежий",
+    name: "Carrot, Yellow, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10693,7 +10693,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cassava_fresh",
-    name: "кассава, свежий",
+    name: "Cassava, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10710,7 +10710,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cauliflower_fresh",
-    name: "цветная капуста, свежий",
+    name: "Cauliflower, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10727,7 +10727,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "celery_stalk_fresh",
-    name: "сельдерей, сталк, свежий",
+    name: "Celery, Stalk, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10744,7 +10744,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "choy_sum_fresh",
-    name: "чой сум, свежий",
+    name: "Choy Sum, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10761,7 +10761,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "corn_baby_canned",
-    name: "кукуруза, молодой, консервированный",
+    name: "Corn, Baby, Canned",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10778,7 +10778,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "corn_creamed_canned",
-    name: "кукуруза, креамед, консервированный",
+    name: "Corn, Creamed, Canned",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10795,7 +10795,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "corn_kernels_canned",
-    name: "кукуруза, кернелс, консервированный",
+    name: "Corn, Kernels, Canned",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10812,7 +10812,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "corn_off_the_cob_fresh",
-    name: "кукуруза, офф зе коб, свежий",
+    name: "Corn, Off the Cob, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10829,7 +10829,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cucumber_continental_fresh_unpeeled",
-    name: "огурец, континентальный, свежий, неочищенный",
+    name: "Cucumber, Continental, Fresh, Unpeeled",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10846,7 +10846,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "cucumber_lebanese_fresh_unpeeled",
-    name: "огурец, ливанский, свежий, неочищенный",
+    name: "Cucumber, Lebanese, Fresh, Unpeeled",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10863,7 +10863,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "daikon_white_fresh",
-    name: "дайкон, белый, свежий",
+    name: "Daikon, White, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10880,7 +10880,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "edamame",
-    name: "эдамаме",
+    name: "Edamame",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10897,7 +10897,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "eggplant_aubergine_fresh",
-    name: "баклажан / баклажан, свежий",
+    name: "Eggplant / Aubergine, Fresh",
     category: "protein",
     image: "🍗",
     limits: {
@@ -10914,7 +10914,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "fennel_bulb_fresh",
-    name: "фенхель булб, свежий",
+    name: "Fennel Bulb, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10931,7 +10931,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "fungi_black",
-    name: "фунги, чёрный",
+    name: "Fungi, Black",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10948,7 +10948,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "gai_lan_fresh",
-    name: "гаи лан, свежий",
+    name: "Gai Lan, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10965,7 +10965,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "gherkins_pickled_plain",
-    name: "гхеркинс, маринованный, без добавок",
+    name: "Gherkins, Pickled, Plain",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10982,7 +10982,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "heart_of_palms_canned_in_brine",
-    name: "хеарт оф палмс, консервированный ин брине",
+    name: "Heart of Palms, Canned In Brine",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -10999,7 +10999,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "kale_baby_fresh",
-    name: "кале, молодой, свежий",
+    name: "Kale, Baby, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11016,7 +11016,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "kombu_dried",
-    name: "комбу, сушёный",
+    name: "Kombu, Dried",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11033,7 +11033,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "leek_bulb_fresh",
-    name: "лук-порей, булб, свежий",
+    name: "Leek, Bulb, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11050,7 +11050,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "leek_whole_fresh",
-    name: "лук-порей, целый, свежий",
+    name: "Leek, Whole, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11067,7 +11067,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "lettuce_iceberg_fresh",
-    name: "салат, айсберг, свежий",
+    name: "Lettuce, Iceberg, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11084,7 +11084,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "lettuce_radicchio_fresh",
-    name: "салат, радикчио, свежий",
+    name: "Lettuce, Radicchio, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11101,7 +11101,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "docs_oosenounrene_coobucnre",
-    name: "докс оосеноунрене кообукнре",
+    name: "Unclear lettuce entry",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11118,7 +11118,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "lettuce_red_coral_fresh",
-    name: "салат, красный корал, свежий",
+    name: "Lettuce, Red Coral, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11135,7 +11135,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "lettuce_rocket_aragula_fresh",
-    name: "салат, рокет / арагула, свежий",
+    name: "Lettuce, arugula / rocket, fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11152,7 +11152,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "lettuce_romaine_cos_fresh",
-    name: "салат, ромаине / кос, свежий",
+    name: "Lettuce, Romaine / Cos, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11169,7 +11169,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "lotus_root_fresh",
-    name: "лотус роот, свежий",
+    name: "Lotus Root, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11186,7 +11186,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "mushrooms_button_fresh",
-    name: "грибы, буттон, свежий",
+    name: "Mushrooms, Button, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11203,7 +11203,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "mushrooms_champignons_r_canned",
-    name: "грибы, чампигнонс, р консервированный",
+    name: "Mushrooms, Champignons, R Canned",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11220,7 +11220,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "mushrooms_enoki_fresh",
-    name: "грибы, еноки, свежий",
+    name: "Mushrooms, Enoki, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11237,7 +11237,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "mushrooms_portobello_fresh",
-    name: "грибы, портобелло, свежий",
+    name: "Mushrooms, Portobello, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11254,7 +11254,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "mushrooms_shiitake_fresh",
-    name: "грибы, шиитаке, свежий",
+    name: "Mushrooms, Shiitake, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11271,7 +11271,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "mushrooms_swiss_brown_fresh",
-    name: "грибы, швейцарский коричневый, свежий",
+    name: "Mushrooms, Swiss Brown, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11288,7 +11288,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "nori_dried",
-    name: "нори, сушёный",
+    name: "Nori, Dried",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11305,7 +11305,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "okra_cooked",
-    name: "окра, приготовленный",
+    name: "Okra, Cooked",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11322,7 +11322,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "olives_black_pitted",
-    name: "оливки, чёрный, без косточек",
+    name: "Olives, Black, Pitted",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11339,7 +11339,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "olives_green_pitted",
-    name: "оливки, зелёный, без косточек",
+    name: "Olives, Green, Pitted",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11356,7 +11356,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "onion_brown_fresh",
-    name: "лук, коричневый, свежий",
+    name: "Onion, Brown, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11373,7 +11373,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "onion_pickled",
-    name: "лук, маринованный",
+    name: "Onion, Pickled",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11390,7 +11390,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "onion_red_spanish_fresh",
-    name: "лук, красный / спаниш, свежий",
+    name: "Onion, Red / Spanish, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11407,7 +11407,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "onion_white_fresh",
-    name: "лук, белый, свежий",
+    name: "Onion, White, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11424,7 +11424,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "parsnip_fresh",
-    name: "парснип, свежий",
+    name: "Parsnip, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11441,7 +11441,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "peas_frozen",
-    name: "горошек, замороженный",
+    name: "Peas, Frozen",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11458,7 +11458,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "potato_white_fresh",
-    name: "картофель, белый, свежий",
+    name: "Potato, White, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11475,7 +11475,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "pumpkin_butternut_cooked",
-    name: "тыква, буттернут, приготовленный",
+    name: "Pumpkin, Butternut, Cooked",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11492,7 +11492,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "pumpkin_grey_queensland_blue_fresh",
-    name: "тыква, грей / куеенсланд блуе, свежий",
+    name: "Pumpkin, Grey / Queensland Blue, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11509,7 +11509,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "pumpkin_kent_japanese",
-    name: "тыква, кент / японский",
+    name: "Pumpkin, Kent / Japanese",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11526,7 +11526,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "pumpkin_kent_japanese_fresh",
-    name: "тыква, кент / японский, свежий",
+    name: "Pumpkin, Kent / Japanese, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11543,7 +11543,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "radish_red_fresh",
-    name: "редька, красный, свежий",
+    name: "Radish, Red, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11560,7 +11560,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "rhubarb_fresh",
-    name: "рхубарб, свежий",
+    name: "Rhubarb, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11577,7 +11577,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "sauerkraut_white",
-    name: "сауеркраут, белый",
+    name: "Sauerkraut, White",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11594,7 +11594,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "scallion_bulb_fresh",
-    name: "лук, булб, свежий",
+    name: "Scallion, Bulb, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11611,7 +11611,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "scallion_green_parts_fresh",
-    name: "лук, зелёный партс, свежий",
+    name: "Scallion, Green Parts, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11628,7 +11628,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "shallots_fresh",
-    name: "шаллотс, свежий",
+    name: "Shallots, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11645,7 +11645,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "silverbeet_swiss_chard_fresh",
-    name: "силвербеет / швейцарский чард, свежий",
+    name: "Silverbeet / Swiss Chard, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11662,7 +11662,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "snow_peas_fresh",
-    name: "снов горошек, свежий",
+    name: "Snow Peas, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11679,7 +11679,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spinach_baby_fresh",
-    name: "спинач, молодой, свежий",
+    name: "Spinach, Baby, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11696,7 +11696,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spirulina_powder_dried",
-    name: "спирулина, порошок, сушёный",
+    name: "Spirulina, Powder, Dried",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11713,7 +11713,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spring_onion_bulb_fresh",
-    name: "зелёный лук, булб, свежий",
+    name: "Spring Onion, Bulb, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11730,7 +11730,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "spring_onion_green_part_fresh",
-    name: "зелёный лук, зелёный парт, свежий",
+    name: "Spring Onion, Green Part, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11747,7 +11747,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "squash_spaghetti_cooked",
-    name: "тыква, спагетти, приготовленный",
+    name: "Squash, Spaghetti, Cooked",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11764,7 +11764,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "squash_spaghetti_fresh",
-    name: "тыква, спагетти, свежий",
+    name: "Squash, Spaghetti, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11781,7 +11781,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "squash_yellow_summer_fresh",
-    name: "тыква, жёлтый суммер, свежий",
+    name: "Squash, yellow summer, fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11798,7 +11798,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "sugar_snap_peas_fresh",
-    name: "сугар снап горошек, свежий",
+    name: "Sugar Snap Peas, Fresh",
     category: "sweets_snacks",
     image: "🍬",
     limits: {
@@ -11815,7 +11815,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "swede_fresh",
-    name: "сведе, свежий",
+    name: "Swede, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11832,7 +11832,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "sweet_potato_orange_fresh",
-    name: "сладкий картофель, апельсин, свежий",
+    name: "Sweet Potato, Orange, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11849,7 +11849,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "sweet_potato_purple_white_flesh",
-    name: "сладкий картофель, фиолетовый, белый флеш",
+    name: "Sweet Potato, Purple, White Flesh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11866,7 +11866,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "sweet_potato_white_purple_flesh",
-    name: "сладкий картофель, белый, фиолетовый флеш",
+    name: "Sweet Potato, White, Purple Flesh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11883,7 +11883,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "taro_fresh",
-    name: "таро, свежий",
+    name: "Taro, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11900,7 +11900,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "tomatillo_canned_drained",
-    name: "томатилло, консервированный, без жидкости",
+    name: "Tomatillo, Canned, Drained",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11917,7 +11917,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "tomatoes_canned",
-    name: "томаты, консервированный",
+    name: "Tomatoes, Canned",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11934,7 +11934,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "tomatoes_cherry_fresh",
-    name: "томаты, черри, свежий",
+    name: "Tomatoes, Cherry, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11951,7 +11951,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "tomatoes_grape_fresh",
-    name: "томаты, виноград, свежий",
+    name: "Tomatoes, Grape, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11968,7 +11968,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "tomatoes_nebraska_wedding_fresh",
-    name: "томаты, небраска веддинг, свежий .",
+    name: "Tomatoes, Nebraska Wedding, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -11985,7 +11985,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "tomatoes_sundried",
-    name: "томаты, сундриед",
+    name: "Tomatoes, Sundried",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12002,7 +12002,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "tomatoes_truss_fresh",
-    name: "томаты, трусс, свежий",
+    name: "Tomatoes, Truss, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12019,7 +12019,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "turnip_fresh",
-    name: "турнип, свежий",
+    name: "Turnip, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12036,7 +12036,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "vegetables_pickled",
-    name: "овощи, маринованный",
+    name: "Vegetables, Pickled",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12053,7 +12053,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "wakame_flakes_dried",
-    name: "вакаме, хлопья, сушёный",
+    name: "Wakame, Flakes, Dried",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12070,7 +12070,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "water_chestnut_canned_drained",
-    name: "вода каштан, консервированный, без жидкости",
+    name: "Water Chestnut, Canned, Drained",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12087,7 +12087,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "watercress_fresh",
-    name: "ватеркресс, свежий",
+    name: "Watercress, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12104,7 +12104,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "watermelon_radish_fresh",
-    name: "арбуз редька, свежий",
+    name: "Watermelon Radish, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12121,7 +12121,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "yam_fresh",
-    name: "Батат, свежий",
+    name: "Yam, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12138,7 +12138,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "zucchini_courgette_green_fresh",
-    name: "цукини / кабачок, зелёный, свежий",
+    name: "Zucchini / Courgette, Green, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12155,7 +12155,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "zucchini_courgette_white_fresh",
-    name: "цукини / кабачок, белый, свежий",
+    name: "Zucchini / Courgette, White, Fresh",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12172,7 +12172,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "топинамбур",
-    name: "топинамбур",
+    name: "Jerusalem artichoke",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12189,7 +12189,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "огурцы_короткоплодные",
-    name: "огурцы короткоплодные",
+    name: "Cucumbers, mini",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12206,7 +12206,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "огурцы_луховицкие",
-    name: "огурцы луховицкие",
+    name: "Cucumbers, Lukhovitsky",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12223,7 +12223,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "перец_рамиро",
-    name: "перец рамиро",
+    name: "Peppers, Ramiro",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12240,7 +12240,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "патиссон",
-    name: "патиссон",
+    name: "Squash, pattypan",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12257,7 +12257,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "тыква_круглая",
-    name: "тыква круглая",
+    name: "Pumpkin, round",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12274,7 +12274,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "тыква_хоккайдо",
-    name: "тыква хоккайдо",
+    name: "Pumpkin, Hokkaido",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12291,7 +12291,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "редис",
-    name: "редис",
+    name: "Radish",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12308,7 +12308,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "пастернак",
-    name: "пастернак",
+    name: "Parsnip",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12325,7 +12325,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "руккола",
-    name: "руккола",
+    name: "Arugula",
     category: "drinks",
     image: "🍹",
     limits: {
@@ -12342,7 +12342,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "шпинат",
-    name: "шпинат",
+    name: "Spinach",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12359,7 +12359,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "корень_лотоса",
-    name: "корень лотоса",
+    name: "Lotus root",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12376,7 +12376,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "ямс",
-    name: "ямс",
+    name: "Yams",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12393,7 +12393,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "маниока",
-    name: "маниока",
+    name: "Cassava",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12410,7 +12410,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "клементин",
-    name: "клементин",
+    name: "Clementine",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12427,7 +12427,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "помело",
-    name: "помело",
+    name: "Pomelo",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12444,7 +12444,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "свити",
-    name: "свити",
+    name: "Sweetie grapefruit",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12461,7 +12461,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "киви_золотой",
-    name: "киви золотой",
+    name: "Kiwi fruit, gold",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12478,7 +12478,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "маракуйя",
-    name: "маракуйя",
+    name: "Passion fruit",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12495,7 +12495,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "земляника",
-    name: "земляника",
+    name: "Wild strawberries",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12512,7 +12512,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "голубика",
-    name: "голубика",
+    name: "Blueberries",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12529,7 +12529,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "гречка_ядрица",
-    name: "гречка ядрица",
+    name: "Buckwheat groats",
     category: "grains",
     image: "🍞",
     limits: {
@@ -12546,7 +12546,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "перловка",
-    name: "перловка",
+    name: "Pearl barley",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12563,7 +12563,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "ячневая_крупа",
-    name: "ячневая крупа",
+    name: "Barley groats",
     category: "grains",
     image: "🍞",
     limits: {
@@ -12580,7 +12580,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "пшено",
-    name: "пшено",
+    name: "Millet",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12597,7 +12597,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "булгур",
-    name: "булгур",
+    name: "Bulgur",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12614,7 +12614,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "кус_кус",
-    name: "кус кус",
+    name: "Couscous",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12631,7 +12631,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "полба",
-    name: "полба",
+    name: "Spelt",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12648,7 +12648,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "геркулес",
-    name: "геркулес",
+    name: "Oats, rolled",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12665,7 +12665,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "тритикале",
-    name: "тритикале",
+    name: "Triticale",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12682,7 +12682,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "сорго",
-    name: "сорго",
+    name: "Sorghum",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12699,7 +12699,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "рожь_дроблёная",
-    name: "рожь дроблёная",
+    name: "Rye, cracked",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12716,7 +12716,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "горох_жёлтый_колотый",
-    name: "горох жёлтый колотый",
+    name: "Peas, yellow split",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -12733,7 +12733,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "горох_зелёный_колотый",
-    name: "горох зелёный колотый",
+    name: "Peas, green split",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -12750,7 +12750,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "нут",
-    name: "нут",
+    name: "Chickpeas",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -12767,7 +12767,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "нут_чёрный",
-    name: "нут чёрный",
+    name: "Chickpeas, black",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -12784,7 +12784,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "фасоль_машевая",
-    name: "фасоль машевая",
+    name: "Beans, mung",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -12801,7 +12801,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "фасоль_адзуки",
-    name: "фасоль адзуки",
+    name: "Beans, adzuki",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -12818,7 +12818,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "крахмал_картофельный",
-    name: "крахмал картофельный",
+    name: "Starch, potato",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12835,7 +12835,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "крахмал_тапиоковый",
-    name: "крахмал тапиоковый",
+    name: "Starch, tapioca",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12852,7 +12852,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "крахмал_рисовый",
-    name: "крахмал рисовый",
+    name: "Starch, rice",
     category: "grains",
     image: "🍞",
     limits: {
@@ -12869,7 +12869,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "клейковина_пшеничная",
-    name: "клейковина пшеничная",
+    name: "Wheat gluten",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12886,7 +12886,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "пенне",
-    name: "пенне",
+    name: "Pasta, penne",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12903,7 +12903,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "фузилли",
-    name: "фузилли",
+    name: "Pasta, fusilli",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12920,7 +12920,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "фарфалле",
-    name: "фарфалле",
+    name: "Pasta, farfalle",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12937,7 +12937,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "ракушки",
-    name: "ракушки",
+    name: "Pasta, shells",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12954,7 +12954,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "рожки",
-    name: "рожки",
+    name: "Pasta, elbow macaroni",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -12971,7 +12971,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "лапша_гречневая",
-    name: "лапша гречневая",
+    name: "Noodles, buckwheat",
     category: "grains",
     image: "🍞",
     limits: {
@@ -12988,7 +12988,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "лапша_стеклянная",
-    name: "лапша стеклянная",
+    name: "Noodles, glass",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13005,7 +13005,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "лапша_фунчоза",
-    name: "лапша фунчоза",
+    name: "Noodles, cellophane",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13022,7 +13022,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "макароны_из_твёрдых_сортов",
-    name: "макароны из твёрдых сортов",
+    name: "Pasta, durum wheat",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13039,7 +13039,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "макароны_цельнозерновые",
-    name: "макароны цельнозерновые",
+    name: "Pasta, whole wheat",
     category: "grains",
     image: "🍞",
     limits: {
@@ -13056,7 +13056,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "макароны_из_полбы",
-    name: "макароны из полбы",
+    name: "Pasta, spelt",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13073,7 +13073,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "макароны_рисовые",
-    name: "макароны рисовые",
+    name: "Pasta, rice",
     category: "grains",
     image: "🍞",
     limits: {
@@ -13090,7 +13090,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "лазанья_листы",
-    name: "лазанья листы",
+    name: "Pasta, lasagna sheets",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13107,7 +13107,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "каннеллони",
-    name: "каннеллони",
+    name: "Pasta, cannelloni",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13124,7 +13124,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "орзо",
-    name: "орзо",
+    name: "Pasta, orzo",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13141,7 +13141,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "тальятелле",
-    name: "тальятелле",
+    name: "Pasta, tagliatelle",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13158,7 +13158,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "фетучини",
-    name: "фетучини",
+    name: "Pasta, fettuccine",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13175,7 +13175,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "лингвини",
-    name: "лингвини",
+    name: "Pasta, linguine",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13192,7 +13192,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "паппарделле",
-    name: "паппарделле",
+    name: "Pasta, pappardelle",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13209,7 +13209,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "букатини",
-    name: "букатини",
+    name: "Pasta, bucatini",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13226,7 +13226,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "капеллини",
-    name: "капеллини",
+    name: "Pasta, capellini",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13243,7 +13243,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "хлеб_бородинский",
-    name: "хлеб бородинский",
+    name: "Bread, Borodinsky rye",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13260,7 +13260,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "хлеб_дарницкий",
-    name: "хлеб дарницкий",
+    name: "Bread, Darnitsky rye",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13277,7 +13277,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "хлеб_зерновой",
-    name: "хлеб зерновой",
+    name: "Bread, multigrain",
     category: "grains",
     image: "🍞",
     limits: {
@@ -13294,7 +13294,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "хлеб_тостовый",
-    name: "хлеб тостовый",
+    name: "Bread, toast",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13311,7 +13311,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "хлеб_бездрожжевой",
-    name: "хлеб бездрожжевой",
+    name: "Bread, yeast-free",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13328,7 +13328,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "багет",
-    name: "багет",
+    name: "Baguette",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13345,7 +13345,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "чиабатта",
-    name: "чиабатта",
+    name: "Ciabatta",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13362,7 +13362,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "лаваш_армянский",
-    name: "лаваш армянский",
+    name: "Lavash, Armenian",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13379,7 +13379,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "лаваш_тонкий",
-    name: "лаваш тонкий",
+    name: "Lavash, thin",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13396,7 +13396,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "пита",
-    name: "пита",
+    name: "Pita bread",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13413,7 +13413,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "булочка_для_бургера",
-    name: "булочка для бургера",
+    name: "Buns, hamburger",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13430,7 +13430,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "булочка_для_хот_дога",
-    name: "булочка для хот дога",
+    name: "Buns, hot dog",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13447,7 +13447,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "крекеры_солёные",
-    name: "крекеры солёные",
+    name: "Crackers, salted",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13464,7 +13464,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "хлебцы_гречневые",
-    name: "хлебцы гречневые",
+    name: "Crispbread, buckwheat",
     category: "grains",
     image: "🍞",
     limits: {
@@ -13481,7 +13481,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "хлебцы_ржаные",
-    name: "хлебцы ржаные",
+    name: "Crispbread, rye",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13498,7 +13498,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "хлебцы_рисовые",
-    name: "хлебцы рисовые",
+    name: "Rice cakes",
     category: "grains",
     image: "🍞",
     limits: {
@@ -13515,7 +13515,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "сушки",
-    name: "сушки",
+    name: "Sushki",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13532,7 +13532,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "баранки",
-    name: "баранки",
+    name: "Baranki",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13549,7 +13549,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "галеты",
-    name: "галеты",
+    name: "Crackers, plain biscuits",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13566,7 +13566,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "молоко_ультрапастеризованное",
-    name: "молоко ультрапастеризованное",
+    name: "Milk, UHT",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -13583,7 +13583,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "ацидофилин",
-    name: "ацидофилин",
+    name: "Acidophilus milk drink",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13600,7 +13600,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "творог_0",
-    name: "творог 0%",
+    name: "Farmer cheese, 0% fat",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13617,7 +13617,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "творог_5",
-    name: "творог 5%",
+    name: "Farmer cheese, 5% fat",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13634,7 +13634,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "творог_9",
-    name: "творог 9%",
+    name: "Farmer cheese, 9% fat",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13651,7 +13651,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "зернёный_творог",
-    name: "зернёный творог",
+    name: "Cottage cheese",
     category: "grains",
     image: "🍞",
     limits: {
@@ -13668,7 +13668,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "маскарпоне",
-    name: "маскарпоне",
+    name: "Mascarpone",
     category: "protein",
     image: "🍗",
     limits: {
@@ -13685,7 +13685,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "сыртильзитер",
-    name: "сыртильзитер",
+    name: "Tilsiter cheese",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -13702,7 +13702,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "гхи",
-    name: "гхи",
+    name: "Ghee",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13719,7 +13719,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "яичный_белок",
-    name: "яичный белок",
+    name: "Egg whites",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13736,7 +13736,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "яичный_желток",
-    name: "яичный желток",
+    name: "Egg yolks",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13753,7 +13753,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "меланж",
-    name: "меланж",
+    name: "Liquid egg blend",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13770,7 +13770,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "куриная_спинка",
-    name: "куриная спинка",
+    name: "Chicken, back",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13787,7 +13787,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "куриное_филе",
-    name: "куриное филе",
+    name: "Chicken, breast fillet",
     category: "protein",
     image: "🍗",
     limits: {
@@ -13804,7 +13804,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "куриная_печень",
-    name: "куриная печень",
+    name: "Chicken liver",
     category: "protein",
     image: "🍗",
     limits: {
@@ -13821,7 +13821,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "куриные_сердечки",
-    name: "куриные сердечки",
+    name: "Chicken hearts",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13838,7 +13838,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "куриные_желудки",
-    name: "куриные желудки",
+    name: "Chicken gizzards",
     category: "protein",
     image: "🍗",
     limits: {
@@ -13855,7 +13855,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "крыло_индейки",
-    name: "крыло индейки",
+    name: "Turkey wing",
     category: "protein",
     image: "🍗",
     limits: {
@@ -13872,7 +13872,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "печень_индейки",
-    name: "печень индейки",
+    name: "Turkey liver",
     category: "protein",
     image: "🍗",
     limits: {
@@ -13889,7 +13889,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "сердце_индейки",
-    name: "сердце индейки",
+    name: "Turkey heart",
     category: "protein",
     image: "🍗",
     limits: {
@@ -13906,7 +13906,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "утиная_печень",
-    name: "утиная печень",
+    name: "Duck liver",
     category: "protein",
     image: "🍗",
     limits: {
@@ -13923,7 +13923,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "гусиная_печень",
-    name: "гусиная печень",
+    name: "Goose liver",
     category: "protein",
     image: "🍗",
     limits: {
@@ -13940,7 +13940,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "перепёлка",
-    name: "перепёлка",
+    name: "Quail",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13957,7 +13957,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "цесарка",
-    name: "цесарка",
+    name: "Guinea fowl",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13974,7 +13974,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "петух",
-    name: "петух",
+    name: "Rooster",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -13991,7 +13991,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "говяжья_печень",
-    name: "говяжья печень",
+    name: "Beef liver",
     category: "protein",
     image: "🍗",
     limits: {
@@ -14008,7 +14008,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "говяжье_сердце",
-    name: "говяжье сердце",
+    name: "Beef heart",
     category: "protein",
     image: "🍗",
     limits: {
@@ -14025,7 +14025,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "говяжьи_почки",
-    name: "говяжьи почки",
+    name: "Beef kidneys",
     category: "protein",
     image: "🍗",
     limits: {
@@ -14042,7 +14042,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "говяжьи_щёки",
-    name: "говяжьи щёки",
+    name: "Beef cheeks",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14059,7 +14059,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "говяжья_диафрагма",
-    name: "говяжья диафрагма",
+    name: "Beef diaphragm",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14076,7 +14076,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "телячья_печень",
-    name: "телячья печень",
+    name: "Veal liver",
     category: "protein",
     image: "🍗",
     limits: {
@@ -14093,7 +14093,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "телячьи_щёчки",
-    name: "телячьи щёчки",
+    name: "Veal cheeks",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14110,7 +14110,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "телячий_язык",
-    name: "телячий язык",
+    name: "Veal tongue",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14127,7 +14127,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "телячья_голяшка",
-    name: "телячья голяшка",
+    name: "Veal shank",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14144,7 +14144,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "свиная_голяшка",
-    name: "свиная голяшка",
+    name: "Pork shank",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14161,7 +14161,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "свиная_печень",
-    name: "свиная печень",
+    name: "Pork liver",
     category: "protein",
     image: "🍗",
     limits: {
@@ -14178,7 +14178,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "свиное_сердце",
-    name: "свиное сердце",
+    name: "Pork heart",
     category: "protein",
     image: "🍗",
     limits: {
@@ -14195,7 +14195,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "свиной_язык",
-    name: "свиной язык",
+    name: "Pork tongue",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14212,7 +14212,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "сало_свиное",
-    name: "сало свиное",
+    name: "Pork fatback",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14229,7 +14229,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "баранина_нога",
-    name: "баранина нога",
+    name: "Lamb leg",
     category: "protein",
     image: "🍗",
     limits: {
@@ -14246,7 +14246,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "бараньи_рёбра",
-    name: "бараньи рёбра",
+    name: "Lamb ribs",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14263,7 +14263,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "баранья_печень",
-    name: "баранья печень",
+    name: "Lamb liver",
     category: "protein",
     image: "🍗",
     limits: {
@@ -14280,7 +14280,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "бараний_язык",
-    name: "бараний язык",
+    name: "Lamb tongue",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14297,7 +14297,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "ягнятина_нога",
-    name: "ягнятина нога",
+    name: "Leg of lamb",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14314,7 +14314,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "кролик_тушка",
-    name: "кролик тушка",
+    name: "Rabbit, whole carcass",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14331,7 +14331,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "лосось",
-    name: "лосось",
+    name: "Salmon",
     category: "protein",
     image: "🍗",
     limits: {
@@ -14348,7 +14348,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "сёмга",
-    name: "сёмга",
+    name: "Salmon, Atlantic",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14365,7 +14365,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "форель",
-    name: "форель",
+    name: "Trout",
     category: "protein",
     image: "🍗",
     limits: {
@@ -14382,7 +14382,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "горбуша",
-    name: "горбуша",
+    name: "Salmon, pink",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14399,7 +14399,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "кета",
-    name: "кета",
+    name: "Salmon, chum",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14416,7 +14416,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "нерка",
-    name: "нерка",
+    name: "Salmon, sockeye",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14433,7 +14433,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "кижуч",
-    name: "кижуч",
+    name: "Salmon, coho",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14450,7 +14450,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "чавыча",
-    name: "чавыча",
+    name: "Salmon, Chinook",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14467,7 +14467,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "омуль",
-    name: "омуль",
+    name: "Omul",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14484,7 +14484,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "муксун",
-    name: "муксун",
+    name: "Muksun whitefish",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14501,7 +14501,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "нельма",
-    name: "нельма",
+    name: "Nelma whitefish",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14518,7 +14518,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "сиг",
-    name: "сиг",
+    name: "Whitefish",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14535,7 +14535,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "хариус",
-    name: "хариус",
+    name: "Grayling",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14552,7 +14552,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "ряпушка",
-    name: "ряпушка",
+    name: "Vendace",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14569,7 +14569,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "треска",
-    name: "треска",
+    name: "Cod",
     category: "protein",
     image: "🍗",
     limits: {
@@ -14586,7 +14586,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "пикша",
-    name: "пикша",
+    name: "Haddock",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14603,7 +14603,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "минтай",
-    name: "минтай",
+    name: "Pollock",
     category: "protein",
     image: "🍗",
     limits: {
@@ -14620,7 +14620,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "навага",
-    name: "навага",
+    name: "Saffron cod",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14637,7 +14637,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "хек",
-    name: "хек",
+    name: "Hake",
     category: "protein",
     image: "🍗",
     limits: {
@@ -14654,7 +14654,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "мерлуза",
-    name: "мерлуза",
+    name: "Hake, European",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14671,7 +14671,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "сайда",
-    name: "сайда",
+    name: "Saithe",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14688,7 +14688,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "палтус",
-    name: "палтус",
+    name: "Halibut",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14705,7 +14705,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "камбала",
-    name: "камбала",
+    name: "Flounder",
     category: "protein",
     image: "🍗",
     limits: {
@@ -14722,7 +14722,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "дорадо",
-    name: "дорадо",
+    name: "Sea bream",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14739,7 +14739,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "сибас",
-    name: "сибас",
+    name: "Sea bass",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14756,7 +14756,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "скумбрия",
-    name: "скумбрия",
+    name: "Mackerel",
     category: "protein",
     image: "🍗",
     limits: {
@@ -14773,7 +14773,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "сардина",
-    name: "сардина",
+    name: "Sardine",
     category: "protein",
     image: "🍗",
     limits: {
@@ -14790,7 +14790,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "сельдь",
-    name: "сельдь",
+    name: "Herring",
     category: "protein",
     image: "🍗",
     limits: {
@@ -14807,7 +14807,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "килька",
-    name: "килька",
+    name: "Sprat",
     category: "protein",
     image: "🍗",
     limits: {
@@ -14824,7 +14824,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "мойва",
-    name: "мойва",
+    name: "Capelin",
     category: "protein",
     image: "🍗",
     limits: {
@@ -14841,7 +14841,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "салака",
-    name: "салака",
+    name: "Baltic herring",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14858,7 +14858,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "анчоус",
-    name: "анчоус",
+    name: "Anchovy",
     category: "protein",
     image: "🍗",
     limits: {
@@ -14875,7 +14875,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "марлин",
-    name: "марлин",
+    name: "Marlin",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14892,7 +14892,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "ставрида",
-    name: "ставрида",
+    name: "Horse mackerel",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14909,7 +14909,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "кефаль",
-    name: "кефаль",
+    name: "Mullet",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14926,7 +14926,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "карась",
-    name: "карась",
+    name: "Crucian carp",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14943,7 +14943,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "карп",
-    name: "карп",
+    name: "Carp",
     category: "protein",
     image: "🍗",
     limits: {
@@ -14960,7 +14960,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "сазан",
-    name: "сазан",
+    name: "Wild carp",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14977,7 +14977,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "толстолобик",
-    name: "толстолобик",
+    name: "Silver carp",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -14994,7 +14994,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "белый_амур",
-    name: "белый амур",
+    name: "Grass carp",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -15011,7 +15011,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "судак",
-    name: "судак",
+    name: "Zander",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -15028,7 +15028,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "щука",
-    name: "щука",
+    name: "Pike",
     category: "protein",
     image: "🍗",
     limits: {
@@ -15045,7 +15045,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "окунь",
-    name: "окунь",
+    name: "Perch",
     category: "protein",
     image: "🍗",
     limits: {
@@ -15062,7 +15062,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "ерш",
-    name: "ерш",
+    name: "Ruffe",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -15079,7 +15079,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "сом",
-    name: "сом",
+    name: "Catfish",
     category: "protein",
     image: "🍗",
     limits: {
@@ -15096,7 +15096,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "налим",
-    name: "налим",
+    name: "Burbot",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -15113,7 +15113,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "лещ",
-    name: "лещ",
+    name: "Bream",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -15130,7 +15130,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "язь",
-    name: "язь",
+    name: "Ide",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -15147,7 +15147,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "линь",
-    name: "линь",
+    name: "Tench",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -15164,7 +15164,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "плотва",
-    name: "плотва",
+    name: "Roach",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -15181,7 +15181,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "жерех",
-    name: "жерех",
+    name: "Asp",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -15198,7 +15198,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "ротан",
-    name: "ротан",
+    name: "Amur sleeper",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -15215,7 +15215,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "вобла",
-    name: "вобла",
+    name: "Caspian roach",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -15232,7 +15232,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "осётр",
-    name: "осётр",
+    name: "Sturgeon",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -15249,7 +15249,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "стерлядь",
-    name: "стерлядь",
+    name: "Sterlet",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -15266,7 +15266,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "белуга",
-    name: "белуга",
+    name: "Beluga sturgeon",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -15283,7 +15283,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "угорь",
-    name: "угорь",
+    name: "Eel",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -15300,7 +15300,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "зубатка",
-    name: "зубатка",
+    name: "Wolffish",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -15317,7 +15317,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "креветки",
-    name: "креветки",
+    name: "Shrimp",
     category: "protein",
     image: "🍗",
     limits: {
@@ -15334,7 +15334,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "креветки_северные",
-    name: "креветки северные",
+    name: "Shrimp, northern",
     category: "protein",
     image: "🍗",
     limits: {
@@ -15351,7 +15351,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "креветки_тигровые",
-    name: "креветки тигровые",
+    name: "Shrimp, tiger",
     category: "protein",
     image: "🍗",
     limits: {
@@ -15368,7 +15368,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "креветки_королевские",
-    name: "креветки королевские",
+    name: "Shrimp, king",
     category: "protein",
     image: "🍗",
     limits: {
@@ -15385,7 +15385,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "лангустины",
-    name: "лангустины",
+    name: "Langoustines",
     category: "protein",
     image: "🍗",
     limits: {
@@ -15402,7 +15402,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "кальмар",
-    name: "кальмар",
+    name: "Squid",
     category: "protein",
     image: "🍗",
     limits: {
@@ -15419,7 +15419,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "осьминог",
-    name: "осьминог",
+    name: "Octopus",
     category: "protein",
     image: "🍗",
     limits: {
@@ -15436,7 +15436,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "каракатица",
-    name: "каракатица",
+    name: "Cuttlefish",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -15453,7 +15453,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "мидии",
-    name: "мидии",
+    name: "Mussels",
     category: "protein",
     image: "🍗",
     limits: {
@@ -15470,7 +15470,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "устрицы",
-    name: "устрицы",
+    name: "Oysters",
     category: "protein",
     image: "🍗",
     limits: {
@@ -15487,7 +15487,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "морской_гребешок",
-    name: "морской гребешок",
+    name: "Scallops",
     category: "protein",
     image: "🍗",
     limits: {
@@ -15504,7 +15504,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "краб_камчатский",
-    name: "краб камчатский",
+    name: "King crab",
     category: "protein",
     image: "🍗",
     limits: {
@@ -15521,7 +15521,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "омар",
-    name: "омар",
+    name: "Lobster",
     category: "protein",
     image: "🍗",
     limits: {
@@ -15538,7 +15538,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "икра_лососевая",
-    name: "икра лососевая",
+    name: "Salmon roe",
     category: "protein",
     image: "🍗",
     limits: {
@@ -15555,7 +15555,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "икра_мойвы",
-    name: "икра мойвы",
+    name: "Capelin roe",
     category: "protein",
     image: "🍗",
     limits: {
@@ -15572,7 +15572,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "сыроежки",
-    name: "сыроежки",
+    name: "Russula mushrooms",
     category: "dairy",
     image: "🧀",
     limits: {
@@ -15589,7 +15589,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "свинушки",
-    name: "свинушки",
+    name: "Svinushki mushrooms",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -15606,7 +15606,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "жир_свиной",
-    name: "жир свиной",
+    name: "Pork fat",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -15623,7 +15623,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "маслины",
-    name: "маслины",
+    name: "Olives, black",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -15640,7 +15640,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "перец_печёный_консервированный",
-    name: "перец печёный консервированный",
+    name: "Peppers, roasted, canned",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -15657,7 +15657,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "сардины_консервированные",
-    name: "сардины консервированные",
+    name: "Sardines, canned",
     category: "protein",
     image: "🍗",
     limits: {
@@ -15674,7 +15674,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "печень_трески",
-    name: "печень трески",
+    name: "Cod liver",
     category: "protein",
     image: "🍗",
     limits: {
@@ -15691,7 +15691,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "лосось_консервированный",
-    name: "лосось консервированный",
+    name: "Salmon, canned",
     category: "protein",
     image: "🍗",
     limits: {
@@ -15708,7 +15708,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "варенье_малиновое",
-    name: "варенье малиновое",
+    name: "Jam, raspberry",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -15725,7 +15725,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "куриные_лапки",
-    name: "куриные лапки",
+    name: "Chicken feet",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -15742,7 +15742,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "куриная_кожа",
-    name: "куриная кожа",
+    name: "Chicken skin",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -15759,7 +15759,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "утиные_сердечки",
-    name: "утиные сердечки",
+    name: "Duck hearts",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -15776,7 +15776,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "утиные_желудки",
-    name: "утиные желудки",
+    name: "Duck gizzards",
     category: "protein",
     image: "🍗",
     limits: {
@@ -15793,7 +15793,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "гусиные_потроха",
-    name: "гусиные потроха",
+    name: "Goose giblets",
     category: "protein",
     image: "🍗",
     limits: {
@@ -15810,7 +15810,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "свиные_хвосты",
-    name: "свиные хвосты",
+    name: "Pork tails",
     category: "protein",
     image: "🍗",
     limits: {
@@ -15827,7 +15827,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "говяжьи_кости",
-    name: "говяжьи кости",
+    name: "Beef bones",
     category: "protein",
     image: "🍗",
     limits: {
@@ -15844,7 +15844,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "суповой_набор_куриный",
-    name: "суповой набор куриный",
+    name: "Soup set, chicken",
     category: "protein",
     image: "🍗",
     limits: {
@@ -15861,7 +15861,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "суповой_набор_говяжий",
-    name: "суповой набор говяжий",
+    name: "Soup set, beef",
     category: "protein",
     image: "🍗",
     limits: {
@@ -15878,7 +15878,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "фарш_домашний",
-    name: "фарш домашний",
+    name: "Ground meat, home-style",
     category: "protein",
     image: "🍗",
     limits: {
@@ -15895,7 +15895,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "фарш_бараний",
-    name: "фарш бараний",
+    name: "Ground lamb",
     category: "protein",
     image: "🍗",
     limits: {
@@ -15912,7 +15912,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "фарш_кроличий",
-    name: "фарш кроличий",
+    name: "Ground rabbit",
     category: "protein",
     image: "🍗",
     limits: {
@@ -15929,7 +15929,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "язык_бараний",
-    name: "язык бараний",
+    name: "Lamb tongue",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -15946,7 +15946,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "печень_кролика",
-    name: "печень кролика",
+    name: "Rabbit liver",
     category: "protein",
     image: "🍗",
     limits: {
@@ -15963,7 +15963,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "желудки_индейки",
-    name: "желудки индейки",
+    name: "Turkey gizzards",
     category: "protein",
     image: "🍗",
     limits: {
@@ -15980,7 +15980,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "шея_индейки",
-    name: "шея индейки",
+    name: "Turkey neck",
     category: "protein",
     image: "🍗",
     limits: {
@@ -15997,7 +15997,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "кролик_тушка_целая",
-    name: "кролик тушка целая",
+    name: "Rabbit, whole",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -16014,7 +16014,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "ставрида_черноморская",
-    name: "ставрида черноморская",
+    name: "Horse mackerel, Black Sea",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -16031,7 +16031,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "треска_печень",
-    name: "треска печень",
+    name: "Cod liver",
     category: "protein",
     image: "🍗",
     limits: {
@@ -16048,7 +16048,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "кефаль_черноморская",
-    name: "кефаль черноморская",
+    name: "Mullet, Black Sea",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -16065,7 +16065,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "карась_серебряный",
-    name: "карась серебряный",
+    name: "Crucian carp, silver",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -16082,7 +16082,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "карась_золотой",
-    name: "карась золотой",
+    name: "Crucian carp, gold",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -16099,7 +16099,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "килька_пряного_посола",
-    name: "килька пряного посола",
+    name: "Sprat, spiced brine",
     category: "protein",
     image: "🍗",
     limits: {
@@ -16116,7 +16116,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "форель_радужная",
-    name: "форель радужная",
+    name: "Trout, rainbow",
     category: "protein",
     image: "🍗",
     limits: {
@@ -16133,7 +16133,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "форель_речная",
-    name: "форель речная",
+    name: "Trout, river",
     category: "protein",
     image: "🍗",
     limits: {
@@ -16150,7 +16150,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "осьминог_мини",
-    name: "осьминог мини",
+    name: "Octopus, baby",
     category: "protein",
     image: "🍗",
     limits: {
@@ -16167,7 +16167,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "мясо_мидий",
-    name: "мясо мидий",
+    name: "Mussel meat",
     category: "protein",
     image: "🍗",
     limits: {
@@ -16184,7 +16184,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "ревень",
-    name: "ревень",
+    name: "Rhubarb",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -16201,7 +16201,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "репа",
-    name: "репа",
+    name: "Turnip",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -16218,7 +16218,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "ряженка",
-    name: "ряженка",
+    name: "Ryazhenka (cultured baked milk)",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -16235,7 +16235,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "нут_консервированный",
-    name: "нут консервированный",
+    name: "Chickpeas, canned",
     category: "legumes",
     image: "🍽️",
     limits: {
@@ -16252,7 +16252,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "икра_кабачковая",
-    name: "икра кабачковая",
+    name: "Zucchini spread",
     category: "vegetables",
     image: "🥦",
     limits: {
@@ -16269,7 +16269,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "ячменная_крупа",
-    name: "ячменная крупа",
+    name: "Barley groats",
     category: "grains",
     image: "🍞",
     limits: {
@@ -16286,7 +16286,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "бычки_черноморские",
-    name: "бычки черноморские",
+    name: "Black Sea gobies",
     category: "protein",
     image: "🍗",
     limits: {
@@ -16303,7 +16303,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "селёдка_тихоокеанская",
-    name: "селёдка тихоокеанская",
+    name: "Herring, Pacific",
     category: "protein",
     image: "🍗",
     limits: {
@@ -16320,7 +16320,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "селёдка_атлантическая",
-    name: "селёдка атлантическая",
+    name: "Herring, Atlantic",
     category: "protein",
     image: "🍗",
     limits: {
@@ -16337,7 +16337,7 @@ export const FOODS: Food[] = [
   },
   {
     id: "коктейль_морской",
-    name: "коктейль морской",
+    name: "Seafood mix",
     category: "protein",
     image: "🍗",
     limits: {

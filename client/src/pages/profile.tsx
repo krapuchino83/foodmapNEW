@@ -16,7 +16,7 @@ export default function ProfileScreen() {
   );
 
   return (
-    <div className="min-h-screen bg-[#F6F6F7] px-5 pt-5 pb-[140px]">
+    <div className="min-h-screen bg-[#F6F6F7] px-5 pt-5 pb-4">
       {/* Header */}
       <div className="flex items-start justify-between gap-3">
         <div>

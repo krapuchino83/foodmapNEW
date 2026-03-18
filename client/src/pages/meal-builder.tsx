@@ -215,7 +215,7 @@ export default function MealBuilderScreen() {
   const accent = "#FB923C"; // мягкий оранжевый как на главной
 
   return (
-    <div className="min-h-full bg-[#F6F6F7] px-5 pt-5 pb-[170px]">
+    <div className="min-h-full bg-[#F6F6F7] px-5 pt-5 pb-24">
       {/* Header */}
       <div className="flex items-start justify-between">
         <div className="flex items-start gap-3">

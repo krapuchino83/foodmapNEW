@@ -1,10 +1,10 @@
+import { useEffect, useRef } from "react";
 import { Switch, Route, useLocation } from "wouter";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "./lib/queryClient";
 import { Toaster } from "@/components/ui/toaster";
 import { Home, Search, ChefHat, FileText, User } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { motion } from "framer-motion";
 
 // Components
 import HomeScreen from "@/pages/home";
@@ -18,6 +18,11 @@ import SettingsScreen from "@/pages/settings";
 
 function MobileLayout({ children }: { children: React.ReactNode }) {
   const [location, setLocation] = useLocation();
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    scrollRef.current?.scrollTo(0, 0);
+  }, [location]);
 
   const tabs = [
     { icon: Home, label: "Главная", path: "/" },
@@ -32,23 +37,14 @@ function MobileLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="mobile-container">
-      {/* Status Bar Area (Visual only) */}
-      <div className="h-12 w-full flex items-center justify-between px-8 pt-2 select-none pointer-events-none z-50">
-        <span className="text-[13px] font-black tracking-tight text-[#1A1A1A]">9:41</span>
-        <div className="flex gap-1.5 items-center">
-          <div className="w-4 h-2.5 rounded-[2px] bg-[#1A1A1A]" />
-          <div className="w-3.5 h-3.5 rounded-full border-2 border-[#1A1A1A]/10 bg-[#1A1A1A]" />
-        </div>
-      </div>
-
       {/* Main Content Area */}
-      <div className="flex-1 overflow-y-auto no-scrollbar relative bg-[#FBF9F6]">
+      <div ref={scrollRef} className="flex-1 overflow-y-auto no-scrollbar relative bg-[#FBF9F6]">
         {children}
       </div>
 
       {/* Bottom Tab Bar */}
       {shouldShowTabBar && (
-        <div className="h-24 bg-white/80 backdrop-blur-xl border-t border-white flex items-center justify-around px-4 pb-6 select-none z-50 shadow-[0_-10px_40px_rgba(0,0,0,0.02)]">
+        <div className="h-14 bg-white/80 backdrop-blur-xl border-t border-white flex items-center justify-around px-4 pb-1 select-none z-50 shadow-[0_-10px_40px_rgba(0,0,0,0.02)]">
           {tabs.map((tab) => {
             // Simple logic to highlight active tab for nested routes too
             const isActive = location === tab.path || (tab.path === '/catalog' && location.startsWith('/catalog'));
@@ -57,7 +53,7 @@ function MobileLayout({ children }: { children: React.ReactNode }) {
                 key={tab.path}
                 onClick={() => setLocation(tab.path)}
                 className={cn(
-                  "relative flex flex-col items-center justify-center w-16 h-16 rounded-3xl transition-all duration-500",
+                  "flex flex-col items-center justify-center w-14 h-14 rounded-3xl transition-all duration-500",
                   isActive ? "text-primary bg-orange-50/50" : "text-slate-400 hover:text-[#1A1A1A]"
                 )}
               >
@@ -68,13 +64,6 @@ function MobileLayout({ children }: { children: React.ReactNode }) {
                     isActive ? "stroke-[2.5px] drop-shadow-sm" : "stroke-[2px]"
                   )}
                 />
-                {isActive && (
-                  <motion.div 
-                    layoutId="activeTab"
-                    className="absolute -bottom-1 w-5 h-1 bg-primary rounded-full"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                  />
-                )}
               </button>
             );
           })}

@@ -77,3 +77,8 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Убрать отступ при overscroll в WebView */
+.overflow-y-auto {
+  overscroll-behavior-y: contain;
+}
