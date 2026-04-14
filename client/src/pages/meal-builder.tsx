@@ -12,6 +12,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useLocation } from "wouter";
 
 import { FOODS } from "@/data/foods";
+import { useLang, foodName, t } from "@/lib/i18n";
 import {
   MealItem,
   MealSlot,
@@ -45,13 +46,6 @@ const SLOTS: { key: MealSlot; label: string; emoji: string }[] = [
   { key: "snack", label: "Перекус", emoji: "🍎" },
 ];
 
-const SLOT_LABEL: Record<MealSlot, string> = {
-  breakfast: "Завтрак",
-  lunch: "Обед",
-  dinner: "Ужин",
-  snack: "Перекус",
-};
-
 function clamp(n: number, min: number, max: number) {
   return Math.max(min, Math.min(max, n));
 }
@@ -60,12 +54,6 @@ function clamp(n: number, min: number, max: number) {
 function calculateScore(limit: number | undefined, portion: number) {
   if (!limit || limit <= 0) return 0;
   return portion / limit;
-}
-
-function statusText(score: number) {
-  if (score <= 1.0) return "Низкий";
-  if (score <= 1.4) return "Средний";
-  return "Высокий";
 }
 
 function statusColor(score: number) {
@@ -97,6 +85,7 @@ function formatClock(ts: number) {
 }
 
 export default function MealBuilderScreen() {
+  const { lang } = useLang();
   const [, setLocation] = useLocation();
 
   const [slot, setSlot] = useState<MealSlot>(() => getActiveSlot());
@@ -187,12 +176,12 @@ export default function MealBuilderScreen() {
   const pauseProgress = clamp(elapsedMin / targetMin, 0, 1);
 
   const pauseStatus = !msAgo
-    ? { text: "Не отмечено", color: "#94a3b8" }
+    ? { text: t("notMarked", lang), color: "#94a3b8" }
     : elapsedMin >= hardMin
-      ? { text: "Ок", color: "#22c55e" }
+      ? { text: t("ok", lang), color: "#22c55e" }
       : elapsedMin >= targetMin
-        ? { text: "Можно", color: "#84cc16" }
-        : { text: "Подожди", color: "#f59e0b" };
+        ? { text: t("canEat", lang), color: "#84cc16" }
+        : { text: t("wait", lang), color: "#f59e0b" };
 
   function inc(foodId: string, current: number, step: number, max: number) {
     const next = clamp(current + step, 0, max);
@@ -228,10 +217,10 @@ export default function MealBuilderScreen() {
 
           <div>
             <div className="text-lg font-semibold text-slate-900 leading-tight">
-              Конструктор
+              {t("constructor", lang)}
             </div>
             <div className="text-[11px] font-medium text-slate-500 mt-1">
-              {SLOT_LABEL[slot]} • {dateISO}
+              {t(slot, lang)} • {dateISO}
             </div>
           </div>
         </div>
@@ -270,7 +259,7 @@ export default function MealBuilderScreen() {
                 style={active ? { backgroundColor: accent } : undefined}
               >
                 <span className="text-sm">{s.emoji}</span>
-                {s.label}
+                {t(s.key, lang)}
               </button>
             );
           })}
@@ -282,7 +271,7 @@ export default function MealBuilderScreen() {
         <div className="flex items-start justify-between gap-3">
           <div>
             <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-widest">
-              Итог по FODMAP (приём)
+              {t("fodmapTotal", lang)}
             </div>
 
             <div className="mt-1 flex items-baseline gap-2">
@@ -290,7 +279,14 @@ export default function MealBuilderScreen() {
                 className="text-2xl font-semibold"
                 style={{ color: statusColor(maxScore) }}
               >
-                {statusText(maxScore)}
+                {t(
+                  maxScore <= 1.0
+                    ? "lowRisk"
+                    : maxScore <= 1.4
+                      ? "medium"
+                      : "highRisk",
+                  lang,
+                )}
               </div>
               <div className="text-sm font-semibold text-slate-500">
                 x{maxScore.toFixed(2)}
@@ -313,7 +309,7 @@ export default function MealBuilderScreen() {
                 ))
               ) : (
                 <div className="px-2 py-1 rounded-xl text-[10px] font-medium border bg-green-50 text-green-700 border-green-100">
-                  Рисков нет
+                  {t("noRisks", lang)}
                 </div>
               )}
             </div>
@@ -325,7 +321,7 @@ export default function MealBuilderScreen() {
             style={{ backgroundColor: accent }}
           >
             <Plus size={16} />
-            Продукты
+            {t("products", lang)}
           </button>
         </div>
 
@@ -337,10 +333,10 @@ export default function MealBuilderScreen() {
                 size={16}
                 className="transition-transform group-open:rotate-180"
               />
-              Детали и фокус
+              {t("detailsAndFocus", lang)}
             </span>
             <span className="text-[11px] text-slate-400 font-medium">
-              не обязательно
+              {t("optional", lang)}
             </span>
           </summary>
 
@@ -366,13 +362,15 @@ export default function MealBuilderScreen() {
 
             {/* Focus selector */}
             <div className="flex items-center justify-between gap-3">
-              <div className="text-xs font-semibold text-slate-600">Фокус</div>
+              <div className="text-xs font-semibold text-slate-600">
+                {t("focus", lang)}
+              </div>
               <select
                 value={focus}
                 onChange={(e) => setFocus(e.target.value as FocusKey)}
                 className="h-10 px-3 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-800"
               >
-                <option value="none">Нет</option>
+                <option value="none">{t("none", lang)}</option>
                 {GROUPS.map((g) => (
                   <option key={g.key} value={g.key}>
                     {g.label}
@@ -390,10 +388,10 @@ export default function MealBuilderScreen() {
                   </div>
                   <div>
                     <div className="text-xs font-semibold text-slate-800">
-                      Пауза между приёмами
+                      {t("pauseBetween", lang)}
                     </div>
                     <div className="text-[11px] font-medium text-slate-500 mt-0.5">
-                      Ориентир: 2–3ч • Осторожнее: 3–4ч
+                      {t("pauseHint", lang)}
                     </div>
                   </div>
                 </div>
@@ -429,13 +427,13 @@ export default function MealBuilderScreen() {
                   className="flex-1 h-10 rounded-2xl text-white text-xs font-semibold active:scale-95 transition-transform"
                   style={{ backgroundColor: accent }}
                 >
-                  Отметить
+                  {t("mark", lang)}
                 </button>
                 <button
                   onClick={() => setLocation("/protocol")}
                   className="flex-1 h-10 rounded-2xl bg-white border border-slate-200 text-slate-800 text-xs font-semibold active:scale-95 transition-transform"
                 >
-                  Протокол дня
+                  {t("protocolDay", lang)}
                 </button>
               </div>
             </div>
@@ -447,17 +445,17 @@ export default function MealBuilderScreen() {
       <div className="mt-5">
         <div className="flex items-center justify-between px-1">
           <div className="text-xs font-semibold text-slate-500 uppercase tracking-widest">
-            Ингредиенты
+            {t("ingredients", lang)}
           </div>
           <div className="text-xs font-medium text-slate-500">
-            {ingredients.length} шт
+            {ingredients.length} {t("pcs", lang)}
           </div>
         </div>
 
         <div className="mt-3 space-y-3">
           {ingredients.length === 0 && (
             <div className="bg-white rounded-3xl border border-slate-200 p-5 text-sm font-medium text-slate-500 shadow-[0_10px_30px_rgba(15,23,42,0.06)]">
-              Пока пусто. Добавь продукт из каталога.
+              {t("emptyMeal", lang)}
             </div>
           )}
 
@@ -509,7 +507,7 @@ export default function MealBuilderScreen() {
 
                     <div className="min-w-0">
                       <div className="font-semibold text-slate-900 text-sm truncate">
-                        {food.name}
+                        {foodName(food, lang)}
                       </div>
 
                       <div className="mt-1 flex items-center gap-2 flex-wrap">
@@ -524,7 +522,7 @@ export default function MealBuilderScreen() {
                           }}
                           className="text-[11px] font-semibold text-red-600 hover:bg-red-50 px-2 py-1 rounded-xl"
                         >
-                          удалить
+                          {t("remove", lang)}
                         </button>
 
                         {focusScore != null && (
@@ -532,7 +530,7 @@ export default function MealBuilderScreen() {
                             className={`text-[10px] font-semibold px-2 py-1 rounded-xl border ${chipClass(
                               focusScore,
                             )}`}
-                            title="Фокус"
+                            title={t("focus", lang)}
                           >
                             {focus.toUpperCase()} x{focusScore.toFixed(2)}
                           </span>
@@ -573,7 +571,7 @@ export default function MealBuilderScreen() {
             className="w-full py-4 rounded-3xl border-2 border-dashed border-slate-300 bg-white text-slate-800 font-semibold text-sm active:scale-[0.99] transition-transform flex items-center justify-center gap-2"
           >
             <Plus size={18} style={{ color: accent }} />
-            Добавить продукты
+            {t("addProducts", lang)}
           </button>
         </div>
       </div>

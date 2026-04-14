@@ -5,6 +5,7 @@ import { queryClient } from "./lib/queryClient";
 import { Toaster } from "@/components/ui/toaster";
 import { Home, Search, ChefHat, FileText, User } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { LangProvider, useLang, t } from "@/lib/i18n";
 
 // Components
 import HomeScreen from "@/pages/home";
@@ -18,6 +19,7 @@ import SettingsScreen from "@/pages/settings";
 
 function MobileLayout({ children }: { children: React.ReactNode }) {
   const [location, setLocation] = useLocation();
+  const { lang } = useLang();
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -25,11 +27,11 @@ function MobileLayout({ children }: { children: React.ReactNode }) {
   }, [location]);
 
   const tabs = [
-    { icon: Home, label: "Главная", path: "/" },
-    { icon: Search, label: "Каталог", path: "/catalog" },
-    { icon: ChefHat, label: "Конструктор", path: "/builder" },
-    { icon: FileText, label: "Протокол", path: "/protocol" },
-    { icon: User, label: "Профиль", path: "/profile" },
+    { icon: Home, label: t("home", lang), path: "/" },
+    { icon: Search, label: t("catalogTab", lang), path: "/catalog" },
+    { icon: ChefHat, label: t("constructorTab", lang), path: "/builder" },
+    { icon: FileText, label: t("protocolTab", lang), path: "/protocol" },
+    { icon: User, label: t("profileTab", lang), path: "/profile" },
   ];
 
   // Hide bottom bar on food detail screen for more space
@@ -91,12 +93,14 @@ function Router() {
 
 function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <MobileLayout>
-        <Router />
-      </MobileLayout>
-      <Toaster />
-    </QueryClientProvider>
+    <LangProvider>
+      <QueryClientProvider client={queryClient}>
+        <MobileLayout>
+          <Router />
+        </MobileLayout>
+        <Toaster />
+      </QueryClientProvider>
+    </LangProvider>
   );
 }
 

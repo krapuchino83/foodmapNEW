@@ -3,25 +3,27 @@ import { Link } from "wouter";
 import { Search, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CATEGORIES, FOODS } from "@/data/foods";
+import { useLang, foodName, categoryName, t } from "@/lib/i18n";
 
 export default function CatalogScreen() {
+  const { lang } = useLang();
   const [search, setSearch] = useState("");
 
   const filteredFoods = useMemo(() => {
     const q = search.trim().toLowerCase();
     if (!q) return [];
-    return FOODS.filter((f) => f.name.toLowerCase().includes(q)).slice(0, 30);
-  }, [search]);
+    return FOODS.filter((f) => foodName(f, lang).toLowerCase().includes(q)).slice(0, 30);
+  }, [search, lang]);
 
   return (
     <div className="min-h-full bg-[#F6F6F7] px-5 pt-5 pb-4 flex flex-col">
       <div className="flex items-end justify-between">
         <div>
           <div className="text-[11px] font-semibold text-slate-500 tracking-widest uppercase">
-            Каталог
+            {t("catalog", lang)}
           </div>
           <h1 className="mt-1 text-2xl font-semibold text-slate-900">
-            Продукты
+            {t("products", lang)}
           </h1>
         </div>
       </div>
@@ -31,7 +33,7 @@ export default function CatalogScreen() {
         <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 h-5 w-5" />
         <input
           className="w-full h-12 pl-11 pr-4 rounded-3xl bg-white border border-slate-200 text-slate-900 placeholder:text-slate-400 outline-none focus:ring-2 focus:ring-slate-200"
-          placeholder="Поиск продуктов..."
+          placeholder={t("searchProducts", lang)}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
@@ -53,10 +55,10 @@ export default function CatalogScreen() {
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="text-[13px] font-semibold text-slate-900 truncate">
-                          {food.name}
+                          {foodName(food, lang)}
                         </div>
                         <div className="text-[11px] text-slate-500">
-                          {CATEGORIES.find((c) => c.id === food.category)?.name}
+                          {(() => { const c = CATEGORIES.find((c) => c.id === food.category); return c ? categoryName(c, lang) : ""; })()}
                         </div>
                       </div>
                       <ChevronRight size={16} className="text-slate-400" />
@@ -65,7 +67,7 @@ export default function CatalogScreen() {
                 ))
               ) : (
                 <div className="p-4 text-center text-slate-500 text-sm">
-                  Ничего не найдено
+                  {t("nothingFound", lang)}
                 </div>
               )}
             </motion.div>
@@ -87,9 +89,9 @@ export default function CatalogScreen() {
                 {cat.icon}
               </div>
               <div className="text-[13px] font-semibold text-slate-900 leading-tight">
-                {cat.name}
+                {categoryName(cat, lang)}
               </div>
-              <div className="text-[11px] text-slate-500">Открыть</div>
+              <div className="text-[11px] text-slate-500">{t("open", lang)}</div>
             </motion.button>
           </Link>
         ))}

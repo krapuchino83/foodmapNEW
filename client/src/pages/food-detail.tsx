@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 
 import { FOODS, CATEGORIES } from "@/data/foods";
 import { addToMeal, getActiveDate, getActiveSlot } from "@/lib/meal-storage";
+import { useLang, foodName, categoryName, t } from "@/lib/i18n";
 
 function clamp(n: number, min: number, max: number) {
   return Math.max(min, Math.min(max, n));
@@ -14,12 +15,6 @@ function clamp(n: number, min: number, max: number) {
 function calculateScore(limit: number | undefined, portion: number) {
   if (!limit || limit <= 0) return 0;
   return portion / limit;
-}
-
-function statusText(score: number) {
-  if (score <= 1.0) return "Низкий";
-  if (score <= 1.4) return "Средний";
-  return "Высокий";
 }
 
 function statusColor(score: number) {
@@ -77,6 +72,7 @@ function pickDefaultPortion(food: any, step: number, max: number) {
 }
 
 export default function FoodDetailScreen() {
+  const { lang } = useLang();
   const [, setLocation] = useLocation();
   const [, params] = useRoute("/food/:id");
 
@@ -124,7 +120,7 @@ export default function FoodDetailScreen() {
             <Link href={`/catalog/${food.category}`}>
               <button
                 className="w-10 h-10 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-slate-900 active:scale-95 transition-transform"
-                title="Назад"
+                title={t("back", lang)}
               >
                 <ArrowLeft size={18} />
               </button>
@@ -137,13 +133,13 @@ export default function FoodDetailScreen() {
 
               <div className="min-w-0">
                 <h1 className="text-base font-semibold text-slate-900 truncate">
-                  {food.name}
+                  {foodName(food, lang)}
                 </h1>
 
                 {category && (
                   <div className="mt-0.5">
                     <span className="inline-flex px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-slate-50 border border-slate-200 text-slate-700">
-                      {category.name}
+                      {categoryName(category, lang)}
                     </span>
                   </div>
                 )}
@@ -152,7 +148,7 @@ export default function FoodDetailScreen() {
 
             <button
               className="w-10 h-10 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-red-500 active:scale-95 transition-transform"
-              title="В избранное"
+              title={t("toFavorites", lang)}
             >
               <Heart size={18} />
             </button>
@@ -163,21 +159,22 @@ export default function FoodDetailScreen() {
           {/* Status */}
           <div className="bg-white rounded-3xl border border-slate-200 p-4">
             <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-widest">
-              Риск по порции
+              {t("riskByPortion", lang)}
             </div>
 
             <motion.div
               animate={{ backgroundColor: statusCol }}
               className="mt-2 w-full h-12 rounded-2xl flex items-center justify-center text-white font-semibold text-lg shadow-inner transition-colors"
             >
-              {statusText(maxScore)}
+              {t(maxScore <= 1.0 ? "lowRisk" : maxScore <= 1.4 ? "medium" : "highRisk", lang)}
               <span className="ml-2 text-sm opacity-90">
                 x{maxScore.toFixed(2)}
               </span>
             </motion.div>
 
             <div className="mt-2 text-[11px] font-medium text-slate-500">
-              Добавится в: <span className="text-slate-900">{activeSlot}</span>{" "}
+              {t("willBeAdded", lang)}{" "}
+              <span className="text-slate-900">{activeSlot}</span>{" "}
               • {activeDate}
             </div>
           </div>
@@ -187,7 +184,7 @@ export default function FoodDetailScreen() {
             <div className="flex justify-between items-end">
               <div>
                 <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-widest">
-                  Порция
+                  {t("portion", lang)}
                 </div>
                 <div className="text-sm font-medium text-slate-600 mt-1">
                   шаг: {step}г • max: {max}г
@@ -237,7 +234,7 @@ export default function FoodDetailScreen() {
           {/* Details */}
           <div className="bg-white rounded-3xl border border-slate-200 p-4">
             <div className="text-sm font-semibold text-slate-900">
-              Детализация
+              {t("details", lang)}
             </div>
 
             <div className="mt-3 space-y-3">
@@ -282,7 +279,7 @@ export default function FoodDetailScreen() {
           onClick={onAdd}
           className="w-full h-14 bg-[#111827] text-white rounded-3xl font-semibold shadow-xl shadow-black/10 flex items-center justify-center gap-2 active:scale-95 transition-transform"
         >
-          <Plus size={18} /> Добавить в приём
+          <Plus size={18} /> {t("addToMeal", lang)}
         </button>
       </div>
     </div>

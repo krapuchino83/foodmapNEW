@@ -4,6 +4,7 @@ import { ArrowLeft, Search, Heart, ChevronRight } from "lucide-react";
 import { FOODS, CATEGORIES, Food } from "@/data/foods";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { useLang, foodName, categoryName, t } from "@/lib/i18n";
 
 type FilterType = "all" | "low" | "portion" | "high" | "favorites";
 
@@ -33,13 +34,8 @@ function dotColor(status: "low" | "portion" | "high") {
   return "#ef4444";
 }
 
-function statusLabel(status: "low" | "portion" | "high") {
-  if (status === "low") return "Низкий";
-  if (status === "portion") return "Порционно";
-  return "Высокий";
-}
-
 export default function FoodListScreen() {
+  const { lang } = useLang();
   const [, params] = useRoute("/catalog/:categoryId");
   const categoryId = params?.categoryId;
   const category = CATEGORIES.find((c) => c.id === categoryId);
@@ -52,7 +48,7 @@ export default function FoodListScreen() {
 
     return FOODS.filter((food) => {
       if (categoryId && food.category !== categoryId) return false;
-      if (q && !food.name.toLowerCase().includes(q)) return false;
+      if (q && !foodName(food, lang).toLowerCase().includes(q)) return false;
 
       const status = getStatus(food);
       if (filter === "favorites" && !food.isFavorite) return false;
@@ -62,7 +58,7 @@ export default function FoodListScreen() {
 
       return true;
     });
-  }, [categoryId, filter, search]);
+  }, [categoryId, filter, search, lang]);
 
   return (
     <div className="h-full bg-[#F6F6F7] px-5 pt-5 pb-4 flex flex-col overflow-hidden">
@@ -83,10 +79,10 @@ export default function FoodListScreen() {
           </div>
           <div className="min-w-0">
             <div className="text-lg font-black text-slate-900 truncate">
-              {category?.name || "Продукты"}
+              {category ? categoryName(category, lang) : t("products", lang)}
             </div>
             <div className="text-[11px] font-bold text-slate-500">
-              {filteredFoods.length} найдено
+              {filteredFoods.length} {t("found", lang)}
             </div>
           </div>
         </div>
@@ -97,7 +93,7 @@ export default function FoodListScreen() {
         <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 h-4 w-4" />
         <input
           className="w-full bg-white h-12 pl-10 pr-4 rounded-2xl border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 outline-none focus:ring-2 focus:ring-slate-900/5 transition-all"
-          placeholder={`Поиск в категории…`}
+          placeholder={t("searchInCategory", lang)}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
@@ -106,11 +102,11 @@ export default function FoodListScreen() {
       {/* Filters */}
       <div className="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-2">
         {[
-          { id: "all", label: "Все" },
-          { id: "low", label: "🟢 Низкий" },
-          { id: "portion", label: "🟡 Порционно" },
-          { id: "high", label: "🔴 Высокий" },
-          { id: "favorites", label: "❤️ Избранное" },
+          { id: "all", label: t("all", lang) },
+          { id: "low", label: "🟢 " + t("lowRisk", lang) },
+          { id: "portion", label: "🟡 " + t("portioned", lang) },
+          { id: "high", label: "🔴 " + t("highRisk", lang) },
+          { id: "favorites", label: "❤️ " + t("favorites", lang) },
         ].map((f) => (
           <button
             key={f.id}
@@ -149,7 +145,7 @@ export default function FoodListScreen() {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-2">
                     <div className="font-black text-slate-900 text-sm truncate">
-                      {food.name}
+                      {foodName(food, lang)}
                     </div>
 
                     {food.isFavorite && (
@@ -168,10 +164,10 @@ export default function FoodListScreen() {
                     <span
                       className={`px-2 py-1 rounded-xl text-[10px] font-extrabold border ${pill}`}
                     >
-                      {statusLabel(status)}
+                      {t(status === "low" ? "lowRisk" : status === "portion" ? "portioned" : "highRisk", lang)}
                     </span>
                     <span className="text-[11px] font-bold text-slate-500">
-                      оценка на 100г
+                      {t("score100g", lang)}
                     </span>
                   </div>
                 </div>
@@ -184,7 +180,7 @@ export default function FoodListScreen() {
 
         {filteredFoods.length === 0 && (
           <div className="bg-white rounded-3xl border border-slate-200 p-5 text-sm font-bold text-slate-500 text-center">
-            Ничего не найдено
+            {t("nothingFound", lang)}
           </div>
         )}
       </div>
