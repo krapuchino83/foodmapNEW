@@ -50,10 +50,9 @@ function clamp(n: number, min: number, max: number) {
   return Math.max(min, Math.min(max, n));
 }
 
-// score = portion / greenLimit
-function calculateScore(limit: number | undefined, portion: number) {
-  if (!limit || limit <= 0) return 0;
-  return portion / limit;
+function calculateScore(limitPct: number | undefined, portion: number, testedServe: number) {
+  if (!limitPct || limitPct <= 0 || !testedServe || testedServe <= 0) return 0;
+  return (portion / testedServe) * limitPct / 100;
 }
 
 function statusColor(score: number) {
@@ -138,7 +137,7 @@ export default function MealBuilderScreen() {
 
     for (const row of ingredients) {
       for (const g of GROUPS) {
-        t[g.key] += calculateScore(row.food?.limits?.[g.key], row.portion);
+        t[g.key] += calculateScore(row.food?.limits?.[g.key], row.portion, row.food?.defaultPortion);
       }
     }
     return t;
@@ -289,7 +288,7 @@ export default function MealBuilderScreen() {
                 )}
               </div>
               <div className="text-sm font-semibold text-slate-500">
-                x{maxScore.toFixed(2)}
+                {Math.round(maxScore * 100)}%
               </div>
             </div>
 
@@ -304,7 +303,7 @@ export default function MealBuilderScreen() {
                     title={r.label}
                   >
                     {r.label}{" "}
-                    <span className="opacity-60">x{r.score.toFixed(2)}</span>
+                    <span className="opacity-60">{Math.round(r.score * 100)}%</span>
                   </div>
                 ))
               ) : (
@@ -354,7 +353,7 @@ export default function MealBuilderScreen() {
                     title={g.label}
                   >
                     {g.label}{" "}
-                    <span className="opacity-60">x{v.toFixed(2)}</span>
+                    <span className="opacity-60">{Math.round(v * 100)}%</span>
                   </div>
                 );
               })}
@@ -491,7 +490,7 @@ export default function MealBuilderScreen() {
             const focusScore =
               focus === "none"
                 ? null
-                : calculateScore(food.limits?.[focus], portion);
+                : calculateScore(food.limits?.[focus], portion, food.defaultPortion);
 
             return (
               <motion.div
@@ -532,7 +531,7 @@ export default function MealBuilderScreen() {
                             )}`}
                             title={t("focus", lang)}
                           >
-                            {focus.toUpperCase()} x{focusScore.toFixed(2)}
+                            {focus.toUpperCase()} {Math.round(focusScore * 100)}%
                           </span>
                         )}
                       </div>

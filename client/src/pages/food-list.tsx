@@ -9,15 +9,13 @@ import { useLang, foodName, categoryName, t } from "@/lib/i18n";
 type FilterType = "all" | "low" | "portion" | "high" | "favorites";
 
 function getStatus(food: Food): "low" | "portion" | "high" {
-  // Быстрая оценка: считаем maxScore на стандартные 100г
-  const maxScore = Math.max(
-    ...Object.values(food.limits).map((limit) =>
-      limit && limit > 0 ? 100 / limit : 0,
-    ),
+  const maxPct = Math.max(
+    ...Object.values(food.limits).map((v) => (v && v > 0 ? v : 0)),
   );
+  const score = maxPct / 100;
 
-  if (maxScore <= 1.0) return "low";
-  if (maxScore <= 1.4) return "portion";
+  if (score <= 1.0) return "low";
+  if (score <= 1.4) return "portion";
   return "high";
 }
 

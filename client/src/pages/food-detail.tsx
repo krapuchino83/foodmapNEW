@@ -11,10 +11,9 @@ function clamp(n: number, min: number, max: number) {
   return Math.max(min, Math.min(max, n));
 }
 
-// score = portion / greenLimit
-function calculateScore(limit: number | undefined, portion: number) {
-  if (!limit || limit <= 0) return 0;
-  return portion / limit;
+function calculateScore(limitPct: number | undefined, portion: number, testedServe: number) {
+  if (!limitPct || limitPct <= 0 || !testedServe || testedServe <= 0) return 0;
+  return (portion / testedServe) * limitPct / 100;
 }
 
 function statusColor(score: number) {
@@ -95,7 +94,7 @@ export default function FoodDetailScreen() {
   const scores = useMemo(() => {
     const s: Record<string, number> = {};
     GROUPS.forEach((g) => {
-      s[g.key] = calculateScore(food?.limits?.[g.key], portion);
+      s[g.key] = calculateScore(food?.limits?.[g.key], portion, food?.defaultPortion);
     });
     return s;
   }, [food, portion]);
@@ -168,7 +167,7 @@ export default function FoodDetailScreen() {
             >
               {t(maxScore <= 1.0 ? "lowRisk" : maxScore <= 1.4 ? "medium" : "highRisk", lang)}
               <span className="ml-2 text-sm opacity-90">
-                x{maxScore.toFixed(2)}
+                {Math.round(maxScore * 100)}%
               </span>
             </motion.div>
 
@@ -248,7 +247,7 @@ export default function FoodDetailScreen() {
                     <div className="flex justify-between text-[11px] font-medium">
                       <span className="text-slate-600">{g.label}</span>
                       <span className="text-slate-600">
-                        x{score.toFixed(2)}
+                        {Math.round(score * 100)}%
                       </span>
                     </div>
 
