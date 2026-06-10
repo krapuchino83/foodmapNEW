@@ -1,60 +1,114 @@
-import { Settings as SettingsIcon, ChevronRight, Bell, Shield, Moon, LogOut, Globe } from "lucide-react";
-import { useLang, Lang, t } from "@/lib/i18n";
+import { useLocation } from "wouter";
+import { Card, SegControl, TopBar } from "@/components/foodmap/ui";
+import { FmIcon } from "@/components/foodmap/icons";
+import { useProfile } from "@/hooks/use-profile";
+import { useLang } from "@/lib/i18n";
 
-export default function SettingsScreen() {
-  const { lang, setLang } = useLang();
-
+function SettingRow({
+  icon,
+  label,
+  hint,
+  onClick,
+}: {
+  icon: "day" | "user" | "leaf";
+  label: string;
+  hint?: string;
+  onClick?: () => void;
+}) {
   return (
-    <div className="h-full px-6 pt-6 pb-4">
-      <h1 className="text-2xl font-display font-bold mb-8">{t("settings", lang)}</h1>
-
-      <div className="bg-white rounded-3xl shadow-sm p-2 space-y-1">
-        <div className="flex items-center gap-4 p-4 rounded-2xl">
-          <div className="w-10 h-10 rounded-full bg-secondary/20 text-foreground flex items-center justify-center">
-            <Globe size={20} />
-          </div>
-          <span className="font-medium flex-1 text-left text-foreground">Язык / Language</span>
-          <div className="flex rounded-2xl bg-slate-100 p-1">
-            <button
-              onClick={() => setLang("ru")}
-              className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors ${lang === "ru" ? "bg-white text-slate-900 shadow-sm" : "text-slate-500"}`}
-            >
-              RU
-            </button>
-            <button
-              onClick={() => setLang("en")}
-              className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors ${lang === "en" ? "bg-white text-slate-900 shadow-sm" : "text-slate-500"}`}
-            >
-              EN
-            </button>
-          </div>
+    <button
+      type="button"
+      onClick={onClick}
+      className="flex w-full items-center gap-3.5 rounded-2xl px-1 py-3 text-left"
+    >
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--fm-bone-2)]">
+        <FmIcon name={icon} size={20} stroke="var(--fm-ink-2)" />
+      </div>
+      <div className="min-w-0 flex-1">
+        <div className="text-base font-semibold text-[var(--fm-ink)]">
+          {label}
         </div>
-        <SettingItem icon={Bell} label={t("notifications", lang)} />
-        <SettingItem icon={Shield} label={t("security", lang)} />
-        <SettingItem icon={Moon} label={t("darkTheme", lang)} />
-        <SettingItem icon={SettingsIcon} label={t("general", lang)} isLast />
+        {hint && (
+          <div className="text-[13px] text-[var(--fm-ink-3)]">{hint}</div>
+        )}
       </div>
-
-      <div className="mt-8 bg-white rounded-3xl shadow-sm p-2">
-        <button className="w-full flex items-center gap-4 p-4 hover:bg-secondary/10 rounded-2xl transition-colors text-destructive">
-            <div className="w-10 h-10 rounded-full bg-destructive/10 flex items-center justify-center">
-              <LogOut size={20} />
-            </div>
-            <span className="font-medium flex-1 text-left">{t("logout", lang)}</span>
-        </button>
-      </div>
-    </div>
+      <FmIcon name="chevR" size={18} stroke="var(--fm-ink-3)" />
+    </button>
   );
 }
 
-function SettingItem({ icon: Icon, label, isLast }: { icon: any, label: string, isLast?: boolean }) {
+export default function SettingsScreen() {
+  const { lang, setLang } = useLang();
+  const [, setLocation] = useLocation();
+  const { name, setName, daysOnDiet } = useProfile();
+
   return (
-    <button className="w-full flex items-center gap-4 p-4 hover:bg-secondary/10 rounded-2xl transition-colors group">
-      <div className="w-10 h-10 rounded-full bg-secondary/20 text-foreground flex items-center justify-center group-hover:scale-110 transition-transform">
-        <Icon size={20} />
-      </div>
-      <span className="font-medium flex-1 text-left text-foreground">{label}</span>
-      <ChevronRight size={18} className="text-muted-foreground" />
-    </button>
+    <div className="fade-in px-[18px] pb-3 pt-2">
+      <TopBar
+        title={lang === "en" ? "Settings" : "Настройки"}
+        onBack={() => setLocation("/profile")}
+      />
+
+      <Card lift className="mb-4 p-[18px]">
+        <div className="mb-3 text-base font-semibold text-[var(--fm-ink)]">
+          {lang === "en" ? "Language" : "Язык"}
+        </div>
+        <SegControl
+          options={[
+            { key: "ru" as const, ru: "Русский", en: "Русский" },
+            { key: "en" as const, ru: "English", en: "English" },
+          ]}
+          value={lang}
+          onChange={setLang}
+          lang={lang}
+        />
+      </Card>
+
+      <Card className="mb-4 border border-[var(--fm-line)] p-[18px]">
+        <div className="mb-2 text-base font-semibold text-[var(--fm-ink)]">
+          {lang === "en" ? "Display name" : "Имя в профиле"}
+        </div>
+        <input
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          className="w-full rounded-2xl border border-[var(--fm-line)] bg-[var(--fm-bone-2)] px-4 py-3 text-base text-[var(--fm-ink)] outline-none focus:border-[var(--fm-safe)]"
+          placeholder={lang === "en" ? "Your name" : "Ваше имя"}
+        />
+      </Card>
+
+      <Card className="mb-4 border border-[var(--fm-line)] p-2">
+        <SettingRow
+          icon="leaf"
+          label={lang === "en" ? "Days on plan" : "Дней на диете"}
+          hint={`${daysOnDiet} ${lang === "en" ? "days" : "дн."}`}
+        />
+        <div className="mx-3 h-px bg-[var(--fm-line)]" />
+        <SettingRow
+          icon="day"
+          label={lang === "en" ? "Notifications" : "Уведомления"}
+          hint={lang === "en" ? "Coming soon" : "Скоро"}
+        />
+        <div className="mx-3 h-px bg-[var(--fm-line)]" />
+        <SettingRow
+          icon="user"
+          label={lang === "en" ? "Account" : "Аккаунт"}
+          hint={lang === "en" ? "Coming soon" : "Скоро"}
+        />
+      </Card>
+
+      <Card className="border border-[var(--fm-line)] p-2">
+        <button
+          type="button"
+          className="flex w-full items-center gap-3.5 rounded-2xl px-4 py-3.5 text-left"
+        >
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--fm-over-bg)]">
+            <FmIcon name="arrowR" size={20} stroke="var(--fm-over)" />
+          </div>
+          <span className="text-base font-semibold text-[var(--fm-over)]">
+            {lang === "en" ? "Log out" : "Выйти"}
+          </span>
+        </button>
+      </Card>
+    </div>
   );
 }

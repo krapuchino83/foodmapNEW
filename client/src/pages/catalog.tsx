@@ -1,101 +1,176 @@
 import { useMemo, useState } from "react";
 import { Link } from "wouter";
-import { Search, ChevronRight } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import {
+  Card,
+  SearchField,
+  SectionLabel,
+  StatusPill,
+} from "@/components/foodmap/ui";
+import { CategoryIcon, FmIcon, FoodIcon } from "@/components/foodmap/icons";
 import { CATEGORIES, FOODS } from "@/data/foods";
-import { useLang, foodName, categoryName, t } from "@/lib/i18n";
+import { useFavorites } from "@/hooks/use-favorites";
+import { FODMAP_REFERENCE_GRAMS, maxGroup, productTotals } from "@/lib/fodmap-engine";
+import { useLang, foodName, categoryName } from "@/lib/i18n";
+
+function ProductRow({
+  id,
+  categoryId,
+  name,
+  sub,
+  pct,
+  lang,
+}: {
+  id: string;
+  categoryId: string;
+  name: string;
+  sub: string;
+  pct: number;
+  lang: "ru" | "en";
+}) {
+  return (
+    <Link href={`/food/${id}`}>
+      <button
+        type="button"
+        className="flex w-full items-center gap-3 rounded-2xl border border-[var(--fm-line)] bg-[var(--fm-paper)] p-3 pl-3.5 text-left shadow-[var(--fm-shadow)]"
+      >
+        <div className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl bg-[var(--fm-bone-2)]">
+          <FoodIcon categoryId={categoryId} size={23} />
+        </div>
+        <div className="min-w-0 flex-1">
+          <div className="truncate text-base font-bold text-[var(--fm-ink)]">
+            {name}
+          </div>
+          <div className="text-[13px] text-[var(--fm-ink-3)]">{sub}</div>
+        </div>
+        <StatusPill pct={pct} lang={lang} />
+        <FmIcon name="chevR" size={19} stroke="var(--fm-ink-3)" className="shrink-0" />
+      </button>
+    </Link>
+  );
+}
 
 export default function CatalogScreen() {
   const { lang } = useLang();
   const [search, setSearch] = useState("");
+  const { favs } = useFavorites();
+
+  const favoriteFoods = useMemo(
+    () => FOODS.filter((f) => favs.has(f.id)).slice(0, 6),
+    [favs],
+  );
 
   const filteredFoods = useMemo(() => {
     const q = search.trim().toLowerCase();
     if (!q) return [];
-    return FOODS.filter((f) => foodName(f, lang).toLowerCase().includes(q)).slice(0, 30);
+    return FOODS.filter((f) => foodName(f, lang).toLowerCase().includes(q)).slice(
+      0,
+      30,
+    );
   }, [search, lang]);
 
   return (
-    <div className="min-h-full bg-[#F6F6F7] px-5 pt-5 pb-4 flex flex-col">
-      <div className="flex items-end justify-between">
-        <div>
-          <div className="text-[11px] font-semibold text-slate-500 tracking-widest uppercase">
-            {t("catalog", lang)}
-          </div>
-          <h1 className="mt-1 text-2xl font-semibold text-slate-900">
-            {t("products", lang)}
-          </h1>
+    <div className="fade-in px-[18px] pb-3 pt-2">
+      <div className="mb-4 px-1">
+        <div className="font-display text-[28px] font-semibold tracking-tight text-[var(--fm-ink)]">
+          {lang === "en" ? "Catalog" : "Каталог"}
         </div>
       </div>
 
-      {/* Search */}
-      <div className="mt-5 relative z-20">
-        <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 h-5 w-5" />
-        <input
-          className="w-full h-12 pl-11 pr-4 rounded-3xl bg-white border border-slate-200 text-slate-900 placeholder:text-slate-400 outline-none focus:ring-2 focus:ring-slate-200"
-          placeholder={t("searchProducts", lang)}
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
+      <SearchField
+        value={search}
+        onChange={setSearch}
+        onClear={() => setSearch("")}
+        placeholder={
+          lang === "en" ? "Search a food" : "Поиск продукта"
+        }
+      />
 
-        <AnimatePresence>
-          {!!search.trim() && (
-            <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 8 }}
-              className="absolute top-full left-0 right-0 mt-2 bg-white border border-slate-200 rounded-3xl shadow-xl max-h-[60vh] overflow-y-auto p-2"
-            >
-              {filteredFoods.length > 0 ? (
-                filteredFoods.map((food) => (
-                  <Link key={food.id} href={`/food/${food.id}`}>
-                    <div className="flex items-center gap-3 p-3 rounded-2xl hover:bg-slate-50 cursor-pointer">
-                      <div className="w-10 h-10 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center text-xl">
-                        {food.image}
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="text-[13px] font-semibold text-slate-900 truncate">
-                          {foodName(food, lang)}
-                        </div>
-                        <div className="text-[11px] text-slate-500">
-                          {(() => { const c = CATEGORIES.find((c) => c.id === food.category); return c ? categoryName(c, lang) : ""; })()}
-                        </div>
-                      </div>
-                      <ChevronRight size={16} className="text-slate-400" />
-                    </div>
-                  </Link>
-                ))
-              ) : (
-                <div className="p-4 text-center text-slate-500 text-sm">
-                  {t("nothingFound", lang)}
-                </div>
-              )}
-            </motion.div>
+      {search.trim() ? (
+        <div className="flex flex-col gap-2">
+          {filteredFoods.length === 0 && (
+            <div className="py-8 text-center text-[15px] text-[var(--fm-ink-3)]">
+              —
+            </div>
           )}
-        </AnimatePresence>
-      </div>
+          {filteredFoods.map((food) => {
+            const pct = maxGroup(
+              productTotals(food, FODMAP_REFERENCE_GRAMS),
+            ).val;
+            return (
+              <ProductRow
+                key={food.id}
+                id={food.id}
+                categoryId={food.category}
+                name={foodName(food, lang)}
+                sub={
+                  lang === "en"
+                    ? `Per ${FODMAP_REFERENCE_GRAMS} g`
+                    : `На ${FODMAP_REFERENCE_GRAMS} г`
+                }
+                pct={pct}
+                lang={lang}
+              />
+            );
+          })}
+        </div>
+      ) : (
+        <>
+          {favoriteFoods.length > 0 && (
+            <>
+              <SectionLabel>
+                {lang === "en" ? "Favorites" : "Избранное"}
+              </SectionLabel>
+              <div className="mb-5 flex flex-col gap-2">
+                {favoriteFoods.map((food) => {
+                  const pct = maxGroup(
+                    productTotals(food, FODMAP_REFERENCE_GRAMS),
+                  ).val;
+                  return (
+                    <ProductRow
+                      key={food.id}
+                      id={food.id}
+                      categoryId={food.category}
+                      name={foodName(food, lang)}
+                      sub={
+                        lang === "en"
+                          ? `Per ${FODMAP_REFERENCE_GRAMS} g`
+                          : `На ${FODMAP_REFERENCE_GRAMS} г`
+                      }
+                      pct={pct}
+                      lang={lang}
+                    />
+                  );
+                })}
+              </div>
+            </>
+          )}
 
-      {/* Categories */}
-      <div className="mt-6 grid grid-cols-2 gap-3">
-        {CATEGORIES.map((cat, index) => (
-          <Link key={cat.id} href={`/catalog/${cat.id}`}>
-            <motion.button
-              initial={{ opacity: 0, scale: 0.98 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: index * 0.03 }}
-              className="w-full rounded-3xl bg-white border border-slate-200 p-4 flex flex-col items-start gap-3 active:scale-[0.99] transition-transform"
-            >
-              <div className="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center text-2xl">
-                {cat.icon}
-              </div>
-              <div className="text-[13px] font-semibold text-slate-900 leading-tight">
-                {categoryName(cat, lang)}
-              </div>
-              <div className="text-[11px] text-slate-500">{t("open", lang)}</div>
-            </motion.button>
-          </Link>
-        ))}
-      </div>
+          <SectionLabel>
+            {lang === "en" ? "Categories" : "Категории"}
+          </SectionLabel>
+          <div className="grid grid-cols-2 gap-3">
+            {CATEGORIES.map((cat) => {
+              const count = FOODS.filter((f) => f.category === cat.id).length;
+              return (
+                <Link key={cat.id} href={`/catalog/${cat.id}`}>
+                  <Card className="border border-[var(--fm-line)] p-4">
+                    <div className="mb-3.5 flex h-[46px] w-[46px] items-center justify-center rounded-[14px] bg-[var(--fm-bone-2)]">
+                      <CategoryIcon categoryId={cat.id} size={25} />
+                    </div>
+                    <div className="text-[15.5px] font-bold leading-tight text-[var(--fm-ink)]">
+                      {categoryName(cat, lang)}
+                    </div>
+                    <div className="mt-0.5 text-[12.5px] text-[var(--fm-ink-3)]">
+                      {count}{" "}
+                      {lang === "en" ? "foods" : "продуктов"}
+                    </div>
+                  </Card>
+                </Link>
+              );
+            })}
+          </div>
+        </>
+      )}
     </div>
   );
 }

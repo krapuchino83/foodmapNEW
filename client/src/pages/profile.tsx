@@ -1,179 +1,100 @@
-import { useMemo } from "react";
-import { PieChart, Pie, Cell, ResponsiveContainer } from "recharts";
-import { Settings, Zap, Target, Activity } from "lucide-react";
-import { Link } from "wouter";
-
-const DATA = [
-  { name: "Углеводы", value: 400, color: "#F59E0B", g: "210г" }, // amber
-  { name: "Белки", value: 300, color: "#FB923C", g: "150г" }, // orange
-  { name: "Жиры", value: 300, color: "#22C55E", g: "80г" }, // green
-];
+import { useLocation } from "wouter";
+import { Card, SectionLabel, SegControl, TopBar } from "@/components/foodmap/ui";
+import { FmIcon } from "@/components/foodmap/icons";
+import { useProfile } from "@/hooks/use-profile";
+import { PHASE_OPTIONS } from "@/lib/profile-storage";
+import { useLang } from "@/lib/i18n";
 
 export default function ProfileScreen() {
-  const total = useMemo(
-    () => DATA.reduce((acc, x) => acc + (x.value || 0), 0),
-    [],
-  );
+  const { lang } = useLang();
+  const [, setLocation] = useLocation();
+  const { phase, setPhase, name, daysOnDiet, greenStreak, todayGreen } =
+    useProfile();
 
   return (
-    <div className="min-h-screen bg-[#F6F6F7] px-5 pt-5 pb-4">
-      {/* Header */}
-      <div className="flex items-start justify-between gap-3">
+    <div className="fade-in px-[18px] pb-3 pt-2">
+      <div className="mb-5 flex items-start justify-between px-1">
+        <div className="font-display text-[28px] font-semibold tracking-tight text-[var(--fm-ink)]">
+          {lang === "en" ? "Profile" : "Профиль"}
+        </div>
+        <button
+          type="button"
+          onClick={() => setLocation("/settings")}
+          className="flex h-10 w-10 items-center justify-center rounded-2xl border border-[var(--fm-line)] bg-[var(--fm-paper)] shadow-[var(--fm-shadow)]"
+          title={lang === "en" ? "Settings" : "Настройки"}
+        >
+          <FmIcon name="day" size={20} stroke="var(--fm-ink-2)" />
+        </button>
+      </div>
+
+      <Card lift className="mb-[18px] flex items-center gap-4">
+        <div className="flex h-[62px] w-[62px] shrink-0 items-center justify-center rounded-full bg-[var(--fm-safe)] text-2xl font-bold text-white">
+          {name.charAt(0).toUpperCase()}
+        </div>
         <div>
-          <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-widest">
-            Профиль
+          <div className="font-display text-[21px] font-semibold text-[var(--fm-ink)]">
+            {name}
           </div>
-          <div className="mt-1 text-2xl font-semibold text-slate-900">
-            Данные и цели
-          </div>
-          <div className="mt-1 text-[12px] font-medium text-slate-500">
-            Норма, активность и макро-расклад
+          <div className="mt-0.5 text-[13.5px] text-[var(--fm-ink-3)]">
+            {todayGreen.filled > 0
+              ? `${todayGreen.green}/${todayGreen.filled} ${lang === "en" ? "meals in green today" : "приёмов в норме сегодня"}`
+              : lang === "en"
+                ? `${greenStreak} days in the green`
+                : `${greenStreak} ${greenStreak === 1 ? "день" : greenStreak < 5 ? "дня" : "дней"} подряд в зелёном`}
           </div>
         </div>
+      </Card>
 
-        <Link href="/settings">
-          <button
-            className="w-11 h-11 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-slate-700 active:scale-95 transition-transform"
-            title="Настройки"
-          >
-            <Settings size={20} />
-          </button>
-        </Link>
+      <Card className="mb-[18px] flex items-baseline justify-between border border-[var(--fm-line)] px-[22px] py-[22px]">
+        <div>
+          <div className="tnum font-display text-[52px] font-bold leading-[0.9] tracking-tight text-[var(--fm-safe-2)]">
+            {daysOnDiet}
+          </div>
+          <div className="mt-2 text-sm text-[var(--fm-ink-3)]">
+            {lang === "en" ? "days on plan" : "дней на диете"}
+          </div>
+        </div>
+        <div className="flex h-[54px] w-[54px] items-center justify-center rounded-[18px] bg-[var(--fm-safe-bg)]">
+          <FmIcon name="leaf" size={28} stroke="var(--fm-safe-2)" sw={2} />
+        </div>
+      </Card>
+
+      <SectionLabel>
+        {lang === "en" ? "Diet phase" : "Фаза диеты"}
+      </SectionLabel>
+      <div className="mb-[22px]">
+        <SegControl
+          options={PHASE_OPTIONS}
+          value={phase}
+          onChange={setPhase}
+          lang={lang}
+        />
       </div>
 
-      {/* Profile card */}
-      <div className="mt-4 bg-white rounded-3xl border border-slate-200 p-4 relative overflow-hidden">
-        <div className="absolute -top-6 -right-6 opacity-[0.06]">
-          <Activity size={140} className="text-slate-900" />
+      <SectionLabel>
+        {lang === "en" ? "Settings" : "Настройки"}
+      </SectionLabel>
+      <Card className="border border-[var(--fm-line)] p-[18px]">
+        <div className="mb-3.5 text-base font-semibold text-[var(--fm-ink)]">
+          {lang === "en" ? "Language" : "Язык"}
         </div>
-
-        <div className="relative z-10 flex items-center gap-4">
-          <div className="w-16 h-16 rounded-3xl bg-orange-50 border border-orange-100 flex items-center justify-center text-2xl shrink-0">
-            👤
-          </div>
-
-          <div className="min-w-0">
-            <div className="text-base font-semibold text-slate-900 truncate">
-              Алексей Иванов
-            </div>
-
-            <div className="mt-1 flex items-center gap-2 flex-wrap">
-              <span className="inline-flex px-2.5 py-1 rounded-full text-[10px] font-semibold bg-orange-50 text-orange-700 border border-orange-100">
-                Premium
-              </span>
-              <span className="text-[12px] font-medium text-slate-500">
-                С нами 1 год
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Main card */}
-      <div className="mt-4 bg-white rounded-3xl border border-slate-200 p-4">
-        {/* Top row */}
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-widest">
-              Дневная норма
-            </div>
-
-            <div className="mt-1 flex items-baseline gap-2">
-              <div className="text-3xl font-semibold text-slate-900">2100</div>
-              <div className="text-[12px] font-semibold text-slate-500 uppercase">
-                ккал
-              </div>
-            </div>
-
-            <div className="mt-2 text-[12px] font-medium text-slate-500">
-              Подстроим под тебя позже (в v0.2)
-            </div>
-          </div>
-
-          <div className="w-11 h-11 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center text-orange-600 shrink-0">
-            <Target size={20} />
-          </div>
-        </div>
-
-        {/* Chart */}
-        <div className="mt-4 bg-slate-50 rounded-3xl border border-slate-200 p-4">
-          <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-widest">
-            Макросы
-          </div>
-
-          <div className="mt-3 relative h-[220px]">
-            <ResponsiveContainer width="100%" height="100%">
-              <PieChart>
-                <Pie
-                  data={DATA}
-                  cx="50%"
-                  cy="50%"
-                  innerRadius={74}
-                  outerRadius={98}
-                  paddingAngle={8}
-                  dataKey="value"
-                  stroke="none"
-                  cornerRadius={10}
-                >
-                  {DATA.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={entry.color} />
-                  ))}
-                </Pie>
-              </PieChart>
-            </ResponsiveContainer>
-
-            <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-              <div className="w-10 h-10 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-orange-600">
-                <Zap size={18} />
-              </div>
-              <div className="mt-2 text-[12px] font-semibold text-slate-800">
-                Активен
-              </div>
-              <div className="mt-0.5 text-[11px] font-medium text-slate-500">
-                сегодня
-              </div>
-            </div>
-          </div>
-
-          {/* List */}
-          <div className="mt-3 space-y-2">
-            {DATA.map((item) => {
-              const pct =
-                total > 0 ? Math.round((item.value / total) * 100) : 0;
-
-              return (
-                <div
-                  key={item.name}
-                  className="flex items-center justify-between gap-3 p-3 bg-white rounded-2xl border border-slate-200"
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <div
-                      className="w-2.5 h-2.5 rounded-full"
-                      style={{ backgroundColor: item.color }}
-                    />
-                    <div className="text-[13px] font-semibold text-slate-800 truncate">
-                      {item.name}
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-2 shrink-0">
-                    <div className="text-[13px] font-semibold text-slate-900">
-                      {item.g}
-                    </div>
-                    <div className="text-[10px] font-semibold px-2 py-1 rounded-xl bg-slate-50 border border-slate-200 text-slate-500">
-                      {pct}%
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="mt-3 text-[11px] font-medium text-slate-500">
-            Это пока демо-цифры. Дальше привяжем к твоим продуктам и дневнику.
-          </div>
-        </div>
-      </div>
+        <ProfileLangControl />
+      </Card>
     </div>
+  );
+}
+
+function ProfileLangControl() {
+  const { lang, setLang } = useLang();
+  return (
+    <SegControl
+      options={[
+        { key: "ru" as const, ru: "Русский", en: "Русский" },
+        { key: "en" as const, ru: "English", en: "English" },
+      ]}
+      value={lang}
+      onChange={setLang}
+      lang={lang}
+    />
   );
 }

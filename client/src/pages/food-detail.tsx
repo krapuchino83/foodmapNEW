@@ -1,286 +1,240 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useLocation, useRoute } from "wouter";
-import { ArrowLeft, Heart, Plus, Info, Minus } from "lucide-react";
-import { motion } from "framer-motion";
-
+import { useLocation, useRoute } from "wouter";
+import {
+  Card,
+  FmButton,
+  StatusPill,
+  TopBar,
+} from "@/components/foodmap/ui";
+import { MealPickerSheet } from "@/components/foodmap/meal-picker-sheet";
+import { GramSlider } from "@/components/foodmap/gram-slider";
+import { FmIcon, FoodIcon } from "@/components/foodmap/icons";
 import { FOODS, CATEGORIES } from "@/data/foods";
-import { addToMeal, getActiveDate, getActiveSlot } from "@/lib/meal-storage";
-import { useLang, foodName, categoryName, t } from "@/lib/i18n";
-
-function clamp(n: number, min: number, max: number) {
-  return Math.max(min, Math.min(max, n));
-}
-
-function calculateScore(limitPct: number | undefined, portion: number, testedServe: number) {
-  if (!limitPct || limitPct <= 0 || !testedServe || testedServe <= 0) return 0;
-  return (portion / testedServe) * limitPct / 100;
-}
-
-function statusColor(score: number) {
-  if (score <= 1.0) return "#22c55e";
-  if (score <= 1.4) return "#facc15";
-  return "#ef4444";
-}
-
-const GROUPS = [
-  { key: "fructans", label: "Fructans" },
-  { key: "gos", label: "GOS" },
-  { key: "lactose", label: "Lactose" },
-  { key: "fructose", label: "Fructose" },
-  { key: "sorbitol", label: "Sorbitol" },
-  { key: "mannitol", label: "Mannitol" },
-] as const;
-
-function pickStepFromFood(food: any) {
-  const stepFromFood =
-    food?.stepPortion ?? food?.portionStep ?? food?.step ?? food?.portion_step;
-
-  const limits = GROUPS.map((g) => Number(food?.limits?.[g.key])).filter(
-    (n) => Number.isFinite(n) && n > 0,
-  ) as number[];
-
-  const minLimit = limits.length ? Math.min(...limits) : null;
-  const heuristicStep =
-    minLimit == null ? 10 : minLimit <= 10 ? 1 : minLimit <= 50 ? 5 : 10;
-
-  return stepFromFood ?? heuristicStep;
-}
-
-function pickMaxFromFood(food: any) {
-  return (
-    food?.maxPortion ??
-    food?.portionMax ??
-    food?.max ??
-    food?.portion_max ??
-    500
-  );
-}
-
-function pickDefaultPortion(food: any, step: number, max: number) {
-  const limits = GROUPS.map((g) => Number(food?.limits?.[g.key])).filter(
-    (n) => Number.isFinite(n) && n > 0,
-  ) as number[];
-  const minLimit = limits.length ? Math.min(...limits) : null;
-
-  if (minLimit != null) {
-    const target = Math.round((minLimit * 0.8) / step) * step;
-    return clamp(Math.max(step, target), 0, max);
-  }
-
-  return clamp(100, 0, max);
-}
+import { useFavorites } from "@/hooks/use-favorites";
+import {
+  FODMAP_GROUPS,
+  FODMAP_REFERENCE_GRAMS,
+  maxGroup,
+  productTotals,
+  statusOf,
+  STATUS_META,
+} from "@/lib/fodmap-engine";
+import {
+  addToMeal,
+  getActiveDate,
+  setActiveSlot,
+  type MealSlot,
+} from "@/lib/meal-storage";
+import { useLang, foodName, categoryName } from "@/lib/i18n";
+import {
+  computeDefaultPortion,
+  pickMax,
+  pickSliderStep,
+  pickStep,
+  snapPortion,
+} from "@/lib/portion-utils";
 
 export default function FoodDetailScreen() {
   const { lang } = useLang();
   const [, setLocation] = useLocation();
   const [, params] = useRoute("/food/:id");
+  const food = FOODS.find((f) => f.id === params?.id);
+  const category = CATEGORIES.find((c) => c.id === food?.category);
+  const { isFavorite, toggleFavorite } = useFavorites();
 
-  const food: any = FOODS.find((f: any) => f.id === params?.id);
-  const category: any = CATEGORIES.find((c: any) => c.id === food?.category);
+  const step = food ? pickStep(food) : 10;
+  const sliderStep = food ? pickSliderStep(food) : 1;
+  const max = food ? pickMax(food) : 500;
+  const defaultPortion = food ? computeDefaultPortion(food) : 100;
+
+  const [portion, setPortion] = useState(defaultPortion);
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [added, setAdded] = useState(false);
+
+  useEffect(() => {
+    if (food) setPortion(computeDefaultPortion(food));
+    setAdded(false);
+  }, [food?.id]);
+
+  const pcts = useMemo(
+    () => (food ? productTotals(food, portion) : null),
+    [food, portion],
+  );
+  const peak = pcts ? maxGroup(pcts) : { key: FODMAP_GROUPS[0].key, val: 0 };
+  const st = statusOf(peak.val);
+  const statusBg = STATUS_META[st].bg;
+  const fav = food ? isFavorite(food.id) : false;
 
   if (!food) return <div className="p-6">Not Found</div>;
 
-  const step = useMemo(() => pickStepFromFood(food), [food]);
-  const max = useMemo(() => pickMaxFromFood(food), [food]);
-
-  const [portion, setPortion] = useState<number>(() =>
-    pickDefaultPortion(food, step, max),
-  );
-
-  useEffect(() => {
-    setPortion(pickDefaultPortion(food, step, max));
-  }, [food?.id, step, max]);
-
-  const scores = useMemo(() => {
-    const s: Record<string, number> = {};
-    GROUPS.forEach((g) => {
-      s[g.key] = calculateScore(food?.limits?.[g.key], portion, food?.defaultPortion);
-    });
-    return s;
-  }, [food, portion]);
-
-  const maxScore = Math.max(...Object.values(scores));
-  const statusCol = statusColor(maxScore);
-
-  const activeSlot = getActiveSlot();
-  const activeDate = getActiveDate();
-
-  function onAdd() {
-    addToMeal(food.id, portion, activeSlot, activeDate);
-    setLocation("/builder");
+  function addToSlot(slot: MealSlot) {
+    addToMeal(food!.id, portion, slot, getActiveDate());
+    setActiveSlot(slot);
+    setPickerOpen(false);
+    setAdded(true);
+    setTimeout(() => setLocation("/builder"), 480);
   }
 
   return (
-    <div className="h-full bg-[#F6F6F7] flex flex-col overflow-hidden">
-      <div className="flex-1 overflow-y-auto pb-28">
-        {/* Header (compact) */}
-        <div className="bg-white border-b border-slate-200 p-4">
-          <div className="flex items-center gap-3">
-            <Link href={`/catalog/${food.category}`}>
-              <button
-                className="w-10 h-10 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-slate-900 active:scale-95 transition-transform"
-                title={t("back", lang)}
-              >
-                <ArrowLeft size={18} />
-              </button>
-            </Link>
-
-            <div className="flex items-center gap-3 min-w-0 flex-1">
-              <div className="w-11 h-11 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center text-2xl shrink-0">
-                {food.image}
-              </div>
-
-              <div className="min-w-0">
-                <h1 className="text-base font-semibold text-slate-900 truncate">
-                  {foodName(food, lang)}
-                </h1>
-
-                {category && (
-                  <div className="mt-0.5">
-                    <span className="inline-flex px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-slate-50 border border-slate-200 text-slate-700">
-                      {categoryName(category, lang)}
-                    </span>
-                  </div>
-                )}
-              </div>
-            </div>
-
+    <div className="relative min-h-full bg-[var(--fm-bone)] pb-28">
+      <div className="fade-in px-[18px] pb-3 pt-2">
+        <TopBar
+          title={category ? categoryName(category, lang) : foodName(food, lang)}
+          onBack={() => setLocation(`/catalog/${food.category}`)}
+          right={
             <button
-              className="w-10 h-10 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-red-500 active:scale-95 transition-transform"
-              title={t("toFavorites", lang)}
+              type="button"
+              onClick={() => toggleFavorite(food.id)}
+              className="flex h-[42px] w-[42px] items-center justify-center rounded-full border border-[var(--fm-line)] bg-[var(--fm-paper)] shadow-[var(--fm-shadow)]"
+              aria-label={lang === "en" ? "Favorite" : "Избранное"}
             >
-              <Heart size={18} />
+              <FmIcon
+                name="heart"
+                size={21}
+                stroke={fav ? "var(--fm-over)" : "var(--fm-ink-3)"}
+                fill={fav ? "var(--fm-over)" : "none"}
+              />
+            </button>
+          }
+        />
+
+        <div className="mb-5 flex items-center gap-4 px-1">
+          <div
+            className="flex h-16 w-16 shrink-0 items-center justify-center rounded-[20px] transition-colors"
+            style={{ background: statusBg }}
+          >
+            <FoodIcon
+              categoryId={food.category}
+              size={34}
+              stroke={STATUS_META[st].color2}
+            />
+          </div>
+          <div>
+            <h1 className="font-display text-[25px] font-semibold leading-tight tracking-tight text-[var(--fm-ink)]">
+              {foodName(food, lang)}
+            </h1>
+            <div className="mt-2">
+              <StatusPill pct={peak.val} lang={lang} big />
+            </div>
+          </div>
+        </div>
+
+        <Card lift className="mb-4">
+          <div className="mb-3 flex items-baseline justify-between">
+            <span className="text-sm font-semibold text-[var(--fm-ink-2)]">
+              {lang === "en" ? "grams" : "граммы"}
+            </span>
+            <span className="tnum font-display text-[26px] font-bold text-[var(--fm-ink)]">
+              {portion}
+              <span className="ml-1 text-sm text-[var(--fm-ink-3)]">г</span>
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() =>
+                setPortion((p) => snapPortion(p - step, step, 0, max))
+              }
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[var(--fm-line)] bg-white"
+            >
+              <FmIcon name="minus" size={16} stroke="var(--fm-ink)" sw={2} />
+            </button>
+            <GramSlider
+              value={portion}
+              min={0}
+              max={max}
+              step={sliderStep}
+              status={st}
+              onChange={setPortion}
+            />
+            <button
+              type="button"
+              onClick={() =>
+                setPortion((p) => snapPortion(p + step, step, 0, max))
+              }
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[var(--fm-ink)] text-white"
+            >
+              <FmIcon name="plus" size={16} stroke="#fff" sw={2} />
             </button>
           </div>
-        </div>
+          <button
+            type="button"
+            onClick={() => setPortion(defaultPortion)}
+            className="mt-2 text-[13px] font-semibold text-[var(--fm-ink-3)]"
+          >
+            {lang === "en" ? "Borderline serving (~101%)" : "Порция на грани (~101%)"}:{" "}
+            {defaultPortion}
+            {lang === "en" ? "g" : "г"}
+          </button>
+          <p className="mt-2 text-[12px] leading-snug text-[var(--fm-ink-3)]">
+            {lang === "en"
+              ? `Default grams put the strongest FODMAP group at the start of the yellow zone (~101%), based on ${FODMAP_REFERENCE_GRAMS} g Monash data.`
+              : `Стартовые граммы — начало жёлтой зоны (~101% у главного сахара), расчёт от ${FODMAP_REFERENCE_GRAMS} г Monash.`}
+          </p>
+        </Card>
 
-        <div className="px-5 pt-5 space-y-4">
-          {/* Status */}
-          <div className="bg-white rounded-3xl border border-slate-200 p-4">
-            <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-widest">
-              {t("riskByPortion", lang)}
-            </div>
-
-            <motion.div
-              animate={{ backgroundColor: statusCol }}
-              className="mt-2 w-full h-12 rounded-2xl flex items-center justify-center text-white font-semibold text-lg shadow-inner transition-colors"
-            >
-              {t(maxScore <= 1.0 ? "lowRisk" : maxScore <= 1.4 ? "medium" : "highRisk", lang)}
-              <span className="ml-2 text-sm opacity-90">
-                {Math.round(maxScore * 100)}%
-              </span>
-            </motion.div>
-
-            <div className="mt-2 text-[11px] font-medium text-slate-500">
-              {t("willBeAdded", lang)}{" "}
-              <span className="text-slate-900">{activeSlot}</span>{" "}
-              • {activeDate}
-            </div>
+        <Card className="mb-5 border border-[var(--fm-line)]">
+          <div className="mb-[18px] text-center text-[13px] font-bold tracking-wide text-[var(--fm-ink-3)]">
+            {lang === "en"
+              ? "6 live FODMAP loads"
+              : "6 показателей FODMAP в реальном времени"}
           </div>
-
-          {/* Portion */}
-          <div className="bg-white rounded-3xl border border-slate-200 p-4">
-            <div className="flex justify-between items-end">
-              <div>
-                <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-widest">
-                  {t("portion", lang)}
-                </div>
-                <div className="text-sm font-medium text-slate-600 mt-1">
-                  шаг: {step}г • max: {max}г
-                </div>
-              </div>
-
-              <div className="text-2xl font-semibold text-slate-900">
-                {portion} <span className="text-sm text-slate-500">г</span>
-              </div>
-            </div>
-
-            <div className="mt-3 flex items-center gap-2">
-              <button
-                onClick={() => setPortion((p) => clamp(p - step, 0, max))}
-                className="w-10 h-10 rounded-2xl bg-white border border-slate-200 flex items-center justify-center active:scale-95 transition-transform"
-                title={`- ${step}г`}
-              >
-                <Minus size={16} />
-              </button>
-
-              <input
-                type="range"
-                min="0"
-                max={max}
-                step={step}
-                value={portion}
-                onChange={(e) => setPortion(Number(e.target.value))}
-                className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900"
-              />
-
-              <button
-                onClick={() => setPortion((p) => clamp(p + step, 0, max))}
-                className="w-10 h-10 rounded-2xl bg-[#111827] text-white flex items-center justify-center active:scale-95 transition-transform"
-                title={`+ ${step}г`}
-              >
-                <Plus size={16} />
-              </button>
-            </div>
-
-            <div className="flex justify-between mt-2 text-xs font-medium text-slate-400">
-              <span>0</span>
-              <span>{Math.round(max / 2)}</span>
-              <span>{max}</span>
-            </div>
-          </div>
-
-          {/* Details */}
-          <div className="bg-white rounded-3xl border border-slate-200 p-4">
-            <div className="text-sm font-semibold text-slate-900">
-              {t("details", lang)}
-            </div>
-
-            <div className="mt-3 space-y-3">
-              {GROUPS.map((g) => {
-                const score = scores[g.key] ?? 0;
-                const width = clamp(score * 100, 0, 100);
-                const col = statusColor(score);
-
-                return (
-                  <div key={g.key}>
-                    <div className="flex justify-between text-[11px] font-medium">
-                      <span className="text-slate-600">{g.label}</span>
-                      <span className="text-slate-600">
-                        {Math.round(score * 100)}%
-                      </span>
-                    </div>
-
-                    <div className="mt-1 h-2 w-full bg-slate-100 rounded-full overflow-hidden border border-slate-200">
-                      <div
-                        className="h-full rounded-full"
-                        style={{ width: `${width}%`, backgroundColor: col }}
-                      />
-                    </div>
+          <div className="grid grid-cols-3 justify-items-center gap-x-1.5 gap-y-[18px]">
+            {FODMAP_GROUPS.map((g) => {
+              const pct = pcts?.[g.key] ?? 0;
+              const s = statusOf(pct);
+              const col =
+                s === "safe"
+                  ? "var(--fm-safe)"
+                  : s === "warn"
+                    ? "var(--fm-warn-2)"
+                    : "var(--fm-over)";
+              return (
+                <div
+                  key={g.key}
+                  className="flex flex-col items-center gap-1.5"
+                >
+                  <div
+                    className="tnum flex h-14 w-14 items-center justify-center rounded-full border-[7px] text-sm font-semibold"
+                    style={{ borderColor: col, color: col }}
+                  >
+                    {Math.round(pct)}
                   </div>
-                );
-              })}
-            </div>
-
-            {food.notes && (
-              <div className="mt-4 bg-slate-50 rounded-2xl border border-slate-200 p-3 flex gap-2 text-slate-700 text-sm leading-relaxed">
-                <Info className="shrink-0 mt-0.5" size={16} />
-                <span>{food.notes}</span>
-              </div>
-            )}
+                  <span className="text-center text-[12.5px] font-semibold text-[var(--fm-ink-2)]">
+                    {lang === "en" ? g.en : g.ru}
+                  </span>
+                </div>
+              );
+            })}
           </div>
-        </div>
+        </Card>
+
+        <FmButton
+          full
+          status={added ? "safe" : st}
+          disabled={added}
+          onClick={() => setPickerOpen(true)}
+        >
+          {added ? (
+            <>
+              <FmIcon name="check" size={20} stroke="#fff" sw={2} />
+              {lang === "en" ? "Added" : "Добавлено"}
+            </>
+          ) : (
+            <>
+              <FmIcon name="plus" size={20} stroke="currentColor" sw={2} />
+              {lang === "en" ? "Add to a meal" : "Добавить в приём"}
+            </>
+          )}
+        </FmButton>
       </div>
 
-      {/* Bottom Button */}
-      <div className="absolute bottom-6 left-5 right-5 z-20">
-        <button
-          onClick={onAdd}
-          className="w-full h-14 bg-[#111827] text-white rounded-3xl font-semibold shadow-xl shadow-black/10 flex items-center justify-center gap-2 active:scale-95 transition-transform"
-        >
-          <Plus size={18} /> {t("addToMeal", lang)}
-        </button>
-      </div>
+      <MealPickerSheet
+        open={pickerOpen}
+        onClose={() => setPickerOpen(false)}
+        onPick={addToSlot}
+        lang={lang}
+      />
     </div>
   );
 }
