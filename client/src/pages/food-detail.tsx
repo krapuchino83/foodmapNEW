@@ -8,6 +8,7 @@ import {
 } from "@/components/foodmap/ui";
 import { MealPickerSheet } from "@/components/foodmap/meal-picker-sheet";
 import { GramSlider } from "@/components/foodmap/gram-slider";
+import { FodmapRings6 } from "@/components/foodmap/fodmap-ring";
 import { FmIcon, FoodIcon } from "@/components/foodmap/icons";
 import { FOODS, CATEGORIES } from "@/data/foods";
 import { useFavorites } from "@/hooks/use-favorites";
@@ -179,34 +180,7 @@ export default function FoodDetailScreen() {
               ? "6 live FODMAP loads"
               : "6 показателей FODMAP в реальном времени"}
           </div>
-          <div className="grid grid-cols-3 justify-items-center gap-x-1.5 gap-y-[18px]">
-            {FODMAP_GROUPS.map((g) => {
-              const pct = pcts?.[g.key] ?? 0;
-              const s = statusOf(pct);
-              const col =
-                s === "safe"
-                  ? "var(--fm-safe)"
-                  : s === "warn"
-                    ? "var(--fm-warn-2)"
-                    : "var(--fm-over)";
-              return (
-                <div
-                  key={g.key}
-                  className="flex flex-col items-center gap-1.5"
-                >
-                  <div
-                    className="tnum flex h-14 w-14 items-center justify-center rounded-full border-[7px] text-sm font-semibold"
-                    style={{ borderColor: col, color: col }}
-                  >
-                    {Math.round(pct)}
-                  </div>
-                  <span className="text-center text-[12.5px] font-semibold text-[var(--fm-ink-2)]">
-                    {lang === "en" ? g.en : g.ru}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
+          <FodmapRings6 pcts={pcts ?? { fructans: 0, gos: 0, lactose: 0, fructose: 0, sorbitol: 0, mannitol: 0 }} lang={lang} />
         </Card>
 
         <FmButton
