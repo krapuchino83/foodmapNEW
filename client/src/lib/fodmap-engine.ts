@@ -76,6 +76,49 @@ export function statusOf(pct: number): FodmapStatus {
   return "over";
 }
 
+/** OKLCH anchors — match index.css tokens */
+const LOAD_COLOR = {
+  safe: { l: 0.555, c: 0.105, h: 156 },
+  warn: { l: 0.56, c: 0.11, h: 66 },
+  over: { l: 0.575, c: 0.165, h: 30 },
+} as const;
+
+function lerp(a: number, b: number, t: number) {
+  return a + (b - a) * t;
+}
+
+function lerpHue(a: number, b: number, t: number) {
+  let diff = b - a;
+  if (diff > 180) diff -= 360;
+  if (diff < -180) diff += 360;
+  let h = a + diff * t;
+  if (h < 0) h += 360;
+  if (h >= 360) h -= 360;
+  return h;
+}
+
+function mixOklch(
+  from: (typeof LOAD_COLOR)[keyof typeof LOAD_COLOR],
+  to: (typeof LOAD_COLOR)[keyof typeof LOAD_COLOR],
+  t: number,
+) {
+  const u = Math.max(0, Math.min(1, t));
+  return `oklch(${lerp(from.l, to.l, u)} ${lerp(from.c, to.c, u)} ${lerpHue(from.h, to.h, u)})`;
+}
+
+/** Smooth green → yellow → red by load % (not step-wise status). */
+export function loadColor(pct: number): string {
+  const v = Math.max(0, pct);
+  if (v <= 60) return mixOklch(LOAD_COLOR.safe, LOAD_COLOR.safe, 0);
+  if (v < 100) {
+    return mixOklch(LOAD_COLOR.safe, LOAD_COLOR.warn, (v - 60) / 40);
+  }
+  if (v < 140) {
+    return mixOklch(LOAD_COLOR.warn, LOAD_COLOR.over, (v - 100) / 40);
+  }
+  return mixOklch(LOAD_COLOR.over, LOAD_COLOR.over, 0);
+}
+
 export function emptyTotals(): Record<FodmapGroup, number> {
   return {
     fructans: 0,

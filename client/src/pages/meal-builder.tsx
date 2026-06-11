@@ -178,8 +178,6 @@ export default function MealBuilderScreen() {
               ]),
             ) as Record<(typeof FODMAP_GROUPS)[number]["key"], number>,
           );
-          const itemSt = statusOf(itemPeak.val);
-
           return (
             <Card key={item.foodId} className="border border-[var(--fm-line)]">
               <div className="mb-2 flex items-start justify-between gap-2">
@@ -239,7 +237,7 @@ export default function MealBuilderScreen() {
                   min={0}
                   max={max}
                   step={sliderStep}
-                  status={itemSt}
+                  loadPct={itemPeak.val}
                   onChange={(v) => {
                     if (v <= 0) removeMealItem(item.foodId, slot, dateISO);
                     else updateMealItem(item.foodId, v, slot, dateISO);

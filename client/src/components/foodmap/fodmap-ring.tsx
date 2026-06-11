@@ -1,5 +1,5 @@
 import type { FodmapGroup } from "@/data/foods";
-import { FODMAP_GROUPS, statusOf, STATUS_META } from "@/lib/fodmap-engine";
+import { FODMAP_GROUPS, loadColor } from "@/lib/fodmap-engine";
 
 export function FodmapRing({
   pct,
@@ -18,8 +18,7 @@ export function FodmapRing({
   const C = 2 * Math.PI * r;
   const fillPct = Math.max(0, Math.min(100, pct));
   const off = C * (1 - fillPct / 100);
-  const st = statusOf(pct);
-  const col = STATUS_META[st].color;
+  const col = loadColor(pct);
 
   return (
     <div className="flex flex-col items-center gap-1.5">

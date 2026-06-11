@@ -145,7 +145,7 @@ export default function FoodDetailScreen() {
               min={0}
               max={max}
               step={sliderStep}
-              status={st}
+              loadPct={peak.val}
               onChange={setPortion}
             />
             <button

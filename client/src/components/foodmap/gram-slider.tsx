@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef } from "react";
-import type { FodmapStatus } from "@/lib/fodmap-engine";
-import { STATUS_META } from "@/lib/fodmap-engine";
+import { loadColor } from "@/lib/fodmap-engine";
 import { clampPortion, snapPortion } from "@/lib/portion-utils";
 import { cn } from "@/lib/utils";
 
@@ -10,7 +9,8 @@ type GramSliderProps = {
   max: number;
   step?: number;
   onChange: (value: number) => void;
-  status?: FodmapStatus;
+  /** Peak FODMAP load % — drives smooth color */
+  loadPct?: number;
   className?: string;
 };
 
@@ -20,12 +20,12 @@ export function GramSlider({
   max,
   step = 1,
   onChange,
-  status = "safe",
+  loadPct = 0,
   className,
 }: GramSliderProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
-  const color = STATUS_META[status].color;
+  const color = loadColor(loadPct);
   const span = Math.max(max - min, 1);
   const safeValue = clampPortion(value, min, max);
   const pct = (safeValue - min) / span;
@@ -82,11 +82,11 @@ export function GramSlider({
     >
       <div className="absolute inset-x-0 h-3 rounded-lg bg-[var(--fm-line)]" />
       <div
-        className="absolute left-0 h-3 rounded-lg transition-[width,background-color] duration-150"
+        className="absolute left-0 h-3 rounded-lg transition-[width,background-color] duration-300 ease-out"
         style={{ width: `${pct * 100}%`, background: color }}
       />
       <div
-        className="absolute top-1/2 flex h-[30px] w-[30px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 bg-[var(--fm-paper)] shadow-[0_2px_8px_rgba(28,28,30,0.22)]"
+        className="absolute top-1/2 flex h-[30px] w-[30px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 bg-[var(--fm-paper)] shadow-[0_2px_8px_rgba(28,28,30,0.22)] transition-[border-color,box-shadow] duration-300 ease-out"
         style={{
           left: `${pct * 100}%`,
           borderColor: color,
@@ -94,7 +94,7 @@ export function GramSlider({
         }}
       >
         <div
-          className="h-2 w-2 rounded-full"
+          className="h-2 w-2 rounded-full transition-colors duration-300 ease-out"
           style={{ background: color }}
         />
       </div>
