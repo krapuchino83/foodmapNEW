@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import {
   FODMAP_GROUPS,
+  loadColor,
   statusOf,
   STATUS_META,
   type FodmapStatus,
@@ -217,6 +218,7 @@ export function FmButton({
   full,
   className,
   status,
+  loadPct,
   disabled,
 }: {
   children: ReactNode;
@@ -225,6 +227,8 @@ export function FmButton({
   full?: boolean;
   className?: string;
   status?: FodmapStatus;
+  /** Smooth green → yellow → red (same as slider / rings) */
+  loadPct?: number;
   disabled?: boolean;
 }) {
   const styles: Record<string, string> = {
@@ -233,9 +237,12 @@ export function FmButton({
     secondary:
       "border-[1.5px] border-[var(--fm-line-2)] bg-transparent text-[var(--fm-ink)]",
   };
-  const statusStyle = status
-    ? { background: STATUS_META[status].color, color: "#fff" }
-    : undefined;
+  const dynamicStyle =
+    loadPct != null
+      ? { background: loadColor(loadPct), color: "#fff" }
+      : status
+        ? { background: STATUS_META[status].color, color: "#fff" }
+        : undefined;
 
   return (
     <button
@@ -243,13 +250,13 @@ export function FmButton({
       onClick={onClick}
       disabled={disabled}
       className={cn(
-        "inline-flex h-[54px] items-center justify-center gap-2 rounded-full px-[22px] text-[17px] font-bold tracking-tight transition-transform active:scale-[0.97]",
+        "inline-flex h-[54px] items-center justify-center gap-2 rounded-full px-[22px] text-[17px] font-bold tracking-tight transition-[transform,background-color] duration-[450ms] ease-in-out active:scale-[0.97]",
         full && "w-full",
-        !status && styles[variant],
+        loadPct == null && !status && styles[variant],
         disabled && "pointer-events-none opacity-70",
         className,
       )}
-      style={statusStyle}
+      style={dynamicStyle}
     >
       {children}
     </button>

@@ -106,17 +106,48 @@ function mixOklch(
   return `oklch(${lerp(from.l, to.l, u)} ${lerp(from.c, to.c, u)} ${lerpHue(from.h, to.h, u)})`;
 }
 
-/** Smooth green → yellow → red by load % (not step-wise status). */
+/** Ease-in-out — no hard kinks at zone boundaries */
+function smootherstep(t: number): number {
+  const x = Math.max(0, Math.min(1, t));
+  return x * x * x * (x * (x * 6 - 15) + 10);
+}
+
+/** Status thresholds — color blends only in the last 30% before each */
+const LOAD_WARN_AT = 100;
+const LOAD_OVER_AT = 140;
+const BLEND_SPAN = 30;
+
+/**
+ * Green holds until 70%, then blends to yellow by 100%.
+ * Yellow holds until 110%, then blends to red by 140%.
+ */
 export function loadColor(pct: number): string {
   const v = Math.max(0, pct);
-  if (v <= 60) return mixOklch(LOAD_COLOR.safe, LOAD_COLOR.safe, 0);
-  if (v < 100) {
-    return mixOklch(LOAD_COLOR.safe, LOAD_COLOR.warn, (v - 60) / 40);
+  const greenBlendStart = LOAD_WARN_AT - BLEND_SPAN;
+  const redBlendStart = LOAD_OVER_AT - BLEND_SPAN;
+
+  if (v <= greenBlendStart) {
+    return mixOklch(LOAD_COLOR.safe, LOAD_COLOR.safe, 0);
   }
-  if (v < 140) {
-    return mixOklch(LOAD_COLOR.warn, LOAD_COLOR.over, (v - 100) / 40);
+  if (v < LOAD_WARN_AT) {
+    const t = smootherstep((v - greenBlendStart) / BLEND_SPAN);
+    return mixOklch(LOAD_COLOR.safe, LOAD_COLOR.warn, t);
+  }
+  if (v < redBlendStart) {
+    return mixOklch(LOAD_COLOR.warn, LOAD_COLOR.warn, 0);
+  }
+  if (v < LOAD_OVER_AT) {
+    const t = smootherstep((v - redBlendStart) / BLEND_SPAN);
+    return mixOklch(LOAD_COLOR.warn, LOAD_COLOR.over, t);
   }
   return mixOklch(LOAD_COLOR.over, LOAD_COLOR.over, 0);
+}
+
+/** Ring arc fill — eases into 100% so the last segment does not snap */
+export function loadRingArc(pct: number): number {
+  const v = Math.max(0, pct);
+  if (v >= 100) return 100;
+  return smootherstep(v / 100) * 100;
 }
 
 export function emptyTotals(): Record<FodmapGroup, number> {

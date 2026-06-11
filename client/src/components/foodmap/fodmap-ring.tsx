@@ -1,5 +1,5 @@
 import type { FodmapGroup } from "@/data/foods";
-import { FODMAP_GROUPS, loadColor } from "@/lib/fodmap-engine";
+import { FODMAP_GROUPS, loadColor, loadRingArc } from "@/lib/fodmap-engine";
 
 export function FodmapRing({
   pct,
@@ -16,7 +16,7 @@ export function FodmapRing({
 }) {
   const r = (size - sw) / 2;
   const C = 2 * Math.PI * r;
-  const fillPct = Math.max(0, Math.min(100, pct));
+  const fillPct = loadRingArc(pct);
   const off = C * (1 - fillPct / 100);
   const col = loadColor(pct);
 
@@ -47,12 +47,12 @@ export function FodmapRing({
             strokeLinecap="round"
             strokeDasharray={C}
             strokeDashoffset={off}
-            className="transition-[stroke-dashoffset,stroke] duration-300 ease-out"
+            className="transition-[stroke-dashoffset,stroke] duration-[450ms] ease-in-out"
           />
         </svg>
         {showVal && (
           <div
-            className="tnum absolute inset-0 flex items-center justify-center font-semibold tracking-tight transition-colors duration-300"
+            className="tnum absolute inset-0 flex items-center justify-center font-semibold tracking-tight transition-colors duration-[450ms] ease-in-out"
             style={{ fontSize: size * 0.235, color: col }}
           >
             {Math.round(pct)}

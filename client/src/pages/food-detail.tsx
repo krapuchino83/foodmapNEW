@@ -146,6 +146,7 @@ export default function FoodDetailScreen() {
               max={max}
               step={sliderStep}
               loadPct={peak.val}
+              getLoadPct={(g) => maxGroup(productTotals(food, g)).val}
               onChange={setPortion}
             />
             <button
@@ -185,7 +186,7 @@ export default function FoodDetailScreen() {
 
         <FmButton
           full
-          status={added ? "safe" : st}
+          loadPct={added ? 0 : peak.val}
           disabled={added}
           onClick={() => setPickerOpen(true)}
         >

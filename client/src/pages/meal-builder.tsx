@@ -238,6 +238,23 @@ export default function MealBuilderScreen() {
                   max={max}
                   step={sliderStep}
                   loadPct={itemPeak.val}
+                  getLoadPct={(g) =>
+                    maxGroup(
+                      Object.fromEntries(
+                        FODMAP_GROUPS.map((gr) => [
+                          gr.key,
+                          loadPct(
+                            food.limits[gr.key],
+                            g,
+                            FODMAP_REFERENCE_GRAMS,
+                          ),
+                        ]),
+                      ) as Record<
+                        (typeof FODMAP_GROUPS)[number]["key"],
+                        number
+                      >,
+                    ).val
+                  }
                   onChange={(v) => {
                     if (v <= 0) removeMealItem(item.foodId, slot, dateISO);
                     else updateMealItem(item.foodId, v, slot, dateISO);
