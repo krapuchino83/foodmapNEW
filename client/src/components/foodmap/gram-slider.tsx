@@ -28,6 +28,7 @@ export function GramSlider({
 }: GramSliderProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
+  const [isDragging, setIsDragging] = useState(false);
   const [dragGrams, setDragGrams] = useState<number | null>(null);
 
   const colorGrams = dragGrams ?? value;
@@ -65,6 +66,7 @@ export function GramSlider({
     };
     const onUp = () => {
       dragging.current = false;
+      setIsDragging(false);
       setDragGrams(null);
     };
     window.addEventListener("pointermove", onMove, { passive: false });
@@ -84,9 +86,10 @@ export function GramSlider({
         "relative flex h-12 flex-1 touch-none select-none items-center",
         className,
       )}
-      style={{ cursor: dragging.current ? "grabbing" : "grab" }}
+      style={{ cursor: isDragging ? "grabbing" : "grab" }}
       onPointerDown={(e) => {
         dragging.current = true;
+        setIsDragging(true);
         e.currentTarget.setPointerCapture(e.pointerId);
         setFromClientX(e.clientX);
       }}
@@ -98,11 +101,21 @@ export function GramSlider({
     >
       <div className="absolute inset-x-0 h-3 rounded-lg bg-[var(--fm-line)]" />
       <div
-        className="absolute left-0 h-3 rounded-lg transition-[width,background-color] duration-[450ms] ease-in-out"
+        className={cn(
+          "absolute left-0 h-3 rounded-lg",
+          isDragging
+            ? "transition-none"
+            : "transition-[background-color] duration-[450ms] ease-in-out",
+        )}
         style={{ width: `${thumbPct * 100}%`, background: color }}
       />
       <div
-        className="absolute top-1/2 flex h-[30px] w-[30px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 bg-[var(--fm-paper)] shadow-[0_2px_8px_rgba(28,28,30,0.22)] transition-[left,border-color,box-shadow] duration-[450ms] ease-in-out"
+        className={cn(
+          "absolute top-1/2 flex h-[30px] w-[30px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 bg-[var(--fm-paper)] shadow-[0_2px_8px_rgba(28,28,30,0.22)]",
+          isDragging
+            ? "transition-none"
+            : "transition-[border-color,box-shadow] duration-[450ms] ease-in-out",
+        )}
         style={{
           left: `${thumbPct * 100}%`,
           borderColor: color,
@@ -110,7 +123,12 @@ export function GramSlider({
         }}
       >
         <div
-          className="h-2 w-2 rounded-full transition-[background-color] duration-[450ms] ease-in-out"
+          className={cn(
+            "h-2 w-2 rounded-full",
+            isDragging
+              ? "transition-none"
+              : "transition-[background-color] duration-[450ms] ease-in-out",
+          )}
           style={{ background: color }}
         />
       </div>
