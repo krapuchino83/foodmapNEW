@@ -14,18 +14,27 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          submodules: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: npm
 
       - name: Install npm dependencies
-        run: npm ci
+        run: npm ci --include=dev
+        env:
+          NPM_CONFIG_PRODUCTION: "false"
 
       - name: Build web app
         run: npm run build:client
+
+      - name: Verify web build output
+        run: |
+          ls -la dist/public/
+          test -f dist/public/index.html
 
       - name: Sync Capacitor Android
         run: npx cap sync android
