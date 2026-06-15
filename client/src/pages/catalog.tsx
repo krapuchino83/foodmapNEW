@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "wouter";
+import { CatalogFilterBar } from "@/components/foodmap/catalog-filter-bar";
 import {
   Card,
   SearchField,
@@ -8,8 +9,14 @@ import {
 } from "@/components/foodmap/ui";
 import { CategoryIcon, FmIcon, FoodIcon } from "@/components/foodmap/icons";
 import { CATEGORIES, FOODS } from "@/data/foods";
+import { DEMO_TOUR_CATEGORY_ID } from "@/lib/demo-tour-storage";
 import { useFavorites } from "@/hooks/use-favorites";
-import { FODMAP_REFERENCE_GRAMS, maxGroup, productTotals } from "@/lib/fodmap-engine";
+import {
+  type CatalogFilter,
+  catalogLoadPct,
+  foodMatchesCatalogFilter,
+} from "@/lib/catalog-filters";
+import { foodMatchesSearch } from "@/lib/food-search";
 import { useLang, foodName, categoryName } from "@/lib/i18n";
 
 function ProductRow({
@@ -23,7 +30,7 @@ function ProductRow({
   id: string;
   categoryId: string;
   name: string;
-  sub: string;
+  sub?: string;
   pct: number;
   lang: "ru" | "en";
 }) {
@@ -40,7 +47,9 @@ function ProductRow({
           <div className="truncate text-base font-bold text-[var(--fm-ink)]">
             {name}
           </div>
-          <div className="text-[13px] text-[var(--fm-ink-3)]">{sub}</div>
+          {sub ? (
+            <div className="text-[13px] text-[var(--fm-ink-3)]">{sub}</div>
+          ) : null}
         </div>
         <StatusPill pct={pct} lang={lang} />
         <FmIcon name="chevR" size={19} stroke="var(--fm-ink-3)" className="shrink-0" />
@@ -52,21 +61,22 @@ function ProductRow({
 export default function CatalogScreen() {
   const { lang } = useLang();
   const [search, setSearch] = useState("");
+  const [filter, setFilter] = useState<CatalogFilter>("all");
   const { favs } = useFavorites();
 
-  const favoriteFoods = useMemo(
-    () => FOODS.filter((f) => favs.has(f.id)).slice(0, 6),
-    [favs],
-  );
-
-  const filteredFoods = useMemo(() => {
+  const listFoods = useMemo(() => {
     const q = search.trim().toLowerCase();
-    if (!q) return [];
-    return FOODS.filter((f) => foodName(f, lang).toLowerCase().includes(q)).slice(
-      0,
-      30,
-    );
-  }, [search, lang]);
+    return FOODS.filter((food) => {
+      if (!foodMatchesCatalogFilter(food, filter, favs)) return false;
+      if (q && !foodMatchesSearch(food, q)) return false;
+      return true;
+    })
+      .sort((a, b) =>
+        foodName(a, lang).localeCompare(foodName(b, lang), lang),
+      );
+  }, [search, lang, filter, favs]);
+
+  const showList = search.trim().length > 0 || filter !== "all";
 
   return (
     <div className="fade-in px-[18px] pb-3 pt-2">
@@ -85,66 +95,28 @@ export default function CatalogScreen() {
         }
       />
 
-      {search.trim() ? (
+      <CatalogFilterBar value={filter} onChange={setFilter} lang={lang} />
+
+      {showList ? (
         <div className="flex flex-col gap-2">
-          {filteredFoods.length === 0 && (
+          {listFoods.length === 0 && (
             <div className="py-8 text-center text-[15px] text-[var(--fm-ink-3)]">
-              —
+              {lang === "en" ? "Nothing found" : "Ничего не найдено"}
             </div>
           )}
-          {filteredFoods.map((food) => {
-            const pct = maxGroup(
-              productTotals(food, FODMAP_REFERENCE_GRAMS),
-            ).val;
-            return (
-              <ProductRow
-                key={food.id}
-                id={food.id}
-                categoryId={food.category}
-                name={foodName(food, lang)}
-                sub={
-                  lang === "en"
-                    ? `Per ${FODMAP_REFERENCE_GRAMS} g`
-                    : `На ${FODMAP_REFERENCE_GRAMS} г`
-                }
-                pct={pct}
-                lang={lang}
-              />
-            );
-          })}
+          {listFoods.map((food) => (
+            <ProductRow
+              key={food.id}
+              id={food.id}
+              categoryId={food.category}
+              name={foodName(food, lang)}
+              pct={catalogLoadPct(food)}
+              lang={lang}
+            />
+          ))}
         </div>
       ) : (
         <>
-          {favoriteFoods.length > 0 && (
-            <>
-              <SectionLabel>
-                {lang === "en" ? "Favorites" : "Избранное"}
-              </SectionLabel>
-              <div className="mb-5 flex flex-col gap-2">
-                {favoriteFoods.map((food) => {
-                  const pct = maxGroup(
-                    productTotals(food, FODMAP_REFERENCE_GRAMS),
-                  ).val;
-                  return (
-                    <ProductRow
-                      key={food.id}
-                      id={food.id}
-                      categoryId={food.category}
-                      name={foodName(food, lang)}
-                      sub={
-                        lang === "en"
-                          ? `Per ${FODMAP_REFERENCE_GRAMS} g`
-                          : `На ${FODMAP_REFERENCE_GRAMS} г`
-                      }
-                      pct={pct}
-                      lang={lang}
-                    />
-                  );
-                })}
-              </div>
-            </>
-          )}
-
           <SectionLabel>
             {lang === "en" ? "Categories" : "Категории"}
           </SectionLabel>
@@ -153,18 +125,24 @@ export default function CatalogScreen() {
               const count = FOODS.filter((f) => f.category === cat.id).length;
               return (
                 <Link key={cat.id} href={`/catalog/${cat.id}`}>
-                  <Card className="border border-[var(--fm-line)] p-4">
-                    <div className="mb-3.5 flex h-[46px] w-[46px] items-center justify-center rounded-[14px] bg-[var(--fm-bone-2)]">
-                      <CategoryIcon categoryId={cat.id} size={25} />
-                    </div>
-                    <div className="text-[15.5px] font-bold leading-tight text-[var(--fm-ink)]">
-                      {categoryName(cat, lang)}
-                    </div>
-                    <div className="mt-0.5 text-[12.5px] text-[var(--fm-ink-3)]">
-                      {count}{" "}
-                      {lang === "en" ? "foods" : "продуктов"}
-                    </div>
-                  </Card>
+                  <div
+                    data-tour={
+                      cat.id === DEMO_TOUR_CATEGORY_ID ? "cat-fruits" : undefined
+                    }
+                  >
+                    <Card className="border border-[var(--fm-line)] p-4">
+                      <div className="mb-3.5 flex h-[46px] w-[46px] items-center justify-center rounded-[14px] bg-[var(--fm-bone-2)]">
+                        <CategoryIcon categoryId={cat.id} size={25} />
+                      </div>
+                      <div className="text-[15.5px] font-bold leading-tight text-[var(--fm-ink)]">
+                        {categoryName(cat, lang)}
+                      </div>
+                      <div className="mt-0.5 text-[12.5px] text-[var(--fm-ink-3)]">
+                        {count}{" "}
+                        {lang === "en" ? "foods" : "продуктов"}
+                      </div>
+                    </Card>
+                  </div>
                 </Link>
               );
             })}

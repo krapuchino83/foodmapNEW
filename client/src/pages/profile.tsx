@@ -1,6 +1,7 @@
 import { useLocation } from "wouter";
 import { Card, SectionLabel, SegControl, TopBar } from "@/components/foodmap/ui";
 import { FmIcon } from "@/components/foodmap/icons";
+import { useDemoTour } from "@/context/demo-tour";
 import { useProfile } from "@/hooks/use-profile";
 import { PHASE_OPTIONS } from "@/lib/profile-storage";
 import { useLang } from "@/lib/i18n";
@@ -10,6 +11,7 @@ export default function ProfileScreen() {
   const [, setLocation] = useLocation();
   const { phase, setPhase, name, daysOnDiet, greenStreak, todayGreen } =
     useProfile();
+  const { restartTour } = useDemoTour();
 
   return (
     <div className="fade-in px-[18px] pb-3 pt-2">
@@ -23,7 +25,7 @@ export default function ProfileScreen() {
           className="flex h-10 w-10 items-center justify-center rounded-2xl border border-[var(--fm-line)] bg-[var(--fm-paper)] shadow-[var(--fm-shadow)]"
           title={lang === "en" ? "Settings" : "Настройки"}
         >
-          <FmIcon name="day" size={20} stroke="var(--fm-ink-2)" />
+          <FmIcon name="settings" size={20} stroke="var(--fm-ink-2)" />
         </button>
       </div>
 
@@ -70,6 +72,27 @@ export default function ProfileScreen() {
           lang={lang}
         />
       </div>
+
+      <SectionLabel>
+        {lang === "en" ? "Help" : "Помощь"}
+      </SectionLabel>
+      <button
+        type="button"
+        onClick={restartTour}
+        className="mb-[18px] flex w-full items-center justify-between rounded-[var(--fm-r-card)] border border-[var(--fm-line)] bg-[var(--fm-paper)] px-[18px] py-4 text-left shadow-[var(--fm-shadow)]"
+      >
+        <div>
+          <div className="text-base font-bold text-[var(--fm-ink)]">
+            {lang === "en" ? "Interactive tour" : "Интерактивный тур"}
+          </div>
+          <div className="mt-0.5 text-[13px] text-[var(--fm-ink-3)]">
+            {lang === "en"
+              ? "Step-by-step: tap here, then there"
+              : "Пошагово: нажмите сюда, потом сюда"}
+          </div>
+        </div>
+        <FmIcon name="chevR" size={19} stroke="var(--fm-ink-3)" />
+      </button>
 
       <SectionLabel>
         {lang === "en" ? "Settings" : "Настройки"}

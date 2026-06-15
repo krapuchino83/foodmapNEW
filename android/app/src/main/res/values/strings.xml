@@ -1,7 +1,7 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">NutriPlan</string>
-    <string name="title_activity_main">NutriPlan</string>
-    <string name="package_name">com.nutriplan.mealbuilder</string>
-    <string name="custom_url_scheme">com.nutriplan.mealbuilder</string>
+    <string name="app_name">Foodmap</string>
+    <string name="title_activity_main">Foodmap</string>
+    <string name="package_name">com.yourname.foodmap</string>
+    <string name="custom_url_scheme">com.yourname.foodmap</string>
 </resources>

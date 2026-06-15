@@ -1,8 +1,10 @@
 import { useLocation } from "wouter";
 import { Card, SegControl, TopBar } from "@/components/foodmap/ui";
 import { FmIcon } from "@/components/foodmap/icons";
+import { useTheme } from "@/context/theme";
 import { useProfile } from "@/hooks/use-profile";
 import { useLang } from "@/lib/i18n";
+import type { AppTheme } from "@/lib/theme-storage";
 
 function SettingRow({
   icon,
@@ -39,8 +41,14 @@ function SettingRow({
 
 export default function SettingsScreen() {
   const { lang, setLang } = useLang();
+  const { theme, setTheme } = useTheme();
   const [, setLocation] = useLocation();
   const { name, setName, daysOnDiet } = useProfile();
+
+  const themeOptions: { key: AppTheme; ru: string; en: string }[] = [
+    { key: "light", ru: "Светлая", en: "Light" },
+    { key: "midnight", ru: "Midnight", en: "Midnight" },
+  ];
 
   return (
     <div className="fade-in px-[18px] pb-3 pt-2">
@@ -48,6 +56,18 @@ export default function SettingsScreen() {
         title={lang === "en" ? "Settings" : "Настройки"}
         onBack={() => setLocation("/profile")}
       />
+
+      <Card lift className="mb-4 p-[18px]">
+        <div className="mb-3 text-base font-semibold text-[var(--fm-ink)]">
+          {lang === "en" ? "Theme" : "Тема"}
+        </div>
+        <SegControl
+          options={themeOptions}
+          value={theme}
+          onChange={setTheme}
+          lang={lang}
+        />
+      </Card>
 
       <Card lift className="mb-4 p-[18px]">
         <div className="mb-3 text-base font-semibold text-[var(--fm-ink)]">

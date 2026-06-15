@@ -5,6 +5,8 @@ import { queryClient } from "./lib/queryClient";
 import { Toaster } from "@/components/ui/toaster";
 import { BottomNav } from "@/components/foodmap/ui";
 import { LangProvider, useLang } from "@/lib/i18n";
+import { ThemeProvider } from "@/context/theme";
+import { DemoTourProvider, scheduleDemoTour } from "@/context/demo-tour";
 import { isOnboarded, markOnboarded } from "@/lib/onboarding-storage";
 import { ensureDietStartDate } from "@/lib/profile-storage";
 
@@ -92,6 +94,7 @@ function AppShell() {
 
   function finishOnboarding() {
     markOnboarded();
+    scheduleDemoTour();
     setOnboarded(true);
   }
 
@@ -100,20 +103,24 @@ function AppShell() {
   }
 
   return (
-    <MobileLayout>
-      <Router />
-    </MobileLayout>
+    <DemoTourProvider>
+      <MobileLayout>
+        <Router />
+      </MobileLayout>
+    </DemoTourProvider>
   );
 }
 
 function App() {
   return (
-    <LangProvider>
-      <QueryClientProvider client={queryClient}>
-        <AppShell />
-        <Toaster />
-      </QueryClientProvider>
-    </LangProvider>
+    <ThemeProvider>
+      <LangProvider>
+        <QueryClientProvider client={queryClient}>
+          <AppShell />
+          <Toaster />
+        </QueryClientProvider>
+      </LangProvider>
+    </ThemeProvider>
   );
 }
 

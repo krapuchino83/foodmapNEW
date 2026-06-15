@@ -1,6 +1,12 @@
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { MEAL_SLOTS } from "@/lib/fodmap-engine";
 import type { MealSlot } from "@/lib/meal-storage";
 import type { Lang } from "@/lib/i18n";
+
+function getPortalRoot(): HTMLElement | null {
+  return document.querySelector(".mobile-container");
+}
 
 export function MealPickerSheet({
   open,
@@ -13,11 +19,17 @@ export function MealPickerSheet({
   onPick: (slot: MealSlot) => void;
   lang: Lang;
 }) {
-  if (!open) return null;
+  const [portalRoot, setPortalRoot] = useState<HTMLElement | null>(null);
 
-  return (
+  useEffect(() => {
+    if (open) setPortalRoot(getPortalRoot());
+  }, [open]);
+
+  if (!open || !portalRoot) return null;
+
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-end bg-[rgba(30,24,12,0.34)]"
+      className="absolute inset-0 z-[190] flex items-end bg-[rgba(30,24,12,0.34)]"
       onClick={onClose}
     >
       <div
@@ -33,6 +45,7 @@ export function MealPickerSheet({
             <button
               key={meal.key}
               type="button"
+              data-tour={meal.key === "breakfast" ? "meal-breakfast" : undefined}
               onClick={() => onPick(meal.key)}
               className="flex items-center justify-between rounded-2xl border border-[var(--fm-line)] bg-[var(--fm-paper)] px-[18px] py-[15px] shadow-[var(--fm-shadow)]"
             >
@@ -46,6 +59,7 @@ export function MealPickerSheet({
           ))}
         </div>
       </div>
-    </div>
+    </div>,
+    portalRoot,
   );
 }

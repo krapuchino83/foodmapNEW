@@ -114,6 +114,7 @@ export default function HomeScreen() {
         />
         <QuickActionSecondary
           title={lang === "en" ? "Find a food" : "Найти продукт"}
+          dataTour="find-food"
           onClick={() => setLocation("/catalog")}
         />
       </div>

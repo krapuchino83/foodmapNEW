@@ -15,6 +15,7 @@ export type FmIconName =
   | "x"
   | "clock"
   | "check"
+  | "settings"
   | "arrowR"
   | "leaf"
   | "fruit"
@@ -79,6 +80,12 @@ const PATHS: Record<FmIconName, React.ReactNode> = {
     </>
   ),
   check: <path d="m5 12.5 4.5 4.5L19 7" />,
+  settings: (
+    <>
+      <circle cx="12" cy="12" r="3" />
+      <path d="M12 4.8v2.1M12 17.1v2.1M6.3 6.3l1.5 1.5M16.2 16.2l1.5 1.5M4.8 12h2.1M17.1 12h2.1M6.3 17.7l1.5-1.5M16.2 7.8l1.5-1.5" />
+    </>
+  ),
   arrowR: <path d="M4 12h15m-6-6 6 6-6 6" />,
   leaf: (
     <>

@@ -405,12 +405,19 @@ export function QuickActionPrimary({
 export function QuickActionSecondary({
   title,
   onClick,
+  dataTour,
 }: {
   title: string;
   onClick: () => void;
+  dataTour?: string;
 }) {
   return (
-    <button type="button" onClick={onClick} className="text-left">
+    <button
+      type="button"
+      onClick={onClick}
+      data-tour={dataTour}
+      className="w-full text-left"
+    >
       <div className="h-full rounded-[var(--fm-r-card)] border border-[var(--fm-line)] bg-[var(--fm-paper)] p-[18px] pb-4 shadow-[var(--fm-shadow)]">
         <div className="mb-[30px] flex h-[42px] w-[42px] items-center justify-center rounded-[14px] bg-[var(--fm-safe-bg)]">
           <FmIcon name="search" size={23} sw={2} stroke="var(--fm-safe-2)" />

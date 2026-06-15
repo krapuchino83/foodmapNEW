@@ -100,7 +100,7 @@ export default function MealBuilderScreen() {
       </div>
 
       {items.length > 0 && (
-        <div className="mb-3.5">
+        <div className="mb-3.5" data-tour="meal-status">
           <MealHeader totals={totals} lang={lang} />
         </div>
       )}
@@ -228,7 +228,7 @@ export default function MealBuilderScreen() {
                     else updateMealItem(item.foodId, next, slot, dateISO);
                     setItems(getMeal(slot, dateISO));
                   }}
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl border border-[var(--fm-line)] bg-white"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl border border-[var(--fm-line)] bg-[var(--fm-paper)]"
                 >
                   <FmIcon name="minus" size={14} stroke="var(--fm-ink)" sw={2} />
                 </button>

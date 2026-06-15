@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useDemoTour } from "@/context/demo-tour";
 import { useLocation, useRoute } from "wouter";
 import {
   Card,
@@ -14,7 +15,6 @@ import { FOODS, CATEGORIES } from "@/data/foods";
 import { useFavorites } from "@/hooks/use-favorites";
 import {
   FODMAP_GROUPS,
-  FODMAP_REFERENCE_GRAMS,
   maxGroup,
   productTotals,
   statusOf,
@@ -42,6 +42,8 @@ export default function FoodDetailScreen() {
   const food = FOODS.find((f) => f.id === params?.id);
   const category = CATEGORIES.find((c) => c.id === food?.category);
   const { isFavorite, toggleFavorite } = useFavorites();
+  const { stepId, advanceFromStep } = useDemoTour();
+  const gramStepDone = useRef(false);
 
   const step = food ? pickStep(food) : 10;
   const sliderStep = food ? pickSliderStep(food) : 1;
@@ -55,7 +57,16 @@ export default function FoodDetailScreen() {
   useEffect(() => {
     if (food) setPortion(computeDefaultPortion(food));
     setAdded(false);
+    gramStepDone.current = false;
   }, [food?.id]);
+
+  function onPortionChange(next: number) {
+    setPortion(next);
+    if (stepId === "gram-slider" && !gramStepDone.current) {
+      gramStepDone.current = true;
+      advanceFromStep("gram-slider");
+    }
+  }
 
   const pcts = useMemo(
     () => (food ? productTotals(food, portion) : null),
@@ -130,13 +141,13 @@ export default function FoodDetailScreen() {
               <span className="ml-1 text-sm text-[var(--fm-ink-3)]">г</span>
             </span>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2" data-tour="gram-slider">
             <button
               type="button"
               onClick={() =>
-                setPortion((p) => snapPortion(p - step, step, 0, max))
+                onPortionChange(snapPortion(portion - step, step, 0, max))
               }
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[var(--fm-line)] bg-white"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[var(--fm-line)] bg-[var(--fm-paper)]"
             >
               <FmIcon name="minus" size={16} stroke="var(--fm-ink)" sw={2} />
             </button>
@@ -147,12 +158,12 @@ export default function FoodDetailScreen() {
               step={sliderStep}
               loadPct={peak.val}
               getLoadPct={(g) => maxGroup(productTotals(food, g)).val}
-              onChange={setPortion}
+              onChange={onPortionChange}
             />
             <button
               type="button"
               onClick={() =>
-                setPortion((p) => snapPortion(p + step, step, 0, max))
+                onPortionChange(snapPortion(portion + step, step, 0, max))
               }
               className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[var(--fm-ink)] text-white"
             >
@@ -168,11 +179,6 @@ export default function FoodDetailScreen() {
             {defaultPortion}
             {lang === "en" ? "g" : "г"}
           </button>
-          <p className="mt-2 text-[12px] leading-snug text-[var(--fm-ink-3)]">
-            {lang === "en"
-              ? `Default grams put the strongest FODMAP group at the start of the yellow zone (~101%), based on ${FODMAP_REFERENCE_GRAMS} g Monash data.`
-              : `Стартовые граммы — начало жёлтой зоны (~101% у главного сахара), расчёт от ${FODMAP_REFERENCE_GRAMS} г Monash.`}
-          </p>
         </Card>
 
         <Card className="mb-5 border border-[var(--fm-line)]">
@@ -184,24 +190,26 @@ export default function FoodDetailScreen() {
           <FodmapRings6 pcts={pcts ?? { fructans: 0, gos: 0, lactose: 0, fructose: 0, sorbitol: 0, mannitol: 0 }} lang={lang} />
         </Card>
 
-        <FmButton
-          full
-          loadPct={added ? 0 : peak.val}
-          disabled={added}
-          onClick={() => setPickerOpen(true)}
-        >
-          {added ? (
-            <>
-              <FmIcon name="check" size={20} stroke="#fff" sw={2} />
-              {lang === "en" ? "Added" : "Добавлено"}
-            </>
-          ) : (
-            <>
-              <FmIcon name="plus" size={20} stroke="currentColor" sw={2} />
-              {lang === "en" ? "Add to a meal" : "Добавить в приём"}
-            </>
-          )}
-        </FmButton>
+        <div data-tour="add-meal">
+          <FmButton
+            full
+            loadPct={added ? 0 : peak.val}
+            disabled={added}
+            onClick={() => setPickerOpen(true)}
+          >
+            {added ? (
+              <>
+                <FmIcon name="check" size={20} stroke="#fff" sw={2} />
+                {lang === "en" ? "Added" : "Добавлено"}
+              </>
+            ) : (
+              <>
+                <FmIcon name="plus" size={20} stroke="currentColor" sw={2} />
+                {lang === "en" ? "Add to a meal" : "Добавить в приём"}
+              </>
+            )}
+          </FmButton>
+        </div>
       </div>
 
       <MealPickerSheet

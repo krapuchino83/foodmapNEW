@@ -361,8 +361,8 @@ export default function OnboardingScreen({ onDone }: { onDone: () => void }) {
         >
           {last
             ? lang === "en"
-              ? "Let's start"
-              : "Начать"
+              ? "Show me how"
+              : "Показать как работает"
             : lang === "en"
               ? "Next"
               : "Далее"}

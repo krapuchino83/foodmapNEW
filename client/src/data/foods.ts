@@ -2454,7 +2454,7 @@ export const FOODS: Food[] = [
       mannitol: 0,
     },
     stepPortion: 5,
-    maxPortion: 111,
+    maxPortion: 11111,
     defaultPortion: 50,
   },
   {
@@ -2580,7 +2580,7 @@ export const FOODS: Food[] = [
       mannitol: 0,
     },
     stepPortion: 5,
-    maxPortion: 41,
+    maxPortion: 411,
     defaultPortion: 200,
   },
   {
@@ -10133,7 +10133,7 @@ export const FOODS: Food[] = [
     image: "🫘",
     limits: {
       fructans: 460,
-      gos: 0,
+      gos: 1535,
       lactose: 0,
       fructose: 0,
       sorbitol: 0,

@@ -36,7 +36,7 @@ export function pickStep(food: Food): number {
 /** Start of yellow/warn zone in the FODMAP engine. */
 export const WARN_ZONE_START = 101;
 
-/** Peak FODMAP load % at given grams (100 g Monash basis). */
+/** Peak FODMAP load % at given grams. */
 export function peakLoadPct(food: Food, grams: number): number {
   if (grams <= 0) return 0;
   return maxGroup(productTotals(food, grams)).val;

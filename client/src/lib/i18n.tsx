@@ -56,7 +56,6 @@ const UI: Record<string, { ru: string; en: string }> = {
   portioned: { ru: "Порционно", en: "Moderate" },
   highRisk: { ru: "Высокий", en: "High" },
   favorites: { ru: "Избранное", en: "Favorites" },
-  score100g: { ru: "оценка на 100г", en: "score per 100g" },
   riskByPortion: { ru: "Риск по порции", en: "Risk by portion" },
   portion: { ru: "Порция", en: "Portion" },
   details: { ru: "Детализация", en: "Details" },
